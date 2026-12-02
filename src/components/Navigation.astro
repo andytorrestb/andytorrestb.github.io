@@ -10,10 +10,6 @@ const current = Astro.url.pathname;
     </a>
     <div class="header-controls">
       <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav" data-js-only>{t.menu}</button>
-      <div class="theme-control" data-js-only>
-        <label class="sr-only" for="theme-select">{t.theme}</label>
-        <div class="theme-select-wrap"><select class="theme-select" id="theme-select"><option value="system">{t.system}</option><option value="light">{t.light}</option><option value="dark">{t.dark}</option></select></div>
-      </div>
     </div>
     <nav class="nav-links" id="primary-nav" aria-label={t.navigation}>
       {navigation.map(item => <a href={item.href} aria-current={(item.href === '/' ? current === '/' : current.startsWith(item.href)) ? 'page' : undefined}>{item.label}</a>)}

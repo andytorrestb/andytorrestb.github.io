@@ -15,17 +15,8 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: prof
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <script is:inline>
-      (() => {
-        let preference = 'system';
-        try { const saved = localStorage.getItem('portfolio-theme'); if (saved === 'light' || saved === 'dark') preference = saved; } catch {}
-        const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.dataset.theme = preference === 'system' ? (dark ? 'dark' : 'light') : preference;
-        document.documentElement.dataset.preference = preference;
-        document.documentElement.dataset.js = '';
-      })();
-    </script>
+    <meta name="color-scheme" content="dark" />
+    <script is:inline>document.documentElement.dataset.js = '';</script>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />

@@ -1,28 +1,4 @@
-import { normalizePreference, resolveTheme, type ThemePreference } from '../lib/theme';
 import { matchesCategory } from '../lib/projects';
-
-const root = document.documentElement;
-const media = window.matchMedia('(prefers-color-scheme: dark)');
-let preference: ThemePreference = normalizePreference(root.dataset.preference);
-const select = document.querySelector<HTMLSelectElement>('#theme-select');
-function applyTheme() {
-  root.dataset.preference = preference;
-  root.dataset.theme = resolveTheme(preference, media.matches);
-  if (select) select.value = preference;
-}
-applyTheme();
-select?.addEventListener('change', () => {
-  preference = normalizePreference(select.value);
-  try { localStorage.setItem('portfolio-theme', preference); } catch {}
-  applyTheme();
-});
-media.addEventListener('change', applyTheme);
-window.addEventListener('storage', (event) => {
-  if (event.key === 'portfolio-theme' || event.key === null) {
-    preference = normalizePreference(event.newValue);
-    applyTheme();
-  }
-});
 
 const menu = document.querySelector<HTMLButtonElement>('#menu-toggle');
 const nav = document.querySelector<HTMLElement>('#primary-nav');
