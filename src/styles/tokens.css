@@ -23,8 +23,6 @@
   --figure-ink: #4e4e4e;
   --hero-overlay: #06071ab3;
   --radius: 12px;
-  /* Temporary alias, removed with the glass cards. */
-  --shadow: none;
   --font-heading: 'Sora Variable', 'Segoe UI', sans-serif;
   --font-body: 'Sora Variable', 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', Consolas, monospace;

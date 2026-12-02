@@ -129,6 +129,44 @@ test('opening the mobile menu on Home keeps links on a solid night background', 
   expect(await page.locator('.site-header').evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(6, 7, 26)');
 });
 
+test('home section headings are gold labels', async ({ page }) => {
+  await page.goto('/');
+  const styles = await page.locator('main h2').evaluateAll(els => els.map(el => {
+    const s = getComputedStyle(el); return { transform: s.textTransform, color: s.color, centered: s.textAlign === 'center' };
+  }));
+  for (const style of styles) expect(style).toEqual({ transform: 'uppercase', color: 'rgb(245, 199, 107)', centered: false });
+});
+
+test('content panels are solid glass cards without shadows', async ({ page }) => {
+  const panels: Record<string, string[]> = {
+    '/': ['.about-panel', '.experience-entry', '.project-card', '.award', '.skill-group', '.contact-panel'],
+    '/about/': ['.page-layout'],
+  };
+  for (const [route, selectors] of Object.entries(panels)) {
+    await page.goto(route);
+    for (const selector of selectors) {
+      const s = await page.locator(selector).first().evaluate(el => {
+        const c = getComputedStyle(el);
+        return { bg: c.backgroundColor, shadow: c.boxShadow, border: c.borderTopWidth, radius: parseFloat(c.borderTopLeftRadius) };
+      });
+      expect(s, `${route} ${selector}`).toMatchObject({ bg: 'rgb(22, 25, 50)', shadow: 'none', border: '1px' });
+      expect(s.radius, `${route} ${selector}`).toBeGreaterThanOrEqual(10);
+    }
+  }
+});
+
+test('scientific figures sit on rounded white plates', async ({ page }) => {
+  await page.goto('/projects/');
+  const plate = await page.locator('[data-project="rarefied-plume"] .project-visual').evaluate(el => {
+    const c = getComputedStyle(el); return { bg: c.backgroundColor, radius: parseFloat(c.borderTopLeftRadius) };
+  });
+  expect(plate.bg).toBe('rgb(255, 255, 255)');
+  expect(plate.radius).toBeGreaterThan(0);
+  await page.goto('/');
+  const figure = page.locator('#experience img[src*="surface-centroids"]');
+  expect(await figure.evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(255, 255, 255)');
+});
+
 test('scientific thumbnails fit the full image inside their frame', async ({ page }) => {
   await page.goto('/projects/');
   const image = page.locator('[data-project="rarefied-plume"] img');
