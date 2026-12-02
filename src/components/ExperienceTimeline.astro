@@ -1,8 +1,39 @@
 ---
 import { getCollection, render } from 'astro:content';
+interface Props { /** Text-only layout for the CV page. */ compact?: boolean; }
+const { compact = false } = Astro.props;
 const entries = (await getCollection('experience', ({ data }) => !data.draft && data.language === 'en')).sort((a, b) => a.data.order - b.data.order);
 const rendered = await Promise.all(entries.map(async entry => ({ entry, ...(await render(entry)) })));
 ---
-<div class="timeline">
-  {rendered.map(({ entry, Content }) => <article class="timeline-entry"><p class="timeline-period">{entry.data.period}</p><h3>{entry.data.title}</h3><p class="timeline-organization">{entry.data.organization}</p><p>{entry.data.summary}</p><details><summary>Responsibilities & context</summary><Content />{entry.data.source && <p><a href={entry.data.source}>View public source</a></p>}</details></article>)}
+<div class:list={['experience-list', { 'experience-compact': compact }]}>
+  {rendered.map(({ entry, Content }) => {
+    const e = entry.data;
+    const showMedia = !compact && Boolean(e.image);
+    return (
+      <article class:list={['experience-entry', { 'has-media': showMedia }]} data-placeholder={e.placeholder ? '' : undefined}>
+        {showMedia && (
+          <figure class="experience-media">
+            <img src={e.image} alt={e.imageAlt} width="800" height="600" loading="lazy" />
+            {(e.imageCaption || e.imageCreditUrl) && <figcaption>{e.imageCaption}{e.imageCreditUrl && <> <a href={e.imageCreditUrl}>Source & license</a></>}</figcaption>}
+          </figure>
+        )}
+        <div class="experience-text">
+          <header class="experience-header">
+            {!compact && e.logo && <img class="experience-logo" src={e.logo} alt={e.logoAlt} width="56" height="56" loading="lazy" />}
+            <div>
+              <h3>{e.title}</h3>
+              <p class="experience-org">{e.organization}</p>
+              {e.team && <p class="experience-team">{e.team}</p>}
+            </div>
+          </header>
+          <div class="experience-meta">
+            {e.project && <p class="experience-project">{e.project}</p>}
+            <p class="experience-dates">{e.period}{e.location && ` · ${e.location}`}</p>
+          </div>
+          <div class="experience-description prose"><Content /></div>
+          {e.links.length > 0 && <ul class="experience-links">{e.links.map(link => <li><a href={link.url}>{link.label}</a></li>)}</ul>}
+        </div>
+      </article>
+    );
+  })}
 </div>

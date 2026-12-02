@@ -10,5 +10,11 @@ export const profile = {
   resume: undefined as string | undefined,
   academicCv: undefined as string | undefined,
   portrait: undefined as string | undefined,
+  heroImage: undefined as string | undefined,
+  highlights: [
+    'NASA experience at Kennedy, Marshall and Johnson',
+    'Graduate research in rarefied plume impingement',
+    'Author of plumetools; contributor to PyRPOD',
+  ],
   language: 'en',
 };

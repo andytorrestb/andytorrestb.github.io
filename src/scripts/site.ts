@@ -40,7 +40,7 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menu?.getAttribute('aria-expanded') === 'true') closeMenu(true);
 });
 nav?.addEventListener('click', event => { if ((event.target as HTMLElement).closest('a')) closeMenu(); });
-window.matchMedia('(min-width: 761px)').addEventListener('change', () => closeMenu());
+window.matchMedia('(min-width: 901px)').addEventListener('change', () => closeMenu());
 
 const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
 const cards = document.querySelectorAll<HTMLElement>('[data-project]');

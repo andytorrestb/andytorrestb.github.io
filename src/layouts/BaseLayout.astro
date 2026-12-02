@@ -42,7 +42,7 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: prof
     <script type="application/ld+json" set:html={JSON.stringify(person).replace(/</g, '\\u003c')} />
     <slot name="head" />
   </head>
-  <body>
+  <body class:list={{ 'home-page': Astro.url.pathname === '/' }}>
     <a class="skip-link" href="#main">{t.skip}</a>
     <Navigation />
     <main id="main" tabindex="-1"><slot /></main>

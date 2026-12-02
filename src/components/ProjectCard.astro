@@ -9,8 +9,10 @@ const href = `/projects/${p.slug}/`;
 ---
 <article class="project-card" data-project={p.slug} data-categories={JSON.stringify(p.categories)}>
   <ProjectVisual project={project} />
+  <div class="project-card-content">
   <div class="project-card-topline"><span class:list={['status-label', { 'status-pending': p.status === 'documentation-pending' }]}>{t.statuses[p.status]}</span>{p.visual === 'plume' && <span class="meta">Historical output</span>}</div>
   <h3><a href={href}>{p.title}</a></h3>
   <p>{p.summary}</p>
   <div class="project-card-bottom"><div class="tags">{p.categories.slice(0, 2).map(category => <span class="tag">{category}</span>)}</div><a href={href} aria-label={`${t.viewProject}: ${p.title}`}>{t.viewProject}</a></div>
+  </div>
 </article>

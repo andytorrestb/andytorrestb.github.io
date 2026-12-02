@@ -10,7 +10,7 @@ import { profile } from '../data/profile';
       <div class="page-body prose">
         <h2>Models & engineering questions</h2><p>I’m interested in how analytical models and numerical methods help explain spacecraft environments. My work asks which assumptions matter and how they affect the loads predicted on a surface.</p>
         <h2>Research & software</h2><p>My ongoing graduate research compares collisionless and collisional plume descriptions. I also develop <a href="/projects/rarefied-plume/">rarefiedPlume</a> and contribute to <a href="/projects/pyrpod/">PyRPOD</a>, building tools for plume analysis and spacecraft studies.</p>
-        {education.length > 0 && <><h2>Education & background</h2><ul>{education.map(item => <li><strong>{item.degree}</strong>{item.ongoing ? ' (ongoing)' : ''}<br />{item.institution} · {item.dates}</li>)}</ul></>}
+        {education.length > 0 && <><h2>Education & background</h2><ul>{education.map(item => <li data-placeholder={item.placeholder ? '' : undefined}><strong>{item.degree}</strong>{item.ongoing ? ' (ongoing)' : ''}<br />{item.institution} · {item.dates}</li>)}</ul></>}
         <h2>Current interests</h2><p>I’m learning flight dynamics and GNC and exploring distributed lunar robotics through the BROVERS concept.</p>
         <div class="actions"><a class="button" href="/projects/">Explore projects</a><a class="button button-secondary" href="/cv/">View CV</a></div>
       </div>

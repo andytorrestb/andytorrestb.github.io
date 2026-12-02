@@ -58,6 +58,18 @@ test('output validation checks CSS font references and required generated pages'
   assert.ok(errors.some(error => error.includes('/cv/')));
 });
 
+test('output validation lists pages that still show placeholder content without failing the build', async t => {
+  const root = await fixture(t, {
+    'index.html': '<h1>Home</h1><p data-placeholder>[Role title]</p><span data-placeholder>[Dates]</span>',
+    'about/index.html': '<h1>About</h1>',
+    'cv/index.html': '<h1>CV</h1><li data-placeholder>[Degree]</li>',
+  });
+  const { validateOutput } = await import('../../scripts/check-output.mjs');
+  const result = await validateOutput(root, { requiredRoutes: ['/', '/about/', '/cv/'] });
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual(result.placeholders, [{ route: '/', count: 2 }, { route: '/cv/', count: 1 }]);
+});
+
 test('every document needs approval even when it is unlinked or uses a different extension', async t => {
   const root = await fixture(t, {
     'index.html': '<h1>Home</h1>',

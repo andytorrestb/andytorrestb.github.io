@@ -4,57 +4,96 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ExperienceTimeline from '../components/ExperienceTimeline.astro';
 import { profile } from '../data/profile';
+import { education } from '../data/education';
 import { awards } from '../data/awards';
+import { skills } from '../data/skills';
 const projects = (await getCollection('projects', ({ data }) => !data.draft && data.language === 'en' && data.featured)).sort((a, b) => a.data.featuredOrder - b.data.featuredOrder);
-const interests = (await getCollection('interests', ({ data }) => !data.draft && data.language === 'en')).sort((a, b) => a.data.order - b.data.order);
+const awardGroups = [...new Set(awards.map(award => award.group))].map(group => ({ group, items: awards.filter(award => award.group === group) }));
+const placeholder = (flag?: boolean) => (flag ? '' : undefined);
 ---
 <BaseLayout>
-  <div class="container">
-    <section class="hero" aria-labelledby="intro-title">
-      <div>
-        {profile.portrait && <img class="hero-portrait" src={profile.portrait} alt="Andy Torres" width="96" height="96" />}
-        <p class="eyebrow">Aerospace engineer · Computational physics</p>
-        <h1 id="intro-title">Andy Torres</h1>
-        <p class="hero-subtitle">Research & spaceflight.</p>
-        <p class="lead">I build scientific software to study rarefied gas flows and spacecraft plume interactions. My work connects physical models, computational methods, and the engineering questions they can help answer.</p>
-        <div class="hero-actions"><a class="button" href="/projects/">Explore projects</a><a class="button button-secondary" href="/cv/">View CV</a></div>
-        <div class="hero-footnote"><span aria-hidden="true"></span><a href={profile.github}>GitHub</a>{profile.linkedin && <a href={profile.linkedin}>LinkedIn</a>}</div>
+  <section class="home-hero" aria-labelledby="intro-title">
+    {profile.heroImage && <img class="hero-background" src={profile.heroImage} alt="" width="1600" height="1000" fetchpriority="high" />}
+    <div class="hero-content container">
+      <h1 id="intro-title">Andy Torres</h1>
+      <p class="hero-role">Aerospace Engineer</p>
+      <p class="hero-subtitle">Research & spaceflight</p>
+      <a class="button hero-learn" href="#about">Learn more</a>
+    </div>
+  </section>
+  <div class="container home-content">
+    <section id="about" class="home-section" aria-labelledby="about-title">
+      <div class="about-panel">
+        <div class="about-profile">
+          <figure class="about-figure">
+            {profile.portrait
+              ? <img class="profile-photo" src={profile.portrait} alt="Andy Torres" width="400" height="400" />
+              : <img class="profile-photo" src="/images/placeholders/headshot.svg" alt="Placeholder for a headshot of Andy Torres" width="600" height="600" data-placeholder />}
+          </figure>
+          <p class="profile-name">Andy Torres</p>
+          <p class="muted">Aerospace engineering & scientific computing</p>
+          {profile.highlights.length > 0 && <><p class="profile-subheading">Highlights</p><ul class="highlight-list">{profile.highlights.map(item => <li>{item}</li>)}</ul></>}
+          {education.length > 0 && <><p class="profile-subheading">Education</p><ul class="education-list">{education.map(item => <li data-placeholder={placeholder(item.placeholder)}><strong>{item.degree}{item.ongoing ? ' (ongoing)' : ''}</strong><br />{item.institution}<br /><span class="muted">{item.dates}</span></li>)}</ul></>}
+        </div>
+        <div class="about-intro">
+          <h2 id="about-title" class="underlined-heading">About me</h2>
+          <p class="lead">I build scientific software to study rarefied gas flows and spacecraft plume interactions.</p>
+          <p>My work connects physical models, computational methods, and the engineering questions they can help answer. My current research compares collisionless and collisional plume predictions.</p>
+          <p>I develop <a href="/projects/rarefied-plume/">rarefiedPlume</a> and contribute to <a href="/projects/pyrpod/">PyRPOD</a>, with growing interests in flight dynamics and space systems.</p>
+          <div class="actions"><a class="button" href="/projects/">Explore projects</a></div>
+          <a class="resume-card" href="/cv/">
+            <img src="/images/placeholders/document.svg" alt="" width="300" height="390" data-placeholder />
+            <span><strong>Read my CV</strong><span class="muted">Education, experience, projects and tools</span></span>
+          </a>
+        </div>
       </div>
-      <figure class="workbench">
-        <div class="workbench-header"><span class="eyebrow">From the research workbench</span></div>
-        <a class="workbench-image" href="/images/projects/surface-centroids.png" aria-label="View the full-size surface-centroid visualization"><img src="/images/projects/surface-centroids.png" alt="Original repository plot of sampled surface centroids on a curved three-dimensional boundary" width="640" height="480" fetchpriority="high" /></a>
-        <figcaption class="workbench-caption"><strong>Geometry before the calculation.</strong><span class="meta">A surface-centroid plot from rarefiedPlume’s legacy inflow case. Geometry illustration; not a physically validated flow result. <a href="/credits/">Source & license</a></span></figcaption>
-      </figure>
     </section>
-
-    <section class="highlights" aria-label="Areas of work">
-      <div class="highlight"><h2>Computational physics</h2><p>Rarefied flows & plume impingement</p></div>
-      <div class="highlight"><h2>Scientific software</h2><p>Analysis tools & simulation workflows</p></div>
-      <div class="highlight"><h2>Spacecraft engineering</h2><p>Surface loads & model comparisons</p></div>
-      {awards.map(award => <div class="highlight"><h2>{award.title}</h2><p>{award.organization} · {award.year}</p></div>)}
-    </section>
-
-    <section class="section" aria-labelledby="selected-work">
-      <div class="section-heading"><div><p class="eyebrow">Selected work</p><h2 id="selected-work">Engineering projects</h2><p class="section-intro">Plume modeling, scientific software, and ongoing research.</p></div><a href="/projects/">All projects</a></div>
-      <div class="project-grid">{projects.map(project => <ProjectCard project={project} />)}</div>
-    </section>
-
-    <section class="section split-section" aria-labelledby="experience-title">
-      <div><p class="eyebrow">Experience</p><h2 id="experience-title">Research & software</h2><p>Ongoing aerospace research and public software contributions.</p><p><a href="/cv/">View profile</a></p></div>
+    <section id="experience" class="home-section" aria-labelledby="experience-title">
+      <header class="section-title"><h2 id="experience-title">Experience</h2></header>
       <ExperienceTimeline />
     </section>
-
-    <section class="section" aria-labelledby="research-title">
-      <div class="research-feature"><div><p class="eyebrow">Research</p><h2 id="research-title">Plumes & surface interactions</h2><p>I study how collisionless and collisional plume models differ, and what those differences mean for spacecraft surface loads.</p><a href="/research/">Explore research</a></div><div class="research-topics"><p>Rarefied gas dynamics</p><p>Plume expansion & impingement</p><p>Uncertainty & model limits</p><p>Scientific computing</p></div></div>
+    {awards.length > 0 && (
+      <section id="awards" class="home-section" aria-labelledby="awards-title">
+        <header class="section-title"><h2 id="awards-title">Awards & honors</h2></header>
+        {awardGroups.map(({ group, items }) => (
+          <div class="award-group">
+            <h3>{group}</h3>
+            <ul class="award-list">
+              {items.map(award => (
+                <li class="award" data-placeholder={placeholder(award.placeholder)}>
+                  {award.logo && <img src={award.logo} alt={award.logoAlt} width="56" height="56" loading="lazy" />}
+                  <div>
+                    <h4>{award.title}</h4>
+                    <p class="award-meta">{award.organization} · {award.year}</p>
+                    {award.description && <p class="award-description">{award.description}</p>}
+                    {award.source && <p class="award-description"><a href={award.source}>Read the announcement</a></p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+    )}
+    <section id="projects" class="home-section" aria-labelledby="projects-title">
+      <header class="section-title"><h2 id="projects-title">Featured projects</h2><p>Research software and studies in progress.</p></header>
+      <div class="project-grid">{projects.map(project => <ProjectCard project={project} />)}</div>
+      <p class="section-link"><a href="/projects/">View all projects</a> · <a href="/research/">Research overview</a></p>
     </section>
-
-    <section class="section" aria-labelledby="interests-title">
-      <div class="section-heading"><div><p class="eyebrow">Looking ahead</p><h2 id="interests-title">Current interests</h2><p class="section-intro">Concepts and skills I’m developing.</p></div></div>
-      <div class="interest-grid">{interests.map(interest => <article class="interest"><span class="status-label">{interest.data.status === 'concept-development' ? 'Concept development' : 'Professional development'}</span><h3>{interest.data.title}</h3><p>{interest.data.summary}</p></article>)}</div>
+    <section id="skills" class="home-section" aria-labelledby="skills-title">
+      <header class="section-title"><h2 id="skills-title">Skills</h2><p>Tools and methods I use in research and software work.</p></header>
+      <div class="skill-groups">{skills.map(group => <div class="skill-group"><h3>{group.title}</h3><ul class="skill-tags">{group.skills.map(skill => <li>{skill}</li>)}</ul></div>)}</div>
+    </section>
+    <section id="contact" class="home-section" aria-labelledby="contact-title">
+      <header class="section-title"><h2 id="contact-title">Contact</h2><p>I’m glad to talk about research, engineering roles and collaborations.</p></header>
+      <div class="contact-panel">
+        <ul class="contact-list">
+          <li><span class="contact-label">Email</span>{profile.email ? <a href={`mailto:${profile.email}`}>{profile.email}</a> : <span data-placeholder>[Professional email]</span>}</li>
+          <li><span class="contact-label">LinkedIn</span>{profile.linkedin ? <a href={profile.linkedin}>Connect on LinkedIn</a> : <span data-placeholder>[LinkedIn profile URL]</span>}</li>
+          <li><span class="contact-label">GitHub</span><a href={profile.github}>{profile.github.replace(/^https:\/\//, '')}</a></li>
+          <li><span class="contact-label">CV</span><a href="/cv/">View my CV</a></li>
+        </ul>
+      </div>
     </section>
   </div>
 </BaseLayout>
-
-<style>
-  .hero-portrait { width: 96px; height: 96px; object-fit: cover; margin-bottom: 1.4rem; }
-</style>

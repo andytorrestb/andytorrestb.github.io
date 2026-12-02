@@ -17,12 +17,12 @@ const publications = await getCollection('publications', ({ data }) => !data.dra
         {!(profile.resume || profile.academicCv) && <p class="notice">Résumé and academic CV downloads are forthcoming.</p>}
         {(profile.resume || profile.academicCv) && <div class="actions">{profile.resume && <a class="button" href={profile.resume} download>Download résumé</a>}{profile.academicCv && <a class="button button-secondary" href={profile.academicCv} download>Download academic CV</a>}</div>}
         <section class="cv-section"><h2>Summary</h2><p>{profile.description}</p></section>
-        {education.length > 0 && <section class="cv-section"><h2>Education</h2>{education.map(item => <div><h3>{item.degree}{item.ongoing ? ' (ongoing)' : ''}</h3><p>{item.institution} · {item.dates}</p></div>)}</section>}
-        <section class="cv-section"><h2>Research & experience</h2><ExperienceTimeline /></section>
+        {education.length > 0 && <section class="cv-section"><h2>Education</h2>{education.map(item => <div data-placeholder={item.placeholder ? '' : undefined}><h3>{item.degree}{item.ongoing ? ' (ongoing)' : ''}</h3><p>{item.institution} · {item.dates}</p></div>)}</section>}
+        <section class="cv-section"><h2>Research & experience</h2><ExperienceTimeline compact /></section>
         <section class="cv-section"><h2>Selected projects</h2>{projects.map(project => <div><h3><a href={`/projects/${project.data.slug}/`}>{project.data.title}</a></h3><p>{project.data.summary}</p></div>)}</section>
         {publications.length > 0 && <section class="cv-section"><h2>Publications</h2><PublicationList /></section>}
         <section class="cv-section"><h2>Methods & tools</h2><p>Computational gas dynamics; analytical plume models; particle-based workflows; Python; OpenFOAM; STL/VTK geometry; ParaView.</p></section>
-        {awards.length > 0 && <section class="cv-section"><h2>Fellowships & awards</h2><ul>{awards.map(award => <li>{award.title} · {award.organization}, {award.year}</li>)}</ul></section>}
+        {awards.length > 0 && <section class="cv-section"><h2>Fellowships & awards</h2><ul>{awards.map(award => <li data-placeholder={award.placeholder ? '' : undefined}>{award.title} · {award.organization}, {award.year}</li>)}</ul></section>}
       </div>
       <aside class="side-panel"><h2>Professional links</h2><p><a href={profile.github}>GitHub</a></p>{profile.linkedin && <p><a href={profile.linkedin}>LinkedIn</a></p>}{profile.email && <p><a href={`mailto:${profile.email}`}>Professional email</a></p>}<p><a href="/projects/">Engineering case studies</a></p><p><a href="/research/">Research overview</a></p></aside>
     </div>

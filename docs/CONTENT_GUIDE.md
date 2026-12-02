@@ -51,15 +51,24 @@ The existing `README.md` record is an excluded inventory stub, not a publication
 
 ## Experience and biography
 
-Experience records live in `src/content/experience/`. Required metadata: `title`, `organization`, `period` (verified display dates or an honest undated context), `summary`, `order`, `language`, and `draft`. Optional fields include `location`, `startDate`, `endDate`, and a public `source` URL. The Markdown body becomes the expandable description. Lower `order` appears first; exact dates are never fabricated for sorting.
+Experience records live in `src/content/experience/`, one file per role, newest first by `order` (lower appears first). Each entry follows the reference layout: photo, logo, role, organization, team, project, dates, a few paragraphs, and links.
 
-Add verified degree records to `src/data/education.ts` and verified awards to `src/data/awards.ts`, retaining the source fields. Ongoing degrees use `ongoing: true`. Update professional narrative in `src/pages/about.astro` and profile summary in `src/data/profile.ts` as evidence changes. Do not publish private addresses, private phone numbers, restricted procedures, or unrelated personal information.
+- Required: `title` (role), `organization`, `period` (display dates, e.g. `6/2021 – 8/2021`), `order`, `language`, `draft`.
+- Optional: `team`, `project`, `location`, `startDate`, `endDate`; `image` + `imageAlt` + `imageCaption` (+ `imageCreditUrl`); `logo` + `logoAlt`; `links` (list of `label` and `url`, where `url` is a site path like `/projects/pyrpod/` or an `https://` URL).
+- The Markdown body is shown in full: two to four short paragraphs, with the main tools in **bold**.
+- The CV page reuses the same records in a text-only layout, without photos or logos.
+
+**Placeholders.** Entries with `placeholder: true` still contain bracketed text such as `[Role title]`. Replace every bracketed value, swap `/images/placeholders/*.svg` for real images in `public/images/`, then delete the `placeholder` line. `npm run check:output` lists each page that still shows placeholder content. It does not fail the build, so check its output before merging to `main`, because merging deploys the site.
+
+Logos: use an organization’s logo only where its brand rules allow. NASA restricts use of its insignia, so a photo, or no logo, is safer for NASA roles.
+
+Degree records live in `src/data/education.ts` and awards in `src/data/awards.ts`. Both currently hold placeholder entries (`placeholder: true`) for the institutions and awards named in the original brief. Replace the bracketed text, then remove `placeholder`. Awards with the same `group` are shown together under that heading. Ongoing degrees use `ongoing: true`. Skills shown on Home live in `src/data/skills.ts`; list only tools you can discuss. Highlights in the About panel are `profile.highlights`. Update professional narrative in `src/pages/about.astro` and profile summary in `src/data/profile.ts` as evidence changes. Do not publish private addresses, private phone numbers, restricted procedures, or unrelated personal information.
 
 Current interests live in `src/content/interests/`. They use `professional-development` or `concept-development`, not an expertise/completion label. BROVERS remains a concept until documented evidence supports a change.
 
 ## Profile, portrait and approved documents
 
-`src/data/profile.ts` contains optional `linkedin`, `email`, `portrait`, `resume`, and `academicCv` fields. Undefined optional fields produce no links. Verify professional contact URLs before adding them.
+`src/data/profile.ts` contains optional `linkedin`, `email`, `portrait`, `heroImage`, `resume`, and `academicCv` fields. Undefined optional fields produce no links, except in Home’s Contact section, which shows a bracketed placeholder for a missing email or LinkedIn URL. Verify professional contact URLs before adding them.
 
 For an approved résumé or CV:
 
@@ -69,7 +78,7 @@ For an approved résumé or CV:
 4. Update the asset inventory and content audit.
 5. Run `npm run verify`; the output checker permits only the explicitly configured résumé/CV documents. Other public papers require an explicit reviewed allowlist addition in the validator call.
 
-Set `profile.portrait` to the approved image’s absolute site path. The portrait appears on Home and replaces About’s neutral AT placeholder automatically. The authentic geometry figure remains in the hero.
+Set `profile.portrait` to the approved image’s absolute site path. It replaces the headshot placeholder in Home’s About panel and the neutral AT placeholder on the About page. Set `profile.heroImage` to an approved wide photograph for the opening background; aim for at least 1600 × 1000 with enough space for centered white text. Until then the hero uses a plain dark background. The photo is decorative; the visible name and title carry the introduction.
 
 ## Future Spanish and Portuguese editions
 

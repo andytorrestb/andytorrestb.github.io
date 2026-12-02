@@ -1,14 +1,14 @@
 @font-face {
-  font-family: 'Inter Variable';
+  font-family: 'Montserrat Variable';
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  src: url('@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Source Sans 3 Variable';
+  font-family: 'Open Sans Variable';
   font-style: normal;
-  font-weight: 200 900;
+  font-weight: 300 800;
   font-display: swap;
-  src: url('@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2') format('woff2');
+  src: url('@fontsource-variable/open-sans/files/open-sans-latin-wght-normal.woff2') format('woff2');
 }

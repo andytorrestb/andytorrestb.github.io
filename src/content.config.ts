@@ -42,14 +42,20 @@ const publications = defineCollection({
     language, draft: z.boolean().default(true),
   }),
 });
+const link = z.object({ label: z.string(), url: z.string().regex(/^(?:\/|https:\/\/)/, 'Use a site path (/…) or an https:// URL') });
 const experience = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/experience' }),
   schema: z.object({
-    title: z.string(), organization: z.string(), period: z.string(),
-    startDate: z.string().optional(), endDate: z.string().optional(), location: z.string().optional(),
-    summary: z.string(), order: z.number().int(), source: z.url().optional(),
+    title: z.string(), organization: z.string(), team: z.string().optional(), project: z.string().optional(),
+    period: z.string(), startDate: z.string().optional(), endDate: z.string().optional(), location: z.string().optional(),
+    image: z.string().optional(), imageAlt: z.string().optional(), imageCaption: z.string().optional(), imageCreditUrl: z.string().optional(),
+    logo: z.string().optional(), logoAlt: z.string().optional(),
+    links: z.array(link).default([]),
+    order: z.number().int(),
+    // true while any field still shows bracketed placeholder text; the output checker lists these pages.
+    placeholder: z.boolean().default(false),
     language, draft: z.boolean().default(true),
-  }),
+  }).refine(data => (!data.image || Boolean(data.imageAlt)) && (!data.logo || Boolean(data.logoAlt)), { message: 'Images require descriptive alternative text' }),
 });
 const interests = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/interests' }),

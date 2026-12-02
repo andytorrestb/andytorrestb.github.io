@@ -4,6 +4,39 @@ import { profile } from '../../src/data/profile';
 
 const requiredSlugs = ['pyrpod', 'graduate-thesis', 'rarefied-plume', 'senior-design'];
 
+test('the introduction leads directly to the About section', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Learn more', exact: true }).click();
+  await expect(page).toHaveURL(/\/#about$/);
+  await expect(page.getByRole('heading', { name: 'About me', exact: true })).toBeInViewport();
+});
+
+test('homepage sections follow the reference outline', async ({ page }) => {
+  await page.goto('/');
+  expect(await page.locator('main h2').allTextContents()).toEqual(['About me', 'Experience', 'Awards & honors', 'Featured projects', 'Skills', 'Contact']);
+});
+
+test('experience entries show the full role story with a picture instead of a collapsed disclosure', async ({ page }) => {
+  await page.goto('/');
+  const entries = await page.locator('#experience article').all();
+  expect(entries.length).toBeGreaterThanOrEqual(2);
+  for (const entry of entries) {
+    await expect(entry.locator('h3')).toBeVisible();
+    await expect(entry.locator('img').first()).toBeVisible();
+    await expect(entry.locator('.experience-dates')).not.toBeEmpty();
+    await expect(entry.locator('.experience-description p').first()).toBeVisible();
+    await expect(entry.locator('details')).toHaveCount(0);
+  }
+});
+
+test('header links reach homepage sections from other pages', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/projects/');
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Experience', exact: true }).click();
+  await expect(page).toHaveURL(/\/#experience$/);
+  await expect(page.getByRole('heading', { name: 'Experience', exact: true })).toBeInViewport();
+});
+
 test('homepage leads to all four readable project case studies', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Andy Torres', exact: true })).toBeVisible();
@@ -123,6 +156,8 @@ test('primary content and navigation work without JavaScript', async ({ browser 
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:4321/');
+  await page.getByRole('link', { name: 'Learn more', exact: true }).click();
+  await expect(page).toHaveURL(/\/#about$/);
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Projects', exact: true }).click();
   for (const slug of requiredSlugs) await expect(page.locator(`[data-project="${slug}"]`)).toBeVisible();
   await expect(page.getByRole('combobox', { name: 'Color theme' })).toHaveCount(0);
@@ -130,6 +165,21 @@ test('primary content and navigation work without JavaScript', async ({ browser 
   await page.getByText('Technical details: integrating distributed surface loads', { exact: true }).click();
   await expect(page.locator('.katex-display')).toBeVisible();
   await context.close();
+});
+
+test('navigation switches cleanly between the tablet menu and desktop links', async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 900 });
+  await page.goto('/');
+  const menu = page.locator('#menu-toggle');
+  await menu.click();
+  await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await expect(menu).toBeHidden();
+  await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Projects', exact: true })).toBeVisible();
+  await page.setViewportSize({ width: 800, height: 900 });
+  await expect(menu).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeHidden();
 });
 
 for (const theme of ['light', 'dark'] as const) {

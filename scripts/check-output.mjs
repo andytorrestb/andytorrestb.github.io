@@ -39,13 +39,15 @@ export async function validateOutput(directory, { requiredRoutes = expectedRoute
     const tree = parse(await readFile(resolve(root, file), 'utf8'));
     const ids = new Set();
     const references = [];
+    let placeholderCount = 0;
     visit(tree, node => {
       const attributes = Object.fromEntries((node.attrs ?? []).map(attr => [attr.name, attr.value]));
       if (attributes.id) ids.add(attributes.id);
+      if ('data-placeholder' in attributes) placeholderCount++;
       for (const key of ['href', 'src', 'poster']) if (attributes[key]) references.push(attributes[key]);
       if (attributes.srcset) for (const source of attributes.srcset.split(',')) references.push(source.trim().split(/\s+/)[0]);
     });
-    pages.set(file, { ids, references, route: routeFor(file) });
+    pages.set(file, { ids, references, route: routeFor(file), placeholderCount });
   }
 
   function targetFile(pathname) {
@@ -81,7 +83,10 @@ export async function validateOutput(directory, { requiredRoutes = expectedRoute
     const css = await readFile(resolve(root, file), 'utf8');
     for (const match of css.matchAll(/url\(\s*['"]?([^\s)'";]+)['"]?\s*\)/g)) checkReference(match[1], file, `/${file}`);
   }
-  return { pages: pages.size, links, assets, errors, externalLinks: [...externalLinks].sort() };
+  const placeholders = [...pages.values()].filter(page => page.placeholderCount > 0)
+    .map(page => ({ route: page.route, count: page.placeholderCount }))
+    .sort((a, b) => a.route.localeCompare(b.route));
+  return { pages: pages.size, links, assets, errors, placeholders, externalLinks: [...externalLinks].sort() };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
@@ -89,6 +94,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     const { profile } = await import('../src/data/profile.ts');
     const result = await validateOutput(process.argv[2] ?? 'dist', { allowedDocuments: [profile.resume, profile.academicCv].filter(Boolean) });
     console.log(`Checked ${result.pages} HTML pages, ${result.links} internal references, ${result.assets} asset references, and deployment file inventory.`);
+    if (result.placeholders.length) console.warn(`Warning: placeholder content is still shown on ${result.placeholders.map(page => `${page.route} (${page.count})`).join(', ')}. Replace it before merging to main, which deploys the site.`);
     if (result.errors.length) { for (const error of result.errors) console.error(error); process.exitCode = 1; }
     else console.log('All required pages, internal links, fragments, local assets, and publication boundaries passed.');
   } catch (error) { console.error(error.message); process.exitCode = 1; }

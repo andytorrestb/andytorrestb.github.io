@@ -6,8 +6,7 @@ const current = Astro.url.pathname;
 <header class="site-header">
   <div class="container header-inner">
     <a href="/" class="wordmark" aria-label="Andy Torres home">
-      <span class="wordmark-symbol" aria-hidden="true">AT</span>
-      <span><span class="wordmark-name">Andy Torres</span><span class="wordmark-caption">Aerospace Engineer</span></span>
+      <span class="wordmark-name">Andy Torres</span>
     </a>
     <div class="header-controls">
       <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav" data-js-only>{t.menu}</button>
@@ -22,7 +21,7 @@ const current = Astro.url.pathname;
   </div>
 </header>
 <style>
-  @media (min-width: 761px) {
+  @media (min-width: 901px) {
     .header-controls { order: 3; }
     .nav-links { margin-left: auto; }
   }
