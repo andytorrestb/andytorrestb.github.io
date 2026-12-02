@@ -11,7 +11,7 @@ Reviewed 2026-12-02. Repository imagery is reproduced unchanged, with source lin
 | Sora, IBM Plex Mono | Pinned Fontsource npm packages | SIL Open Font License; accompanying texts in `public/licenses/OFL-*.txt` | Local WOFF2 fonts. Latin normal variable headings/body; mono face for technical code. No font CDN requests. |
 | KaTeX equation styles and fonts | Pinned KaTeX npm package | MIT; unchanged package copyright and license in `public/licenses/MIT-KaTeX.txt` | Local mathematical typography used by build-time equations. |
 
-PNG originals are small (approximately 120 KB, 64 KB, 60 KB respectively), preserve scientific labels, and have explicit dimensions. Project imagery uses lazy loading; an optional hero photograph is prioritized when configured. Images retain a neutral white background in both themes. Public image-credit links appear on the relevant pages. No raster conversion was necessary.
+PNG originals are small (approximately 120 KB, 64 KB, 60 KB respectively), preserve scientific labels, and have explicit dimensions. Project imagery uses lazy loading; an optional hero photograph is prioritized when configured. Images sit on neutral white plates on the night-sky background. Public image-credit links appear on the relevant pages. No raster conversion was necessary.
 
 ## Missing approved assets
 

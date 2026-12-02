@@ -1,29 +1,81 @@
 # Design system
 
-The current design follows the owner-selected visual reference, [Taylor Peterson’s portfolio](https://taylorpeterson5.github.io/), and the explicit choice to reorganize Home into clean scrolling sections. It replaces the original engineering-editorial hero/grid with a conventional personal-portfolio layout.
+The site uses a single night-sky scheme: deep space blue, a faint static star field, a thin gold orbit around the name, frosted-glass cards and gold accents, set in Sora. An earlier restyle followed Taylor Peterson’s portfolio closely enough to read as a copy of it (purple accent, Montserrat and Open Sans, white cards on gray), so the owner chose this look, from seven mocked-up directions, to make the site their own. The page outline from that restyle stays. The full rationale is in `docs/superpowers/specs/2026-12-02-night-sky-design.md`.
 
-## Color and themes
+## Color
 
-Semantic colors live in src/styles/tokens.css. Light mode uses a pale-gray page, white content surfaces, dark neutral text and restrained purple accents. Dark mode uses charcoal/plum surfaces and lighter purple links. Scientific figures retain their original white backgrounds and colors. Small shadows separate content rows; headings use a short purple underline.
+There is one scheme and no light/dark switch. `:root` sets `color-scheme: dark`, and the page declares `<meta name="color-scheme" content="dark">`. Semantic colors live in `src/styles/tokens.css`:
 
-System/light/dark preferences, pre-paint initialization, storage fallback and OS changes are preserved. Inline links have a visible underline as well as accent color. The dark hero uses its own accessible foreground/control variables in either page theme.
+| Role | Token | Value |
+|---|---|---|
+| Deep space (page base) | `--page` | `#06071a` |
+| Night (middle of the glow) | `--page-mid` | `#0c0e26` |
+| Midnight glow (top of each page) | `--page-glow` | `#26306b` |
+| Card surface | `--surface` | `#161932` |
+| Tables, code, text placeholders | `--surface-alt` | `#1f2342` |
+| Card hairline | `--surface-border` | `#373a50` |
+| Starlight (headings, primary text) | `--ink` | `#eef0ff` |
+| Paragraphs on cards | `--body` | `#c3c8ec` |
+| Dates, metadata, captions | `--muted` | `#9aa1d0` |
+| Gold accent | `--accent` | `#f5c76b` |
+| Text on gold buttons | `--button-ink` | `#06071a` |
+| Figure plate | `--figure-bg` | `#ffffff` |
+
+Card surfaces are solid colors that look like glass. There are no translucent fills and no `backdrop-filter`, so the axe contrast checks stay reliable. Inline links are gold and underlined. Focus outlines are gold.
+
+## Background, header and hero
+
+The body background is a radial midnight-blue glow at the top of the page that fades through night to deep space. Over it sits a static star field: eight small dots in two offset tiles (280 × 240 and 410 × 350), so the pattern doesn’t read as a grid. It is drawn in CSS, and nothing moves.
+
+The header is transparent on every page, with a hairline below it on inner pages. It shows the light, letter-spaced “Andy Torres” wordmark and starlight links, with gold for hover and the current page. On Home, it becomes solid only while the mobile menu is open.
+
+The Home hero shows the name in Sora Light inside a thin, tilted gold orbit with a small gold “satellite” dot. The orbit is a decorative inline SVG (`.hero-orbit`, `aria-hidden`). Below the name come the role in small gold capitals, the subtitle and a gold “Learn more” button. An approved `profile.heroImage` would render under a dark overlay, with the orbit above it.
 
 ## Typography
 
-Locally hosted Montserrat variable for headings, Open Sans variable for body, and IBM Plex Mono for technical code. These match the reference’s heading/body families while keeping font delivery local. Latin WOFF2 faces use font-display swap and include SIL Open Font License notices.
+Sora (variable, locally hosted from Fontsource) is used for headings and body, and IBM Plex Mono for code. The faces are Latin WOFF2 files with `font-display: swap`, and their SIL Open Font License texts are in `public/licenses/`.
 
-Body text is 16 px at the default root size with a 1.75 line height. Secondary metadata is 12–13 px; regular controls are 14–15 px. Headings use a conventional hierarchy with less tracking and fewer technical labels.
+| Use | Weight |
+|---|---|
+| Display text (hero name, page titles) | 300 |
+| Body | 400 |
+| Headings | 500–600 |
+
+Headings use no negative tracking. Body text is 16 px with a 1.75 line height.
 
 ## Layout and components
 
-The content width is 1100 px with fluid gutters. Home follows the reference’s outline: a centered dark opening, then About (headshot, highlights, education, introduction and a CV card), Experience, Awards & honors, Featured projects, Skills and Contact. Header links jump to those sections from any page, and Projects and Research keep their own pages. Each experience entry is a white card: photo on the left; logo, role, organization and team, then a rule, project and dates, the full description and links on the right. Cards stack on narrow screens. Awards and skill groups are white cards in an auto-fitting grid, and skills appear as rounded tags. Placeholder images (`public/images/placeholders/`) are plain gray SVGs until real photos are supplied. An approved optional profile.heroImage can provide a wide hero photo; the current solid background does not imply a missing or fabricated image. An approved profile.portrait replaces the headshot placeholder in the About panel; the geometry illustration now appears in the graduate research experience entry.
+The content width is 1100 px with fluid gutters. Home runs: hero, About, Experience, Awards & honors, Featured projects, Skills and Contact. Header links reach those sections from any page, and Projects and Research keep their own pages.
 
-All standalone routes remain. Projects, Research, About, CV and case studies share the same typography, surfaces and controls. Project cards are single rows on desktop and stack on smaller screens. Images remain fully contained; data attributes, collection-driven links and filtering contracts are unchanged.
+- **Section headings** are small uppercase letter-spaced gold labels with a gold hairline running to the right. A muted one-line description sits beneath where there is one.
+- **Cards** have a solid surface, a one-pixel hairline border, a 12 px radius and no shadow. This covers the About panel, experience entries, project cards, awards, skill groups, the Contact panel and the inner-page layout panel.
+- **Experience entries** keep their layout: photo on the left; logo, role, organization (gold capitals) and team, then a rule, project and dates, the full description and links on the right. They stack on narrow screens. The CV page reuses them in a compact text-only form.
+- **Pills.** Skill tags and status labels are pills. Buttons and project filters are pill-shaped too.
+- **Figures** keep their original colors on rounded white plates. Real photographs fill their frame, so no white shows around them.
+- **Placeholder images** (`public/images/placeholders/`) are plain gray SVGs until real photos are supplied.
 
-Header/menu behavior uses a consistent 900/901 px breakpoint in CSS, scoped navigation styles and the resize handler. Without JavaScript, the navigation remains visible. Narrow content switches to a single column at 700 px. Print styles keep the CV readable and omit controls.
+Header and menu behavior uses a consistent 900/901 px breakpoint in CSS, the scoped navigation styles and the resize handler. Without JavaScript, the navigation remains visible. Narrow content switches to a single column at 700 px.
+
+Print removes the glow, stars and orbit and prints black on white with plain gray borders, so the CV stays readable on paper.
 
 ## Accessibility
 
-Native links, select and details controls, skip navigation, focus indicators, descriptive image alternatives, live filter counts, mathematical markup and reduced-motion support are retained. Learn More is a native #about link and works without JavaScript. Tests cover the requested five widths, both-theme axe rules, keyboard/mobile behavior, storage failure and technical details.
+The site keeps:
+- native links, buttons and details controls;
+- skip navigation and visible focus indicators;
+- descriptive image alternatives and live filter counts;
+- mathematical markup;
+- reduced-motion support.
 
-Automated checks do not replace manual assistive-technology or real-device review. No animations, tracking scripts, borrowed personal photos, invented credentials, or reference-owner content were added.
+The stars and orbit are decorative and hidden from assistive technology. Learn More is a native `#about` link and works without JavaScript.
+
+The tests cover:
+- the five requested widths;
+- axe rules on the primary pages and on an opened technical disclosure;
+- the single scheme, including for visitors with an old saved theme preference;
+- the Sora typeface and the one-row header at 901–1024 px;
+- keyboard and mobile behavior;
+- print;
+- technical details.
+
+Automated checks do not replace manual assistive-technology or real-device review. No animations, tracking scripts, borrowed personal photos, invented credentials or reference-owner content were added.

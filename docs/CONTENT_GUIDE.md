@@ -37,7 +37,7 @@ Optional fields: `repository` (absolute URL), `startDate`, `endDate`, `contribut
 
 Put reviewed imagery under `public/images/projects/`. Add `coverImage: /images/projects/your-image.webp`, descriptive `coverAlt`, and an accurate `coverCaption`. Add its source, rights, release status, dimensions, and limitations to `ASSET_INVENTORY.md`; update `src/pages/credits.astro` when reusing licensed material.
 
-`visual` selects the existing cover treatment: `pyrpod` (wide logo), `plume` (full uncropped figure), `thesis` (research placeholder), or `design` (design placeholder). Images are contained, not color-inverted in dark mode. Keep labels readable and provide the original/full-size link. Do not invent a figure merely to fill a space. Small original PNGs may be preferable to lossy conversions for technical labels.
+`visual` selects the existing cover treatment: `pyrpod` (wide logo), `plume` (full uncropped figure), `thesis` (research placeholder), or `design` (design placeholder). Images are contained on white plates and never color-inverted. Keep labels readable and provide the original/full-size link. Do not invent a figure merely to fill a space. Small original PNGs may be preferable to lossy conversions for technical labels.
 
 ### Equations, technical details and tables
 
@@ -78,7 +78,7 @@ For an approved résumé or CV:
 4. Update the asset inventory and content audit.
 5. Run `npm run verify`; the output checker permits only the explicitly configured résumé/CV documents. Other public papers require an explicit reviewed allowlist addition in the validator call.
 
-Set `profile.portrait` to the approved image’s absolute site path. It replaces the headshot placeholder in Home’s About panel and the neutral AT placeholder on the About page. Set `profile.heroImage` to an approved wide photograph for the opening background; aim for at least 1600 × 1000 with enough space for centered white text. Until then the hero uses a plain dark background. The photo is decorative; the visible name and title carry the introduction.
+Set `profile.portrait` to the approved image’s absolute site path. It replaces the headshot placeholder in Home’s About panel and the neutral AT placeholder on the About page. Set `profile.heroImage` to an approved wide photograph for the opening background; aim for at least 1600 × 1000 with enough space for centered white text. Until then the hero shows the night sky and gold orbit; an approved photo appears under a dark overlay with the orbit above it. The photo is decorative; the visible name and title carry the introduction.
 
 ## Future Spanish and Portuguese editions
 

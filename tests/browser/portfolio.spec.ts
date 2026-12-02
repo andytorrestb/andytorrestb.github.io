@@ -279,6 +279,19 @@ test('CV shows only configured document downloads and supports print', async ({ 
   await expect(page.locator('.site-header')).toBeHidden();
 });
 
+test('printed pages are black on white without the night sky', async ({ page }) => {
+  await page.emulateMedia({ media: 'print' });
+  for (const route of ['/cv/', '/']) {
+    await page.goto(route);
+    expect(await page.evaluate(() => ({
+      bg: getComputedStyle(document.body).backgroundColor,
+      image: getComputedStyle(document.body).backgroundImage,
+      ink: getComputedStyle(document.querySelector('main h1')!).color,
+    }))).toEqual({ bg: 'rgb(255, 255, 255)', image: 'none', ink: 'rgb(0, 0, 0)' });
+  }
+  await expect(page.locator('.hero-orbit')).toBeHidden();
+});
+
 test('404 provides a useful route back to the project library', async ({ page }) => {
   await page.goto('/404.html');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://andytorrestb.github.io/404.html');

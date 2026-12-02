@@ -8,14 +8,14 @@ html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
 body { margin: 0; color: var(--ink); font: 1rem/1.75 var(--font-body); -webkit-font-smoothing: antialiased;
   background-color: var(--page);
   background-image:
-    radial-gradient(circle at 20px 30px, #ffffffbf 1px, transparent 1.6px),
-    radial-gradient(circle at 140px 70px, #cfd6ff99 0.8px, transparent 1.4px),
-    radial-gradient(circle at 240px 20px, #ffffff99 1px, transparent 1.6px),
-    radial-gradient(circle at 60px 150px, #cfd6ffbf 0.8px, transparent 1.4px),
-    radial-gradient(circle at 210px 130px, #ffffffbf 1.2px, transparent 1.8px),
-    radial-gradient(circle at 100px 290px, #cfd6ff99 0.8px, transparent 1.4px),
-    radial-gradient(circle at 350px 250px, #ffffff99 1px, transparent 1.6px),
-    radial-gradient(circle at 330px 40px, #ffffffbf 0.8px, transparent 1.4px),
+    radial-gradient(circle at 20px 30px, #ffffff73 1px, transparent 1.6px),
+    radial-gradient(circle at 140px 70px, #cfd6ff59 0.8px, transparent 1.4px),
+    radial-gradient(circle at 240px 20px, #ffffff59 1px, transparent 1.6px),
+    radial-gradient(circle at 60px 150px, #cfd6ff73 0.8px, transparent 1.4px),
+    radial-gradient(circle at 210px 130px, #ffffff73 1.2px, transparent 1.8px),
+    radial-gradient(circle at 100px 290px, #cfd6ff59 0.8px, transparent 1.4px),
+    radial-gradient(circle at 350px 250px, #ffffff59 1px, transparent 1.6px),
+    radial-gradient(circle at 330px 40px, #ffffff73 0.8px, transparent 1.4px),
     radial-gradient(ellipse 90rem 50rem at 72% 0, var(--page-glow), var(--page-mid) 45%, transparent 100%);
   background-size: 280px 240px, 280px 240px, 280px 240px, 280px 240px, 410px 350px, 410px 350px, 410px 350px, 410px 350px, 100% 50rem;
   background-repeat: repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, no-repeat; }
@@ -307,13 +307,16 @@ details > :last-child { margin-bottom: 1.2rem; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 @media print {
-  :root { --page: #fff; --surface: #fff; --surface-alt: #f2f2f2; --ink: #000; --muted: #333; --accent: #222; --rule: #ccc; color-scheme: light; }
+  :root { --page: #fff; --surface: #fff; --surface-alt: #f2f2f2; --ink: #000; --body: #000; --muted: #333; --accent: #222; --accent-soft: #f2f2f2; --accent-rule: #ccc; --rule: #ccc; --surface-border: #ccc; color-scheme: light; }
+  body { background: #fff; color: #000; }
+  .hero-orbit { display: none; }
+  .about-panel, .resume-card, .project-card, .experience-entry, .award, .skill-group, .contact-panel, .page-layout { border-color: #ccc; border-radius: 0; }
   body { font-size: 10.5pt; line-height: 1.5; }
   .container { width: 100%; }
   .site-header, .site-footer, .skip-link, .cv-print, .filter-bar { display: none !important; }
   .page-heading { padding-block: 0 1rem; }
   .page-heading h1 { font-size: 26pt; }
-  .page-layout { display: block; padding: 0; box-shadow: none; }
+  .page-layout { display: block; padding: 0; border: 0; }
   .cv-section { break-inside: avoid; margin-block: 1rem; padding-top: .6rem; }
   a { color: var(--ink); }
   @page { margin: 18mm; }

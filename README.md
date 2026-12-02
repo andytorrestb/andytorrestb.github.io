@@ -33,7 +33,7 @@ npm run build
 npm run test:browser
 ```
 
-The suite starts and stops its own production preview on `127.0.0.1:4321`; keep that port free. Astro 7 allows one preview per checkout; stop an existing preview with `npm run preview -- stop` before running the suite. It exercises themes and persistence, system changes, inaccessible storage, filters, keyboard mobile navigation, technical disclosures, print, the five specified widths, no-JavaScript access, and axe accessibility checks in both themes. Screenshots are written to `docs/screenshots/`. Chromium is the tested browser; Firefox, Safari and manual assistive-technology testing are not implied.
+The suite starts and stops its own production preview on `127.0.0.1:4321`; keep that port free. Astro 7 allows one preview per checkout; stop an existing preview with `npm run preview -- stop` before running the suite. It exercises the single night-sky scheme and typeface, filters, keyboard mobile navigation, technical disclosures, print, the five specified widths, no-JavaScript access, and axe accessibility checks. Screenshots are written to `docs/screenshots/`. Chromium is the tested browser; Firefox, Safari and manual assistive-technology testing are not implied.
 
 For a workspace-local browser download on PowerShell:
 
@@ -54,7 +54,7 @@ src/components/         Navigation, footer, projects, timeline, publication list
 src/content/            Markdown/MDX projects, publications, experience, interests
 src/data/               Profile, navigation, education, awards, English UI strings
 src/layouts/            Shared semantic document and SEO metadata
-src/lib/                Tested theme/category behavior
+src/lib/                Tested category and date behavior
 src/pages/              Home, Projects, four case studies, Research, About, CV, credits, 404
 src/scripts/            Small progressive-enhancement interactions
 src/styles/             Semantic tokens, local fonts, responsive and print styles
@@ -66,7 +66,7 @@ docs/                   Content, assets, design, deployment, QA and screenshots
 ## Content and deployment
 
 - [Content guide](docs/CONTENT_GUIDE.md): add a project, publication or experience record; replace figures; update approved PDFs; prepare future translations.
-- [Design system](docs/DESIGN_SYSTEM.md): tokens, typography, themes, responsive behavior and accessibility choices.
+- [Design system](docs/DESIGN_SYSTEM.md): tokens, typography, the night-sky scheme, responsive behavior and accessibility choices.
 - [Deployment guide](docs/DEPLOYMENT.md): GitHub Pages settings, permissions and publication steps.
 - [Verification report](docs/VERIFICATION_REPORT.md): actual results, limitations and missing content.
 
