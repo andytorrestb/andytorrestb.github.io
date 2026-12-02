@@ -5,7 +5,7 @@ import { z } from 'astro/zod';
 const language = z.enum(['en', 'es', 'pt']).default('en');
 const source = z.object({ label: z.string(), url: z.url() });
 const projects = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects', generateId: ({ entry }) => entry }),
   schema: z.object({
     title: z.string(),
     slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
@@ -36,7 +36,7 @@ const publications = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/publications' }),
   schema: z.object({
     title: z.string(), authors: z.array(z.string()).min(1), venue: z.string(),
-    year: z.number().int(), url: z.url(), doi: z.string().optional(),
+    year: z.number().int(), url: z.url().optional(), doi: z.string().optional(),
     paper: z.string().optional(), bibtex: z.string().optional(),
     kind: z.enum(['publication', 'presentation']).default('publication'),
     language, draft: z.boolean().default(true),

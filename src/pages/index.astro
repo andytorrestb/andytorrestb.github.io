@@ -12,12 +12,13 @@ const interests = (await getCollection('interests', ({ data }) => !data.draft &&
   <div class="container">
     <section class="hero" aria-labelledby="intro-title">
       <div>
+        {profile.portrait && <img class="hero-portrait" src={profile.portrait} alt="Andy Torres" width="96" height="96" />}
         <p class="eyebrow">Aerospace engineer · Computational physics</p>
         <h1 id="intro-title">Andy Torres</h1>
         <p class="hero-subtitle">Research & spaceflight.</p>
-        <p class="lead">I work at the intersection of computational aerospace engineering, rarefied gas dynamics, and scientific software—turning physical questions into inspectable engineering workflows.</p>
+        <p class="lead">I build scientific software to study rarefied gas flows and spacecraft plume interactions. My work connects physical models, computational methods, and the engineering questions they can help answer.</p>
         <div class="hero-actions"><a class="button" href="/projects/">Explore projects</a><a class="button button-secondary" href="/cv/">View CV</a></div>
-        <div class="hero-footnote"><span aria-hidden="true"></span><a href={profile.github}>Find my work on GitHub</a></div>
+        <div class="hero-footnote"><span aria-hidden="true"></span><a href={profile.github}>GitHub</a>{profile.linkedin && <a href={profile.linkedin}>LinkedIn</a>}</div>
       </div>
       <figure class="workbench">
         <div class="workbench-header"><span class="eyebrow">From the research workbench</span></div>
@@ -28,28 +29,32 @@ const interests = (await getCollection('interests', ({ data }) => !data.draft &&
 
     <section class="highlights" aria-label="Areas of work">
       <div class="highlight"><h2>Computational physics</h2><p>Rarefied flows & plume impingement</p></div>
-      <div class="highlight"><h2>Scientific software</h2><p>Reproducible, inspectable analysis</p></div>
-      <div class="highlight"><h2>Spacecraft engineering</h2><p>Connecting models to engineering questions</p></div>
+      <div class="highlight"><h2>Scientific software</h2><p>Analysis tools & simulation workflows</p></div>
+      <div class="highlight"><h2>Spacecraft engineering</h2><p>Surface loads & model comparisons</p></div>
       {awards.map(award => <div class="highlight"><h2>{award.title}</h2><p>{award.organization} · {award.year}</p></div>)}
     </section>
 
     <section class="section" aria-labelledby="selected-work">
-      <div class="section-heading"><div><p class="eyebrow">Selected work</p><h2 id="selected-work">The engineering, in detail.</h2><p class="section-intro">Scientific software, research questions, and the reasoning behind them. Each case study makes its evidence and limitations explicit.</p></div><a href="/projects/">View project library</a></div>
+      <div class="section-heading"><div><p class="eyebrow">Selected work</p><h2 id="selected-work">Engineering projects</h2><p class="section-intro">Plume modeling, scientific software, and ongoing research.</p></div><a href="/projects/">All projects</a></div>
       <div class="project-grid">{projects.map(project => <ProjectCard project={project} />)}</div>
     </section>
 
     <section class="section split-section" aria-labelledby="experience-title">
-      <div><p class="eyebrow">Professional experience</p><h2 id="experience-title">A foundation in research & engineering.</h2><p>Public software contributions and ongoing research form the work documented here.</p><p><a href="/cv/">View professional profile</a></p></div>
+      <div><p class="eyebrow">Experience</p><h2 id="experience-title">Research & software</h2><p>Ongoing aerospace research and public software contributions.</p><p><a href="/cv/">View profile</a></p></div>
       <ExperienceTimeline />
     </section>
 
     <section class="section" aria-labelledby="research-title">
-      <div class="research-feature"><div><p class="eyebrow">Research & academic contributions</p><h2 id="research-title">Understanding where a model holds.</h2><p>My research direction examines the assumptions that separate collisionless and collisional plume predictions, and what those differences mean for spacecraft surface interactions.</p><a href="/research/">Explore the research</a></div><div class="research-topics"><p>Rarefied gas dynamics & kinetic models</p><p>Plume expansion & surface impingement</p><p>Verification, uncertainty & model applicability</p><p>Scientific software as a research instrument</p></div></div>
+      <div class="research-feature"><div><p class="eyebrow">Research</p><h2 id="research-title">Plumes & surface interactions</h2><p>I study how collisionless and collisional plume models differ, and what those differences mean for spacecraft surface loads.</p><a href="/research/">Explore research</a></div><div class="research-topics"><p>Rarefied gas dynamics</p><p>Plume expansion & impingement</p><p>Uncertainty & model limits</p><p>Scientific computing</p></div></div>
     </section>
 
     <section class="section" aria-labelledby="interests-title">
-      <div class="section-heading"><div><p class="eyebrow">Looking ahead</p><h2 id="interests-title">Current interests</h2><p class="section-intro">Questions I’m exploring alongside my established computational work.</p></div></div>
-      <div class="interest-grid">{interests.map(interest => <article class="interest"><span class="status-label">{interest.data.status === 'concept-development' ? 'Concept development' : 'Professional development'}</span><h3>{interest.data.title}</h3><p>{interest.data.summary}</p>{interest.data.status === 'concept-development' && <p class="meta" style="margin-top: 1rem">An emerging concept; no completed system or validated mission design is claimed.</p>}</article>)}</div>
+      <div class="section-heading"><div><p class="eyebrow">Looking ahead</p><h2 id="interests-title">Current interests</h2><p class="section-intro">Concepts and skills I’m developing.</p></div></div>
+      <div class="interest-grid">{interests.map(interest => <article class="interest"><span class="status-label">{interest.data.status === 'concept-development' ? 'Concept development' : 'Professional development'}</span><h3>{interest.data.title}</h3><p>{interest.data.summary}</p></article>)}</div>
     </section>
   </div>
 </BaseLayout>
+
+<style>
+  .hero-portrait { width: 96px; height: 96px; object-fit: cover; margin-bottom: 1.4rem; }
+</style>

@@ -9,6 +9,7 @@ Reviewed 2026-12-01. Repository imagery is reproduced unchanged, with source lin
 | `public/images/projects/legacy-plume-pressure.png` | [legacy particle-resolution study image](https://github.com/andytorrestb/rarefiedPlume/blob/01a057f1f9dfe56d347f7ca2edba994e94b2ba5e/cases/solar_panel_particle_resolution_study/Fnum_2.5e15/plume_pressure_h_5_m.0000.png) | Public GPL-3.0-or-later repository; unchanged historical output | Surface-pressure contour. Not physically validated; legacy case not currently runnable on the supported stack. 830 × 771 PNG. |
 | `public/favicon.svg` | Original AT typographic monogram | Created for this portfolio | Small identity asset, not an engineering diagram. |
 | Inter, Source Sans 3, IBM Plex Mono | Pinned Fontsource npm packages | SIL Open Font License; accompanying texts in `public/licenses/OFL-*.txt` | Local WOFF2 fonts. Latin normal variable faces for headings/body; normal mono face for labels. No font CDN requests. |
+| KaTeX equation styles and fonts | Pinned KaTeX npm package | MIT; unchanged package copyright and license in `public/licenses/MIT-KaTeX.txt` | Local mathematical typography used by build-time equations. |
 
 PNG originals are small (approximately 120 KB, 64 KB, 60 KB respectively), preserve scientific labels, and have explicit dimensions. Below-fold imagery uses lazy loading; the hero is prioritized. Images retain a neutral white background in both themes. Public image-credit links appear on the relevant pages. No raster conversion was necessary.
 

@@ -1,6 +1,6 @@
 # Aerospace Portfolio Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Deliver a tested, maintainable static engineering portfolio and GitHub Pages deployment configuration.
 
@@ -28,24 +28,24 @@
 ### Task 1: Verified content and static foundation
 **Files:** `package.json`, `package-lock.json`, `astro.config.mjs`, `tsconfig.json`, `src/content.config.ts`, `src/content/**`, `src/data/**`, `src/lib/**`, `tests/unit/**`, `public/images/**`, `docs/CONTENT_AUDIT.md`, `docs/ASSET_INVENTORY.md`.
 **Interfaces:** Project records expose slug/title/summary/categories/status/featuredOrder/cover/role/evidence/references/related/language/draft. Publications and experience support draft suppression. Profile data omits absent optional contact/document values.
-- [ ] Inspect repository source/tests and asset licensing; record specific source URLs and revisions.
-- [ ] Write and run failing behavior tests for safe theme preference/resolution and multi-category filtering (invalid theme falls back to system; all category shows all; category matching is exact).
-- [ ] Implement tested helpers, current compatible dependency/configuration, validated content, and source-backed project text.
-- [ ] Run unit tests and `npm run check`; expected: all unit tests pass and Astro reports zero errors.
+- [x] Inspect repository source/tests and asset licensing; record specific source URLs and revisions.
+- [x] Write and run failing behavior tests for safe theme preference/resolution and multi-category filtering (invalid theme falls back to system; all category shows all; category matching is exact).
+- [x] Implement tested helpers, current compatible dependency/configuration, validated content, and source-backed project text.
+- [x] Run unit tests and `npm run check`; expected: all unit tests pass and Astro reports zero errors.
 
 ### Task 2: Complete responsive portfolio
 **Files:** `src/components/**`, `src/layouts/**`, `src/pages/**`, `src/styles/**`, `src/scripts/**`, `tests/browser/**`, `playwright.config.ts`, `public/favicon.svg`, `public/robots.txt`.
 **Interfaces:** Consumes Task 1 collections, profile and helper functions. Produces static routes and accessible theme, menu, filter, and disclosure controls.
-- [ ] Write browser acceptance tests for project routes, navigation, themes/persistence/system changes/blocked storage, filters, disclosures, no-JavaScript navigation, and the five specified widths; run before implementing the pages.
-- [ ] Build the shared shell, homepage in specified section order, project library and four detail pages, Research, About, printable CV, and 404.
-- [ ] Render KaTeX equations, local fonts, metadata/structured data, and neutral-context scientific figures; omit optional links when absent.
-- [ ] Run build and browser tests; expected: all specified pages exist, interactions work, and no horizontal overflow.
+- [x] Write browser acceptance tests for project routes, navigation, themes/persistence/system changes/blocked storage, filters, disclosures, no-JavaScript navigation, and the five specified widths; run before implementing the pages.
+- [x] Build the shared shell, homepage in specified section order, project library and four detail pages, Research, About, printable CV, and 404.
+- [x] Render KaTeX equations, local fonts, metadata/structured data, and neutral-context scientific figures; omit optional links when absent.
+- [x] Run build and browser tests; expected: all specified pages exist, interactions work, and no horizontal overflow.
 
 ### Task 3: Validation, deployment preparation, and documentation
 **Files:** `scripts/check-output.mjs`, `scripts/check-external-links.mjs`, `tests/unit/output.test.mjs`, `.github/workflows/checks.yml`, `.github/workflows/deploy.yml`, `README.md`, `docs/CONTENT_GUIDE.md`, `docs/DESIGN_SYSTEM.md`, `docs/DEPLOYMENT.md`, `docs/VERIFICATION_REPORT.md`, `docs/screenshots/**`.
 **Interfaces:** Consumes Task 2 `dist/`; output validator rejects broken routes, fragments, missing local assets and deployment leakage. Workflow uses the same verification commands locally and in CI.
-- [ ] Write and run failing fixture tests for the output checker: valid site succeeds, broken route/fragment/asset fail, private-document/source leakage fails.
-- [ ] Implement output/external link validation and minimal-permission CI/Pages workflows.
-- [ ] Complete maintenance instructions, source/asset inventories and actual verification report.
-- [ ] Run `npm ci`, unit tests, `npm run check`, production build, output validation, browser/a11y checks and representative screenshots; expected: pass with actual evidence recorded.
-- [ ] Obtain an independent code review via the applicable review skill, address material findings, and report remaining content gaps and unperformed deployment explicitly.
+- [x] Write and run failing fixture tests for the output checker: valid site succeeds, broken route/fragment/asset fail, private-document/source leakage fails.
+- [x] Implement output/external link validation and minimal-permission CI/Pages workflows.
+- [x] Complete maintenance instructions, source/asset inventories and actual verification report.
+- [x] Run `npm ci`, unit tests, `npm run check`, production build, output validation, browser/a11y checks and representative screenshots; expected: pass with actual evidence recorded.
+- [x] Obtain an independent code review via the applicable review skill, address material findings, and report remaining content gaps and unperformed deployment explicitly.

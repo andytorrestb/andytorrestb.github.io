@@ -1,8 +1,8 @@
 ---
 title: BROVERS — Distributed Lunar Exploration
-summary: Exploring distributed lunar robotic architectures, sustainable exploration, and the mission design questions that connect them.
+summary: Developing a concept for distributed lunar robotics, sustainable exploration, and mission design.
 order: 2
 status: concept-development
 ---
 
-An emerging concept, not a completed system. No validated mission architecture, completed trade study, or flight-ready hardware is claimed.
+Concept development; no completed system or validated mission architecture.

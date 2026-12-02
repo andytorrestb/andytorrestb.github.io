@@ -1,7 +1,7 @@
 ---
 title: rarefiedPlume
 slug: rarefied-plume
-summary: Reproducible case generation and analysis tools for investigating rarefied plume expansion and impingement.
+summary: Python and OpenFOAM tools for generating rarefied plume cases, computing analytical comparisons, and analyzing expansion and surface impingement.
 categories: [Scientific Software, Computational Engineering]
 status: active-development
 featured: true
@@ -12,11 +12,10 @@ coverCaption: Historical repository output, retained as a workflow illustration.
 visual: plume
 repository: https://github.com/andytorrestb/rarefiedPlume
 technologies: [Python, OpenFOAM, DSMC, ParaView]
-role: Repository owner and named author of the plumetools package in its public project metadata.
+role: Repository owner and named author of plumetools in the public package metadata.
 contributions:
-  - Public package metadata names Andy Torres as the author of plumetools.
-  - The repository contains analytical comparison code, case generators, post-processing tools, and documented workflow limitations.
-evidence: Public source and documentation inspected. The repository states that no result is physically validated.
+  - Analytical comparison code, case generators, and post-processing tools.
+evidence: Source and documentation inspected. Smoke runs demonstrate workflow execution; no result is physically validated. Legacy solar-panel cases require an older solver fork.
 related: [graduate-thesis, pyrpod]
 references:
   - label: Repository overview and active case families
@@ -30,25 +29,23 @@ references:
 language: en
 ---
 
-## The engineering question
+## Engineering question
 
-Where can a collisionless description of a spacecraft exhaust plume provide useful insight, and where do intermolecular collisions change the answer? rarefiedPlume provides test cases and utilities for examining that question in a reproducible computational workflow.
+When does a collisionless plume model help, and when do intermolecular collisions change its predictions?
 
-## A case-centered workflow
+## Case workflow
 
-The current repository combines DSMC case families on standard OpenFOAM `dsmcFoam` with the Python `plumetools` package. Active cases use configuration-driven generation; analytical solutions provide comparison quantities where available. The repository documents pre-run checks, computational requirements, post-processing, and the limits of each case family.
+rarefiedPlume combines standard OpenFOAM `dsmcFoam` cases with the Python `plumetools` package. Configuration files drive case generation; analytical solutions provide comparison quantities where available. Documentation covers pre-run checks, computing requirements, and post-processing.
 
-The analytical circular-exit implementation derives moments from a drifting Maxwellian restricted to trajectories originating at the exit disk. Its source documents assumptions and independently checkable limiting behavior.
+The circular-exit model derives moments from a drifting Maxwellian restricted to trajectories originating at the exit disk, with documented assumptions and limiting behavior.
 
-## What the evidence supports
+## Implemented scope
 
-Case generation, analytical calculations, and post-processing utilities are implemented. Recorded smoke runs support pipeline execution. They do **not** establish physical validation, production readiness across all Knudsen numbers, or a completed convergence campaign.
+Case generation, analytical calculations, and post-processing are implemented. Convergence studies and independent physical comparisons remain future work.
 
-Several legacy solar-panel cases require an older solver fork and are not runnable on the supported stack. The historical image above illustrates repository output only; it does not demonstrate a verified engineering prediction.
+## Related research
 
-## Relation to the broader research
-
-This software shares the thesis’s questions about rarefied gas dynamics and model applicability. PyRPOD addresses the integrated spacecraft-analysis context. These are conceptual connections; this portfolio does not claim that rarefiedPlume is a direct PyRPOD dependency.
+The software explores the thesis’s questions about rarefied flow and model applicability. Its connection to PyRPOD is conceptual: plume physics within spacecraft analysis.
 
 <details>
 <summary>Technical details: interpreting the Knudsen number</summary>
@@ -59,15 +56,13 @@ $$
 \mathrm{Kn}=\frac{\lambda}{L}.
 $$
 
-The definition of $L$ and the location used to evaluate the gas properties must be stated before comparing cases. An exit Knudsen number describes the source condition; it does not imply a spatially uniform flow regime throughout an expanding plume.
-
-This is a definition used to discuss the models, not a reported simulation result.
+Comparisons require a stated $L$ and a location for evaluating gas properties. Exit Knudsen number describes the source condition; the flow regime can change as the plume expands.
 
 </details>
 
 <details>
-<summary>Known limitations and next steps</summary>
+<summary>Limitations and next steps</summary>
 
-The repository documents unrun production configurations, unresolved interface choices, resolution limits, and legacy cases whose figures cannot currently be regenerated. The next scientific step is evidence appropriate to each case: convergence, statistical assessment, and independent physical comparison. No universal error threshold is claimed here.
+Open work includes production runs, interface choices, resolution studies, and regenerating legacy figures on a supported stack. Each case needs convergence and statistical assessment, followed by independent physical comparison.
 
 </details>

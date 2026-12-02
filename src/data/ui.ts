@@ -14,7 +14,7 @@ export const ui = {
     related: 'Related work',
     technical: 'Technical details',
     sources: 'Sources & references',
-    footerNote: 'A personal portfolio. Views are my own and do not represent NASA, a university, or any other organization.',
+    footerNote: 'Personal portfolio. Views do not represent NASA or a university.',
     statuses: {
       completed: 'Completed',
       'active-development': 'Active development',

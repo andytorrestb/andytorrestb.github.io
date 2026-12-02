@@ -1,7 +1,7 @@
 ---
 title: PyRPOD
 slug: pyrpod
-summary: Connecting spacecraft maneuvers, thruster firing histories, and plume–surface interactions in a Python analysis framework.
+summary: Python tools connecting prescribed spacecraft maneuvers and thruster firing histories to plume interactions, surface loads, and visualization.
 categories: [Scientific Software, Spacecraft Engineering, Computational Engineering]
 status: active-development
 featured: true
@@ -12,11 +12,10 @@ coverCaption: Original PyRPOD repository artwork. Project imagery, not a flight-
 visual: pyrpod
 repository: https://github.com/andytorrestb/PyRPOD
 technologies: [Python, NumPy, SciPy, STL / VTK, ParaView]
-role: Contributor to the shared PyRPOD codebase; the linked repository is a fork of plume-kit/PyRPOD.
+role: Contributor to shared PyRPOD software; this repository is a fork of plume-kit/PyRPOD.
 contributions:
-  - Public commit history records contributions to plume-validation study documentation and tests.
-  - Specific individual implementation ownership should be assessed from the linked commits rather than inferred from repository ownership.
-evidence: Source code and test infrastructure inspected; simulations and physical validation were not reproduced for this portfolio.
+  - Plume-study tests and documentation recorded in public commits.
+evidence: Source and tests inspected. Scientific runs and physical validation were not reproduced; some tests and full six-degree-of-freedom methods remain placeholders.
 related: [rarefied-plume, graduate-thesis]
 references:
   - label: Project overview and reproducible entry points
@@ -30,30 +29,28 @@ references:
 language: en
 ---
 
-## The engineering question
+## Engineering question
 
-How do thruster placement and a prescribed approach maneuver affect the loads imposed on nearby spacecraft surfaces? PyRPOD brings vehicle geometry, firing histories, and plume calculations into a common analysis workflow for early engineering studies.
+How do thruster placement and a prescribed approach maneuver affect nearby spacecraft surfaces?
 
-## From geometry to engineering loads
+## From geometry to loads
 
-The public implementation accepts case configurations and spacecraft meshes, processes jet firing histories, evaluates plume strikes, and exports data for visualization. Prescribed angle-and-distance sweeps organize repeated cases and component-level load summaries.
+PyRPOD combines spacecraft meshes, case settings, firing histories, and plume-strike calculations. It exports visualization data and supports prescribed angle-and-distance sweeps.
 
-The surface-load module integrates per-face pressure and shear into resultant forces and moments. It also records peak loads and a carefully defined line of action. STL and VTK conversion connects geometry preparation to ParaView inspection.
+The surface-load module integrates per-face pressure and shear into forces and moments, tracks peak loads, and defines the resultant’s line of action.
 
-| Area | Evidence in the public implementation |
+| Area | Implementation |
 | --- | --- |
-| Jet firing histories | Generation and processing modules; prescribed firing plans |
-| Plume interactions | Per-face pressure, shear stress, and heat-flux calculations |
-| Integrated loads | Force, moment, center-of-pressure definition, and residual couple |
-| Trade studies | Configured sweeps and a generic reference-comparison interface |
-| Verification | Unit, integration, and verification test inventory; some tests are placeholders |
-| Vehicle dynamics | Performance calculations exist; full six-degree-of-freedom evaluation includes placeholder methods |
+| Firing histories | Generation, processing, and prescribed firing plans |
+| Plume interactions | Per-face pressure, shear stress, and heat flux |
+| Surface loads | Force, moment, line of action, and residual couple |
+| Trade studies | Configured sweeps and reference comparisons |
+| Geometry | STL/VTK conversion and ParaView export |
+| Vehicle dynamics | Performance calculations; six-DOF methods partly implemented |
 
-## Decisions and limitations
+## Model comparisons
 
-The useful distinction is between an implemented calculation, a configured comparison, and physical validation. A reference-data interface does not establish agreement with a particular experiment or DSMC solution. Test presence does not imply that every test is complete or that this portfolio has executed the scientific suite.
-
-PyRPOD is shared research and engineering software. It is not presented here as an operational or flight-certified NASA tool.
+Agreement with experiments or DSMC must be established for each case; the reference interface provides the comparison mechanism.
 
 <details>
 <summary>Technical details: integrating distributed surface loads</summary>
@@ -67,15 +64,15 @@ $$
 \end{aligned}
 $$
 
-The reference point matters when interpreting moments. The implementation describes the center of pressure as the point on the resultant force’s line of action closest to that reference point. A residual couple may remain; a unique three-dimensional center of pressure is not assumed. Near-canceling forces do not produce a misleading center-of-pressure location.
+The center of pressure is the point on the resultant force’s line of action nearest the reference point. A residual couple may remain. The implementation avoids reporting a misleading center when forces nearly cancel.
 
-These equations describe the inspected code’s convention, not a newly computed result.
+These equations describe the code’s force convention.
 
 </details>
 
 <details>
 <summary>Verification and future work</summary>
 
-The repository separates executed test reports from the development-status inventory. Some placeholder tests are deliberately skipped. Before using a case in engineering decisions, inspect its assumptions, complete the relevant tests, and evaluate independent reference data for the intended regime.
+The repository separates executed reports from its test inventory and skips some placeholder tests. Engineering use requires completed checks and independent reference data for the intended regime.
 
 </details>

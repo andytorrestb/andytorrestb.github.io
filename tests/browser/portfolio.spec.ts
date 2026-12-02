@@ -1,13 +1,16 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { profile } from '../../src/data/profile';
+
+const requiredSlugs = ['pyrpod', 'graduate-thesis', 'rarefied-plume', 'senior-design'];
 
 test('homepage leads to all four readable project case studies', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Andy Torres', exact: true })).toBeVisible();
   await page.getByRole('link', { name: 'Explore projects', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Engineering projects' })).toBeVisible();
-  await expect(page.locator('[data-project]')).toHaveCount(4);
-  for (const slug of ['pyrpod', 'graduate-thesis', 'rarefied-plume', 'senior-design']) {
+  for (const slug of requiredSlugs) await expect(page.locator(`[data-project="${slug}"]`)).toBeVisible();
+  for (const slug of requiredSlugs) {
     await page.goto(`/projects/${slug}/`);
     await expect(page.locator('main h1')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Evidence & limitations' })).toBeVisible();
@@ -40,7 +43,7 @@ test('blocked storage leaves theme controls usable', async ({ page }) => {
   await page.getByRole('combobox', { name: 'Color theme' }).selectOption('dark');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.getByRole('link', { name: 'Explore projects', exact: true }).click();
-  await expect(page.locator('[data-project]')).toHaveCount(4);
+  await expect(page.locator('[data-project="pyrpod"]')).toBeVisible();
 });
 
 test('invalid stored preference follows the system during initialization', async ({ page }) => {
@@ -66,14 +69,18 @@ test('scientific thumbnails fit the full image inside their frame', async ({ pag
 
 test('category filtering changes the visible project set and announces the count', async ({ page }) => {
   await page.goto('/projects/');
-  await page.getByRole('button', { name: 'Scientific Software', exact: true }).click();
-  await expect(page.locator('[data-project]:visible')).toHaveCount(2);
-  await expect(page.getByRole('status')).toContainText('2 projects');
-  await page.getByRole('button', { name: 'Engineering Design', exact: true }).click();
-  await expect(page.locator('[data-project]:visible')).toHaveCount(1);
-  await expect(page.locator('[data-project]:visible')).toContainText('Undergraduate Senior Design');
+  const projects = await page.locator('[data-project]').evaluateAll(cards => cards.map(card => ({
+    slug: card.getAttribute('data-project'), categories: JSON.parse(card.getAttribute('data-categories') ?? '[]') as string[],
+  })));
+  for (const category of ['Scientific Software', 'Engineering Design']) {
+    const expected = projects.filter(project => project.categories.includes(category)).map(project => project.slug);
+    await page.getByRole('button', { name: category, exact: true }).click();
+    await expect(page.locator('[data-project]:visible')).toHaveCount(expected.length);
+    expect(await page.locator('[data-project]:visible').evaluateAll(cards => cards.map(card => card.getAttribute('data-project')))).toEqual(expected);
+    await expect(page.getByRole('status')).toContainText(`${expected.length} ${expected.length === 1 ? 'project' : 'projects'}`);
+  }
   await page.getByRole('button', { name: 'All projects', exact: true }).click();
-  await expect(page.locator('[data-project]:visible')).toHaveCount(4);
+  await expect(page.locator('[data-project]:visible')).toHaveCount(projects.length);
 });
 
 test('mobile menu supports keyboard opening, navigation, and Escape', async ({ page }) => {
@@ -117,7 +124,7 @@ test('primary content and navigation work without JavaScript', async ({ browser 
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:4321/');
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Projects', exact: true }).click();
-  await expect(page.locator('[data-project]')).toHaveCount(4);
+  for (const slug of requiredSlugs) await expect(page.locator(`[data-project="${slug}"]`)).toBeVisible();
   await expect(page.getByRole('combobox', { name: 'Color theme' })).toHaveCount(0);
   await page.getByRole('link', { name: 'Explore project: PyRPOD', exact: true }).click();
   await page.getByText('Technical details: integrating distributed surface loads', { exact: true }).click();
@@ -137,9 +144,10 @@ for (const theme of ['light', 'dark'] as const) {
   });
 }
 
-test('CV has no unprovided document downloads and supports print', async ({ page }) => {
+test('CV shows only configured document downloads and supports print', async ({ page }) => {
   await page.goto('/cv/');
-  await expect(page.locator('a[download]')).toHaveCount(0);
+  const documents = [profile.resume, profile.academicCv].filter((value): value is string => Boolean(value));
+  expect(await page.locator('a[download]').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(documents);
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('main h1')).toBeVisible();
   await expect(page.locator('.site-header')).toBeHidden();
@@ -150,7 +158,7 @@ test('404 provides a useful route back to the project library', async ({ page })
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://andytorrestb.github.io/404.html');
   await expect(page.locator('main h1')).toContainText('off course');
   await page.getByRole('link', { name: 'Explore projects', exact: true }).click();
-  await expect(page.locator('[data-project]')).toHaveCount(4);
+  for (const slug of requiredSlugs) await expect(page.locator(`[data-project="${slug}"]`)).toBeVisible();
 });
 
 test('capture representative desktop and mobile pages', async ({ page }) => {

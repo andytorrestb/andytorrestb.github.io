@@ -45,7 +45,7 @@ Inline math uses `$...$`; displayed equations use `$$` on separate lines. KaTeX 
 
 ## Publications and presentations
 
-Create a `.md` record in `src/content/publications/` with `title`, `authors` (list), `venue`, `year` (number), `url` (permanent absolute URL), `kind: publication` or `presentation`, `language: en`, and `draft: true` until verified. Optional `doi` is the identifier alone, `paper` is an approved public file or URL, and `bibtex` may be a YAML multiline string (`|`). The page generates the citation display and a native expandable BibTeX block.
+Create a `.md` record in `src/content/publications/` with `title`, `authors` (list), `venue`, `year` (number), `kind: publication` or `presentation`, `language: en`, and `draft: true` until verified. Add an optional `url` when a permanent public URL is available; otherwise the title renders as plain text. Optional `doi` is the identifier alone, `paper` is an approved public file or URL, and `bibtex` may be a YAML multiline string (`|`). Publication, presentation, education and award sections appear automatically when verified records exist.
 
 The existing `README.md` record is an excluded inventory stub, not a publication. Remove/replace it when adding real records. Do not assign a status such as accepted/published without a source. A supplied paper is not automatically authorized for redistribution.
 
@@ -69,7 +69,7 @@ For an approved résumé or CV:
 4. Update the asset inventory and content audit.
 5. Run `npm run verify`; the output checker permits only the explicitly configured résumé/CV documents. Other public papers require an explicit reviewed allowlist addition in the validator call.
 
-Set `profile.portrait` to the approved image’s absolute site path. About replaces its neutral AT placeholder automatically. The homepage uses authentic geometry imagery rather than a synthetic personal photograph.
+Set `profile.portrait` to the approved image’s absolute site path. The portrait appears on Home and replaces About’s neutral AT placeholder automatically. The authentic geometry figure remains in the hero.
 
 ## Future Spanish and Portuguese editions
 

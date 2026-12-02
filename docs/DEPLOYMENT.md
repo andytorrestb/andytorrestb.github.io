@@ -16,7 +16,7 @@ Do not change visibility, DNS, custom domains, or unrelated account settings to 
 
 `.github/workflows/checks.yml` validates pull requests using Node 24, `npm ci`, unit tests, Astro/type/content checks, the production build, output validation, and Chromium/axe checks. It has only `contents: read` permission.
 
-`.github/workflows/deploy.yml` runs on pushes/manual dispatch, but its build and deployment jobs run **only when the selected ref is the repository default branch**. It performs the same clean installation and validation, configures Pages, uploads **only `dist/`** with the official Pages artifact action, then deploys using the official deployment action. Only the deploy job receives `pages: write` and `id-token: write`; the workflow otherwise has read-only contents permission. Concurrency serializes production deployments.
+`.github/workflows/deploy.yml` runs on pushes/manual dispatch, but its build and deployment jobs run **only when the selected ref is the repository default branch**. It performs the same clean installation and validation, configures Pages, uploads **only `dist/`** with the official Pages artifact action, then deploys using the official deployment action. The build job has `contents: read` and `pages: read` so `configure-pages` can inspect the enabled site. Only the deploy job receives `pages: write` and `id-token: write`. Concurrency is scoped to the Git ref, serializing default-branch releases without allowing a feature-branch run to displace a pending production release.
 
 Generated output is never committed into the source branch. Source docs, screenshots, browser downloads, dependency caches, and raw academic documents are not part of the Pages artifact. The custom 404 is built as `dist/404.html`.
 

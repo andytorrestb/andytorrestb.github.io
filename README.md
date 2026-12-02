@@ -17,10 +17,11 @@ Open the Local URL printed by Astro, normally `http://localhost:4321`. On Window
 
 ```sh
 npm test                 # behavior and output-validator fixture tests
+npm run test:content     # isolated builds test content additions and draft/translation safety
 npm run check            # Astro schemas, TypeScript and component diagnostics
 npm run build            # static production output in dist/
 npm run check:output     # pages, internal routes, anchors, assets, publication boundaries
-npm run verify           # all four checks above, in order
+npm run verify           # tests, content builds, type checks, build and output validation
 npm run preview          # serve the production build locally
 ```
 
@@ -32,7 +33,7 @@ npm run build
 npm run test:browser
 ```
 
-The suite starts and stops its own production preview on `127.0.0.1:4321`; keep that port free. It exercises themes and persistence, system changes, inaccessible storage, filters, keyboard mobile navigation, technical disclosures, print, the five specified widths, no-JavaScript access, and axe accessibility checks in both themes. Screenshots are written to `docs/screenshots/`. Chromium is the tested browser; Firefox, Safari and manual assistive-technology testing are not implied.
+The suite starts and stops its own production preview on `127.0.0.1:4321`; keep that port free. Astro 7 allows one preview per checkout; stop an existing preview with `npm run preview -- stop` before running the suite. It exercises themes and persistence, system changes, inaccessible storage, filters, keyboard mobile navigation, technical disclosures, print, the five specified widths, no-JavaScript access, and axe accessibility checks in both themes. Screenshots are written to `docs/screenshots/`. Chromium is the tested browser; Firefox, Safari and manual assistive-technology testing are not implied.
 
 For a workspace-local browser download on PowerShell:
 

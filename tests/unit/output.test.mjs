@@ -57,3 +57,17 @@ test('output validation checks CSS font references and required generated pages'
   assert.ok(errors.some(error => error.includes('/missing.woff2')));
   assert.ok(errors.some(error => error.includes('/cv/')));
 });
+
+test('every document needs approval even when it is unlinked or uses a different extension', async t => {
+  const root = await fixture(t, {
+    'index.html': '<h1>Home</h1>',
+    'documents/defense.ppt': 'unapproved presentation',
+    'documents/research.xlsx': 'unapproved spreadsheet',
+    'documents/notes.txt': 'unapproved notes',
+    'documents/resume.pdf': 'approved public document',
+  });
+  const { validateOutput } = await import('../../scripts/check-output.mjs');
+  const { errors } = await validateOutput(root, { requiredRoutes: ['/'], allowedDocuments: ['/documents/resume.pdf'] });
+  for (const filename of ['defense.ppt', 'research.xlsx', 'notes.txt']) assert.ok(errors.some(error => error.includes(filename)));
+  assert.equal(errors.some(error => error.includes('resume.pdf')), false);
+});

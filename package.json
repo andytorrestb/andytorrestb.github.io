@@ -12,10 +12,11 @@
     "build": "astro build",
     "preview": "astro preview",
     "test": "node --test tests/unit/*.test.mjs",
+    "test:content": "node --test tests/content/*.test.mjs",
     "test:browser": "playwright test",
     "check:output": "node scripts/check-output.mjs",
     "check:external": "node scripts/check-external-links.mjs",
-    "verify": "npm run test && npm run check && npm run build && npm run check:output"
+    "verify": "npm run test && npm run test:content && npm run check && npm run build && npm run check:output"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.3.10",

@@ -34,7 +34,7 @@ export async function validateOutput(directory, { requiredRoutes = expectedRoute
 
   for (const file of files) {
     if (/(^|\/)(?:\.env(?:\..*)?|\.git|\.astro|node_modules|docs|src)(?:\/|$)/.test(file) || /\.(?:md|mdx|ts|tsx|py|docx|pptx|map)$/i.test(file)) errors.push(`Source/private file in deployment: ${file}`);
-    if (/\.(?:pdf|doc|odt|zip)$/i.test(file) && !allowedDocuments.includes(`/${file}`)) errors.push(`Unapproved document in deployment: ${file}`);
+    if ((file.toLowerCase().startsWith('documents/') || /\.(?:pdf|doc|odt|zip)$/i.test(file)) && !allowedDocuments.includes(`/${file}`)) errors.push(`Unapproved document in deployment: ${file}`);
     if (!file.endsWith('.html')) continue;
     const tree = parse(await readFile(resolve(root, file), 'utf8'));
     const ids = new Set();

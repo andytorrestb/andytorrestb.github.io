@@ -1,6 +1,6 @@
 # Implementation and verification report
 
-Verification date: 2026-12-01. This is a local implementation prepared for review and GitHub Pages deployment. No push, remote repository creation, settings change, or deployment was performed.
+Initial verification: 2026-12-01. Final copy revision and verification: 2026-12-02. This is a local implementation prepared for review and GitHub Pages deployment. No push, remote repository creation, account settings change, or deployment was performed.
 
 ## Delivered implementation
 
@@ -21,10 +21,11 @@ Source layout and local commands are documented in [README](../README.md). Ordin
 | Check | Actual result |
 | --- | --- |
 | Clean installation: `npm ci --cache .npm-cache` | Passed; 505 packages installed from the exact lockfile. |
-| Node behavior/validator fixture tests: `npm test` | 6 passed, 0 failed. Tests cover invalid/system theme values, exact multi-category matching, valid output, broken routes/fragments/assets, missing required pages, CSS font references, and source/document leakage. |
-| Astro schemas/types/components: `npm run check` | Passed after clean installation: 0 errors, 0 warnings, 0 hints across 32 files. |
+| Node behavior/validator fixture tests: `npm test` | 8 passed, 0 failed. Coverage includes themes, exact categories, partial dates, links/assets, required pages, CSS fonts, and all unapproved document types. |
+| Content-maintenance builds: `npm run test:content` | 3 passed, 0 failed using isolated source fixtures. Published slug collisions fail; drafts/translations cannot displace English content; new featured projects and verified citations without URLs build and appear automatically. |
+| Astro schemas/types/components: `npm run check` | Passed: 0 errors, 0 warnings, 0 hints across 33 files. |
 | Static production build | Passed after clean installation: all 11 HTML pages generated successfully. |
-| Output validation | 11 HTML pages, 306 internal references, 113 asset references; zero unresolved local targets, anchors or unapproved files after correcting the 404 canonical URL. |
+| Output validation | 11 HTML pages, 307 internal references, 114 asset references; zero unresolved local targets, anchors or unapproved files. |
 | Chromium acceptance suite | 19 passed, 0 failed against the production preview. |
 | Responsive checks | Primary pages and a technical project page at 360, 390, 768, 1024 and 1440 px; no unintended page-level horizontal overflow. |
 | Theme checks | Light/dark/system; reload/navigation persistence; OS changes; invalid saved values; inaccessible local storage. |
@@ -34,12 +35,13 @@ Source layout and local commands are documented in [README](../README.md). Ordin
 | Scientific thumbnail regression | Reproduced a 518 px image overflowing a 315 px frame; fixed absolute containment, rerun passed; full original remains accessible. |
 | External references | All 15 reachable with HTTP 200; 0 confirmed broken, 0 inconclusive. [Raw results](external-links.txt). |
 | Content / artifact review | No invented institutions, appointments, awards, publications, dates, quantitative outcomes, validation claims, private contacts, or unapproved professional documents. Draft inventory is excluded. |
+| Workflow configuration | YAML parsed successfully; default-branch guards, build-only Pages read permission, deploy-only write permissions, artifact dependency and ref-scoped concurrency inspected against official behavior. GitHub-hosted execution remains unperformed. |
 
 An early verification run found that the screenshot utility’s generic locator element needed an explicit `HTMLImageElement` type. That test-only typing issue was corrected; the complete `npm run verify` rerun passed. The first browser launch under the restricted process context stalled; permitted Chromium execution succeeded. No application workaround was introduced for that environment restriction.
 
 ## Mobile Lighthouse measurement
 
-One Lighthouse 13.6 run against the local production homepage, mobile defaults, headless Chromium 159:
+One Lighthouse 13.6 run against the initial local production homepage on 2026-12-01, mobile defaults, headless Chromium 159 (before the subsequent copy simplification):
 
 | Category | Score | Requested target |
 | --- | ---: | ---: |
@@ -69,7 +71,11 @@ The only supplied file was the implementation brief. The site’s functional arc
 - Verified publication/presentation records, awards and exact award titles/dates.
 - Approved headshot, optional public professional contact details and LinkedIn URL, and any desired personal-interest biography.
 
-These gaps are disclosed in the pages and inventories, not filled with fictional accomplishments or broken downloads. BROVERS remains concept development. The homepage uses authentic geometry imagery; the portrait placeholder is on About.
+These gaps are recorded in the inventories. Empty education, publication, presentation and award sections stay hidden until verified records exist. BROVERS remains concept development. The homepage uses authentic geometry imagery and can display an approved portrait when configured; the neutral portrait placeholder is on About.
+
+## Copy simplification
+
+At the owner’s request, the main-page and case-study copy was reduced by approximately 40% (about 2,451 to 1,481 words in the scoped source-only count, before further trimming of shared labels). The homepage intro is 28 words; project summaries are 17–19 words. Short headings, fewer repeated caveats, and hidden empty sections make the public pages easier to scan. Equations, source links, authentic captions and the scientific evidence boundaries remain. The final build and 19 browser checks passed after the revision; screenshots show the simplified version.
 
 ## Decisions and technical limits
 
@@ -83,6 +89,19 @@ These gaps are disclosed in the pages and inventories, not filled with fictional
 - Current content supports Markdown tables and scrollable equations. Very wide future tables should receive a dedicated scroll wrapper and keyboard check before publication.
 - No custom social-sharing raster was invented; Open Graph and Twitter summary metadata are present.
 
-## Final review and deployment status
+## Independent review and fixes
 
-Independent code review and final clean-install verification are in progress. Update this section with actual findings and results before handoff. Production deployment has not been performed; [DEPLOYMENT.md](DEPLOYMENT.md) describes the remaining repository setup.
+The independent reviewer examined `32d5a60..606bc98`, found no Critical issues, and requested fixes for content-maintenance and release guardrails. All reported findings were addressed:
+
+- Browser checks now require the four core slugs while allowing additions; filter expectations follow listed metadata and PDF expectations follow the configured profile.
+- Project collection IDs preserve independent source files. Two real isolated-build regressions reproduced silent collisions and draft/translation displacement before the fix; both pass now.
+- Every file under `documents/` requires an explicit approved path. The unlinked PPT/XLSX/text fixture failed before the fix and passes now.
+- The build job grants only Pages read access in addition to contents read; the deploy job alone receives write permissions. Ref-scoped concurrency protects pending default-branch releases from feature pushes.
+- The distributed KaTeX styles/fonts now include the pinned MIT copyright/license text and a credits link.
+- Partial project dates no longer infer an ongoing status. Verified citations may omit an unavailable permanent URL. CV notices reflect configured PDFs, and configured portrait/LinkedIn fields render on Home.
+
+No reported Minor items remain deferred. Post-review changes received targeted regression checks and the complete final verification, rather than a second reviewer pass. Current results: **8 unit + 3 content-build + 19 browser tests passed**, zero type/content diagnostics, 11 pages built, and output validation passed.
+
+The reviewer explicitly left live GitHub/repository setup, independent reproduction of the parent’s browser/Lighthouse runs, real devices/assistive technology, scientific simulation validity, missing credential/release materials, and the post-review working tree outside that review. The parent retains those boundaries: local automated runs are recorded above; the other unperformed activities remain documented limitations rather than claimed successes.
+
+The local Git directory created by the sandbox was restored to the existing workspace owner so the desktop user can use Git without a global ownership exception. No global Git configuration was changed. Work remains on `feat/aerospace-portfolio` in the original workspace. Production deployment has not been performed; [DEPLOYMENT.md](DEPLOYMENT.md) describes the remaining repository setup.
