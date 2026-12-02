@@ -74,6 +74,28 @@ test('open technical details keep AA contrast', async ({ page }) => {
   expect(results.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) }))).toEqual([]);
 });
 
+test('headings and body text use Sora', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const families = await page.evaluate(() => [
+    getComputedStyle(document.querySelector('main h1')!).fontFamily,
+    getComputedStyle(document.querySelector('.about-intro .lead')!).fontFamily,
+  ]);
+  for (const family of families) expect(family).toMatch(/^"?Sora Variable"?,/);
+  expect(await page.evaluate(() => document.fonts.check('400 16px "Sora Variable"'))).toBe(true);
+});
+
+for (const width of [901, 1024]) {
+  test(`header name and links share one row at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/projects/');
+    await page.evaluate(() => document.fonts.ready);
+    const centers = await page.locator('.wordmark, #primary-nav a').evaluateAll(els =>
+      els.map(el => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; }));
+    expect(Math.max(...centers) - Math.min(...centers)).toBeLessThanOrEqual(4);
+  });
+}
+
 test('scientific thumbnails fit the full image inside their frame', async ({ page }) => {
   await page.goto('/projects/');
   const image = page.locator('[data-project="rarefied-plume"] img');

@@ -30,8 +30,8 @@
   --hero-muted: #c3c8ec;
   --hero-accent: #f5c76b;
   --hero-rule: #3a3f66;
-  --font-heading: 'Montserrat Variable', 'Segoe UI', sans-serif;
-  --font-body: 'Open Sans Variable', 'Segoe UI', sans-serif;
+  --font-heading: 'Sora Variable', 'Segoe UI', sans-serif;
+  --font-body: 'Sora Variable', 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', Consolas, monospace;
   --content-width: 1100px;
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
