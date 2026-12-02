@@ -1,0 +1,14 @@
+---
+import { profile } from '../data/profile';
+import { t } from '../data/ui';
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-main">
+      <div><p class="footer-name">Andy Torres</p><p class="muted">Aerospace engineering, research & spaceflight.</p></div>
+      <div class="footer-links" aria-label="Explore the portfolio"><a href="/projects/">Projects</a><a href="/research/">Research</a><a href="/about/">About</a><a href="/cv/">CV</a></div>
+      <div class="footer-links"><a href={profile.github}>GitHub</a>{profile.linkedin && <a href={profile.linkedin}>LinkedIn</a>}{profile.email && <a href={`mailto:${profile.email}`}>Email</a>}<a href="/credits/">Image credits</a></div>
+    </div>
+    <div class="footer-bottom"><span>© {new Date().getUTCFullYear()} Andy Torres</span><p>{t.footerNote}</p></div>
+  </div>
+</footer>

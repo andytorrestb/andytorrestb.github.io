@@ -1,0 +1,81 @@
+---
+title: PyRPOD
+slug: pyrpod
+summary: Connecting spacecraft maneuvers, thruster firing histories, and plume–surface interactions in a Python analysis framework.
+categories: [Scientific Software, Spacecraft Engineering, Computational Engineering]
+status: active-development
+featured: true
+featuredOrder: 1
+coverImage: /images/projects/pyrpod.png
+coverAlt: PyRPOD repository logo showing a spacecraft near a space station
+coverCaption: Original PyRPOD repository artwork. Project imagery, not a flight-certified system.
+visual: pyrpod
+repository: https://github.com/andytorrestb/PyRPOD
+technologies: [Python, NumPy, SciPy, STL / VTK, ParaView]
+role: Contributor to the shared PyRPOD codebase; the linked repository is a fork of plume-kit/PyRPOD.
+contributions:
+  - Public commit history records contributions to plume-validation study documentation and tests.
+  - Specific individual implementation ownership should be assessed from the linked commits rather than inferred from repository ownership.
+evidence: Source code and test infrastructure inspected; simulations and physical validation were not reproduced for this portfolio.
+related: [rarefied-plume, graduate-thesis]
+references:
+  - label: Project overview and reproducible entry points
+    url: https://github.com/andytorrestb/PyRPOD/blob/f1e824ff5341a952de57eb45cb68846884cb5233/README.md
+  - label: Surface-load integration implementation
+    url: https://github.com/andytorrestb/PyRPOD/blob/f1e824ff5341a952de57eb45cb68846884cb5233/pyrpod/mdao/surface_loads.py
+  - label: Dynamics implementation and placeholder boundaries
+    url: https://github.com/andytorrestb/PyRPOD/blob/f1e824ff5341a952de57eb45cb68846884cb5233/pyrpod/mission/six_dof_dynamics.py
+  - label: Public contribution — plume-study tests
+    url: https://github.com/andytorrestb/PyRPOD/commit/0b2e61823d7b3df0566990f14180ca9efe6f72ba
+language: en
+---
+
+## The engineering question
+
+How do thruster placement and a prescribed approach maneuver affect the loads imposed on nearby spacecraft surfaces? PyRPOD brings vehicle geometry, firing histories, and plume calculations into a common analysis workflow for early engineering studies.
+
+## From geometry to engineering loads
+
+The public implementation accepts case configurations and spacecraft meshes, processes jet firing histories, evaluates plume strikes, and exports data for visualization. Prescribed angle-and-distance sweeps organize repeated cases and component-level load summaries.
+
+The surface-load module integrates per-face pressure and shear into resultant forces and moments. It also records peak loads and a carefully defined line of action. STL and VTK conversion connects geometry preparation to ParaView inspection.
+
+| Area | Evidence in the public implementation |
+| --- | --- |
+| Jet firing histories | Generation and processing modules; prescribed firing plans |
+| Plume interactions | Per-face pressure, shear stress, and heat-flux calculations |
+| Integrated loads | Force, moment, center-of-pressure definition, and residual couple |
+| Trade studies | Configured sweeps and a generic reference-comparison interface |
+| Verification | Unit, integration, and verification test inventory; some tests are placeholders |
+| Vehicle dynamics | Performance calculations exist; full six-degree-of-freedom evaluation includes placeholder methods |
+
+## Decisions and limitations
+
+The useful distinction is between an implemented calculation, a configured comparison, and physical validation. A reference-data interface does not establish agreement with a particular experiment or DSMC solution. Test presence does not imply that every test is complete or that this portfolio has executed the scientific suite.
+
+PyRPOD is shared research and engineering software. It is not presented here as an operational or flight-certified NASA tool.
+
+<details>
+<summary>Technical details: integrating distributed surface loads</summary>
+
+For a face with outward normal $\hat{\mathbf n}_i$, the implemented pressure-force convention is
+
+$$
+\begin{aligned}
+\mathbf F_{p,i}&=-p_i A_i\hat{\mathbf n}_i,\\
+\mathbf M_{\mathrm{ref}}&=\sum_i (\mathbf r_i-\mathbf r_{\mathrm{ref}})\times\mathbf F_i.
+\end{aligned}
+$$
+
+The reference point matters when interpreting moments. The implementation describes the center of pressure as the point on the resultant force’s line of action closest to that reference point. A residual couple may remain; a unique three-dimensional center of pressure is not assumed. Near-canceling forces do not produce a misleading center-of-pressure location.
+
+These equations describe the inspected code’s convention, not a newly computed result.
+
+</details>
+
+<details>
+<summary>Verification and future work</summary>
+
+The repository separates executed test reports from the development-status inventory. Some placeholder tests are deliberately skipped. Before using a case in engineering decisions, inspect its assumptions, complete the relevant tests, and evaluate independent reference data for the intended regime.
+
+</details>

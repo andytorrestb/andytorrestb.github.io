@@ -1,0 +1,41 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectVisual from '../../components/ProjectVisual.astro';
+import { t } from '../../data/ui';
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => !data.draft && data.language === 'en');
+  const slugs = new Set<string>();
+  for (const project of projects) {
+    if (slugs.has(project.data.slug)) throw new Error(`Duplicate project slug: ${project.data.slug}`);
+    slugs.add(project.data.slug);
+  }
+  for (const project of projects) for (const slug of project.data.related) {
+    if (!slugs.has(slug)) throw new Error(`Unknown related project ${slug} in ${project.id}`);
+  }
+  return projects.map(project => ({ params: { slug: project.data.slug }, props: { project, related: projects.filter(item => project.data.related.includes(item.data.slug)) } }));
+}
+interface Props { project: CollectionEntry<'projects'>; related: CollectionEntry<'projects'>[]; }
+const { project, related } = Astro.props;
+const p = project.data;
+const { Content } = await render(project);
+const structured = { '@context': 'https://schema.org', '@type': p.repository ? 'SoftwareSourceCode' : 'CreativeWork', name: p.title, description: p.summary, url: new URL(`/projects/${p.slug}/`, Astro.site).href, inLanguage: p.language, ...(p.repository ? { codeRepository: p.repository } : {}) };
+---
+<BaseLayout title={p.title} description={p.summary}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(structured).replace(/</g, '\\u003c')} />
+  <div class="container">
+    <header class="page-heading project-header"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/projects/">Projects</a><span aria-hidden="true">/</span><span>{p.title}</span></nav><p class="eyebrow">{p.categories[0]}</p><h1>{p.title}</h1><p class="lead">{p.summary}</p>{p.repository && <div class="actions"><a class="button button-secondary" href={p.repository}>{t.repository}</a></div>}</header>
+    <figure class="project-hero"><ProjectVisual project={project} eager /><figcaption>{p.coverCaption}{p.coverImage && <> <a href={p.coverImage}>View original image</a> · <a href="/credits/">Source & license</a></>}</figcaption></figure>
+    <div class="page-layout project-layout">
+      <div class="page-body">
+        <div class="prose"><Content /></div>
+        <aside class="evidence-note" aria-labelledby="evidence-title"><h2 id="evidence-title">Evidence & limitations</h2><p>{p.evidence}</p></aside>
+        {p.contributions.length > 0 && <section class="prose"><h2>Individual contribution</h2><ul>{p.contributions.map(contribution => <li>{contribution}</li>)}</ul></section>}
+        {p.references.length > 0 && <section><h2 style="font-size:1.5rem;margin-top:2.5rem">{t.sources}</h2><ul class="source-list">{p.references.map(reference => <li><a href={reference.url}>{reference.label}</a></li>)}</ul></section>}
+        {p.publicationLinks.length > 0 && <section class="prose"><h2>Associated publications</h2><ul>{p.publicationLinks.map(publication => <li><a href={publication.url}>{publication.label}</a></li>)}</ul></section>}
+      </div>
+      <aside class="side-panel"><h2>Project at a glance</h2><dl><div><dt>Status</dt><dd>{t.statuses[p.status]}</dd></div><div><dt>Role & context</dt><dd>{p.role}</dd></div><div><dt>Classification</dt><dd>{p.categories.join(' · ')}</dd></div>{p.technologies.length > 0 && <div><dt>Methods & tools</dt><dd>{p.technologies.join(' · ')}</dd></div>}{p.startDate && <div><dt>Period</dt><dd>{p.startDate}{p.endDate ? ` – ${p.endDate}` : ' – ongoing'}</dd></div>}</dl></aside>
+    </div>
+    {related.length > 0 && <section class="related-projects"><h2>{t.related}</h2><div class="actions">{related.map(item => <a class="button button-secondary" href={`/projects/${item.data.slug}/`}>{item.data.title}</a>)}</div></section>}
+  </div>
+</BaseLayout>

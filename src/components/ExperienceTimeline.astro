@@ -1,0 +1,8 @@
+---
+import { getCollection, render } from 'astro:content';
+const entries = (await getCollection('experience', ({ data }) => !data.draft && data.language === 'en')).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(entries.map(async entry => ({ entry, ...(await render(entry)) })));
+---
+<div class="timeline">
+  {rendered.map(({ entry, Content }) => <article class="timeline-entry"><p class="timeline-period">{entry.data.period}</p><h3>{entry.data.title}</h3><p class="timeline-organization">{entry.data.organization}</p><p>{entry.data.summary}</p><details><summary>Responsibilities & context</summary><Content />{entry.data.source && <p><a href={entry.data.source}>View public source</a></p>}</details></article>)}
+</div>

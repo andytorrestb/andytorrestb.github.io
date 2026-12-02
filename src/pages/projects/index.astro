@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { t } from '../../data/ui';
+const projects = (await getCollection('projects', ({ data }) => !data.draft && data.language === 'en')).sort((a, b) => a.data.featuredOrder - b.data.featuredOrder || a.data.title.localeCompare(b.data.title));
+const categories = [...new Set(projects.flatMap(project => project.data.categories))].sort();
+---
+<BaseLayout title="Projects" description="Engineering case studies in scientific software, rarefied gas dynamics, spacecraft plume interactions, and academic research.">
+  <div class="container">
+    <header class="page-heading"><p class="eyebrow">Project library</p><h1>Engineering projects</h1><p class="lead">A closer look at the problem, the method, and the evidence. From scientific software to open research questions.</p></header>
+    <div class="filter-bar" role="group" aria-label={t.category} data-js-only><button class="filter-button" data-filter="all" aria-pressed="true">{t.allProjects}</button>{categories.map(category => <button class="filter-button" data-filter={category} aria-pressed="false">{category}</button>)}</div>
+    <p class="meta filter-count" id="project-count" role="status" aria-live="polite" aria-atomic="true">{projects.length} projects</p>
+    <div class="project-grid library-grid">{projects.map(project => <ProjectCard project={project} />)}</div>
+    <p class="notice">Status labels distinguish implemented software, ongoing research, and entries awaiting supporting documentation. A repository or a plotted result alone does not establish physical validation.</p>
+  </div>
+</BaseLayout>

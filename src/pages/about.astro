@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { education } from '../data/education';
+import { profile } from '../data/profile';
+---
+<BaseLayout title="About" description="About Andy Torres, an aerospace engineer and researcher interested in computational physics, scientific software, and spaceflight.">
+  <div class="container">
+    <header class="page-heading"><p class="eyebrow">About</p><h1>Curiosity, grounded in engineering.</h1><p class="lead">I’m Andy, an aerospace engineer and researcher with a background in computational physics and an interest in how spacecraft systems come together.</p></header>
+    <div class="page-layout">
+      <div class="page-body prose">
+        <h2>From a physical question to a useful model</h2><p>My work sits across rarefied gas dynamics, plume–surface interactions, and scientific software. I’m drawn to problems where an analytical model, a numerical method, and a carefully framed engineering question have to inform one another.</p><p>The projects here make that process visible: what the problem is, which assumptions are being made, what the code implements, and what the evidence can support.</p>
+        <h2>Research & software</h2><p>My graduate research direction examines collisionless and collisional plume descriptions. In parallel, the public <a href="/projects/rarefied-plume/">rarefiedPlume</a> repository and contributions to <a href="/projects/pyrpod/">PyRPOD</a> offer a view into the software side of that work.</p><p>I value workflows that can be inspected and revisited. A documented limitation is part of the engineering account, alongside a method or a result.</p>
+        <h2>Education & professional background</h2>{education.length ? <ul>{education.map(item => <li><strong>{item.degree}</strong>{item.ongoing ? ' (ongoing)' : ''}<br />{item.institution} · {item.dates}</li>)}</ul> : <p>Graduate aerospace research is part of my current work. Detailed degree records, institutional affiliations, and professional appointments will be added after review of the current résumé and academic documents.</p>}
+        <h2>Questions ahead</h2><p>I’m developing my understanding of flight dynamics and GNC, and exploring the mission-design questions behind distributed lunar robotics through BROVERS. These are current explorations, distinct from the established computational work in the portfolio.</p>
+        <div class="actions"><a class="button" href="/projects/">Explore projects</a><a class="button button-secondary" href="/cv/">View CV</a></div>
+      </div>
+      <aside class="about-sidebar"><figure>{profile.portrait ? <img src={profile.portrait} alt="Andy Torres" width="400" height="400" /> : <div class="portrait-placeholder" role="img" aria-label="Placeholder for an approved professional portrait"><span class="portrait-initials" aria-hidden="true">AT</span></div>}<figcaption class="meta">{profile.portrait ? 'Andy Torres' : 'Professional portrait forthcoming.'}</figcaption></figure><div class="side-panel"><h2>Find the work</h2><p>Public code, documentation, and the context behind the projects.</p><a href={profile.github}>GitHub profile</a></div></aside>
+    </div>
+  </div>
+</BaseLayout>

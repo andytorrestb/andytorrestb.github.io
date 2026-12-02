@@ -1,0 +1,52 @@
+---
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import { profile } from '../data/profile';
+import { t } from '../data/ui';
+import '../styles/global.css';
+interface Props { title?: string; description?: string; noindex?: boolean; }
+const { title, description = profile.description, noindex = false } = Astro.props;
+const pageTitle = title ? `${title} | Andy Torres` : 'Andy Torres | Aerospace Engineer | Research & Spaceflight';
+const canonical = new URL(Astro.url.pathname.replace(/^\/404\/?$/, '/404.html'), profile.url);
+const person = { '@context': 'https://schema.org', '@type': 'Person', name: profile.name, url: profile.url, jobTitle: profile.title, description: profile.description, sameAs: [profile.github, ...(profile.linkedin ? [profile.linkedin] : [])] };
+---
+<!doctype html>
+<html lang={profile.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      (() => {
+        let preference = 'system';
+        try { const saved = localStorage.getItem('portfolio-theme'); if (saved === 'light' || saved === 'dark') preference = saved; } catch {}
+        const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = preference === 'system' ? (dark ? 'dark' : 'light') : preference;
+        document.documentElement.dataset.preference = preference;
+        document.documentElement.dataset.js = '';
+      })();
+    </script>
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Andy Torres" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(person).replace(/</g, '\\u003c')} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.skip}</a>
+    <Navigation />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer />
+    <script>import '../scripts/site';</script>
+  </body>
+</html>

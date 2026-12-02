@@ -1,0 +1,10 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'>; eager?: boolean; }
+const { project, eager = false } = Astro.props;
+const p = project.data;
+---
+<div class:list={['project-visual', `visual-${p.visual}`]}>
+  {p.coverImage ? <img src={p.coverImage} alt={p.coverAlt} width={p.visual === 'pyrpod' ? 1824 : 830} height={p.visual === 'pyrpod' ? 281 : 771} loading={eager ? 'eager' : 'lazy'} decoding="async" /> :
+    <div class="visual-placeholder"><span class="eyebrow">{p.visual === 'thesis' ? 'Academic research' : 'Engineering design'}</span><span class="placeholder-label">{p.visual === 'thesis' ? 'The physics behind the plume.' : 'From requirements to design.'}</span><span class="placeholder-caption">{p.visual === 'thesis' ? 'Approved research figure forthcoming' : 'Original project imagery forthcoming'}</span></div>}
+</div>

@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PublicationList from '../../components/PublicationList.astro';
+import { awards } from '../../data/awards';
+---
+<BaseLayout title="Research" description="Research interests in rarefied gas dynamics, collisionless and collisional plume models, spacecraft impingement, and scientific computing.">
+  <div class="container">
+    <header class="page-heading"><p class="eyebrow">Research</p><h1>Research & inquiry</h1><p class="lead">Understanding the assumptions behind a model is as important as understanding its predictions.</p></header>
+    <div class="page-layout">
+      <div class="page-body prose">
+        <section><h2>Research interests</h2><p>My established computational work centers on rarefied gas dynamics, spacecraft plume modeling, and scientific software. I’m interested in the connection between physical assumptions, numerical evidence, and an engineering decision.</p><p>Flight dynamics, GNC, and space systems engineering are emerging interests. They extend the questions I want to explore; they are not presented as completed research programs.</p></section>
+        <section><h2>Current research</h2><h3>Collisionless and collisional plume impingement</h3><p>The graduate research direction focuses on the magnitude and sources of discrepancies between analytical collisionless descriptions and models that account for intermolecular collisions. Surface pressure, shear stress, and heat flux connect the flow physics to spacecraft engineering.</p><p><a href="/projects/graduate-thesis/">Read the graduate research overview</a></p><p class="notice">Ongoing research. Quantitative findings and thesis figures await review of the current manuscript and presentation.</p></section>
+        <section><h2>Scientific software</h2><p><a href="/projects/rarefied-plume/">rarefiedPlume</a> provides case-generation and analysis tools for plume investigations. <a href="/projects/pyrpod/">PyRPOD</a> connects plume–surface interactions to an integrated spacecraft-analysis workflow. Each project page links the inspected source and states its limitations.</p></section>
+        <section id="publications"><h2>Publications</h2><PublicationList /></section>
+        <section id="presentations"><h2>Presentations</h2><PublicationList kind="presentation" /></section>
+        <section><h2>Fellowships & awards</h2>{awards.length ? <ul>{awards.map(award => <li><a href={award.source}>{award.title}</a> · {award.organization}, {award.year}</li>)}</ul> : <p class="muted">Award records will be added after exact titles, organizations, and dates have been verified.</p>}</section>
+      </div>
+      <aside class="side-panel"><h2>Research threads</h2><p>Rarefied gas dynamics</p><p>Analytical plume models</p><p>Particle-based methods</p><p>Spacecraft surface interactions</p><p>Verification & model applicability</p><a href="/projects/">Explore the project library</a></aside>
+    </div>
+  </div>
+</BaseLayout>

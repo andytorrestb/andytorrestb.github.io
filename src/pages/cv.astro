@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ExperienceTimeline from '../components/ExperienceTimeline.astro';
+import PublicationList from '../components/PublicationList.astro';
+import { profile } from '../data/profile';
+import { education } from '../data/education';
+import { awards } from '../data/awards';
+const projects = (await getCollection('projects', ({ data }) => !data.draft && data.language === 'en')).sort((a, b) => a.data.featuredOrder - b.data.featuredOrder);
+---
+<BaseLayout title="CV" description="Professional profile, research experience, scientific software, and technical methods for aerospace engineer Andy Torres.">
+  <div class="container">
+    <header class="page-heading cv-heading"><div><p class="eyebrow">Curriculum vitae</p><h1>Andy Torres</h1><p class="lead">Aerospace Engineer | Research & Spaceflight</p></div><button class="button button-secondary cv-print" id="print-cv" data-js-only>Print profile</button></header>
+    <div class="page-layout">
+      <div class="page-body">
+        <p class="notice">This online profile contains the source-backed material currently available. A full résumé and academic CV will be linked after approved versions are supplied.</p>
+        {(profile.resume || profile.academicCv) && <div class="actions">{profile.resume && <a class="button" href={profile.resume} download>Download résumé</a>}{profile.academicCv && <a class="button button-secondary" href={profile.academicCv} download>Download academic CV</a>}</div>}
+        <section class="cv-section"><h2>Professional summary</h2><p>{profile.description}</p></section>
+        <section class="cv-section"><h2>Education</h2>{education.length ? education.map(item => <div><h3>{item.degree}{item.ongoing ? ' (ongoing)' : ''}</h3><p>{item.institution} · {item.dates}</p></div>) : <p class="muted">Exact degree titles, institutions, and dates are awaiting verification from the current academic records.</p>}</section>
+        <section class="cv-section"><h2>Research & professional experience</h2><ExperienceTimeline /></section>
+        <section class="cv-section"><h2>Selected projects</h2>{projects.map(project => <div><h3><a href={`/projects/${project.data.slug}/`}>{project.data.title}</a></h3><p>{project.data.summary}</p></div>)}</section>
+        <section class="cv-section"><h2>Publications</h2><PublicationList /></section>
+        <section class="cv-section"><h2>Technical methods & tools</h2><p>Computational gas dynamics; analytical plume modeling; particle-based simulation workflows; Python scientific computing; OpenFOAM case workflows; STL/VTK geometry and ParaView visualization.</p><p class="muted">See the project pages for the implemented scope and the evidence supporting each description.</p></section>
+        <section class="cv-section"><h2>Fellowships & awards</h2>{awards.length ? <ul>{awards.map(award => <li>{award.title} · {award.organization}, {award.year}</li>)}</ul> : <p class="muted">Award titles and dates will be added after verification.</p>}</section>
+      </div>
+      <aside class="side-panel"><h2>Professional links</h2><p><a href={profile.github}>GitHub</a></p>{profile.linkedin && <p><a href={profile.linkedin}>LinkedIn</a></p>}{profile.email && <p><a href={`mailto:${profile.email}`}>Professional email</a></p>}<p><a href="/projects/">Engineering case studies</a></p><p><a href="/research/">Research overview</a></p></aside>
+    </div>
+  </div>
+</BaseLayout>
