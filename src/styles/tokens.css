@@ -23,13 +23,8 @@
   --figure-ink: #4e4e4e;
   --hero-overlay: #06071ab3;
   --radius: 12px;
-  /* Temporary aliases: --shadow is removed with the glass cards, --hero-* with the night header and hero. */
+  /* Temporary alias, removed with the glass cards. */
   --shadow: none;
-  --hero-bg: #0c0e26;
-  --hero-ink: #eef0ff;
-  --hero-muted: #c3c8ec;
-  --hero-accent: #f5c76b;
-  --hero-rule: #3a3f66;
   --font-heading: 'Sora Variable', 'Segoe UI', sans-serif;
   --font-body: 'Sora Variable', 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', Consolas, monospace;

@@ -96,6 +96,39 @@ for (const width of [901, 1024]) {
   });
 }
 
+test('the home hero circles the name with a decorative gold orbit', async ({ page }) => {
+  for (const width of [360, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const orbit = page.locator('.home-hero svg.hero-orbit');
+    await expect(orbit).toBeVisible();
+    await expect(orbit).toHaveAttribute('aria-hidden', 'true');
+    const o = (await orbit.boundingBox())!;
+    const n = (await page.locator('#intro-title').boundingBox())!;
+    expect(o.x).toBeLessThanOrEqual(n.x);
+    expect(o.x + o.width).toBeGreaterThanOrEqual(n.x + n.width);
+  }
+});
+
+test('the night sky is a static page background behind a transparent header', async ({ page }) => {
+  for (const route of ['/', '/about/']) {
+    await page.goto(route);
+    expect(await page.evaluate(() => ({
+      stars: getComputedStyle(document.body).backgroundImage.includes('radial-gradient'),
+      animations: document.getAnimations().length,
+      header: getComputedStyle(document.querySelector('.site-header')!).backgroundColor,
+    }))).toEqual({ stars: true, animations: 0, header: 'rgba(0, 0, 0, 0)' });
+  }
+});
+
+test('opening the mobile menu on Home keeps links on a solid night background', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
+  expect(await page.locator('.site-header').evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(6, 7, 26)');
+});
+
 test('scientific thumbnails fit the full image inside their frame', async ({ page }) => {
   await page.goto('/projects/');
   const image = page.locator('[data-project="rarefied-plume"] img');
