@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.npm-cache/
+.playwright/
+playwright-report/
+test-results/
+.superpowers/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.log
