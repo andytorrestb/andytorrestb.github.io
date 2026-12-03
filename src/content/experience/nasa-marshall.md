@@ -4,9 +4,10 @@ organization: George C. Marshall Space Flight Center
 team: "[Branch or team]"
 project: "[Project name]"
 period: "[Month YYYY – Month YYYY]"
-image: /images/placeholders/photo.svg
-imageAlt: Placeholder for a photo from George C. Marshall Space Flight Center
-imageCaption: "[Photo caption and credit]"
+image: /images/logos/msfc-engineering.png
+imageAlt: NASA Marshall Space Flight Center Engineering logo
+imageCaption: MSFC Engineering logo. Image courtesy of NASA.
+imagePlate: none
 logo: /images/logos/nasa-meatball.png
 logoAlt: NASA insignia
 order: 3

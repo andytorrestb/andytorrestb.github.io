@@ -13,7 +13,7 @@ const rendered = await Promise.all(entries.map(async entry => ({ entry, ...(awai
       <article class:list={['experience-entry', { 'has-media': showMedia }]} data-placeholder={e.placeholder ? '' : undefined}>
         {showMedia && (
           <figure class="experience-media">
-            <img src={e.image} alt={e.imageAlt} width="800" height="600" loading="lazy" />
+            <img class:list={{ 'no-plate': e.imagePlate === 'none' }} src={e.image} alt={e.imageAlt} width="800" height="600" loading="lazy" />
             {(e.imageCaption || e.imageCreditUrl) && <figcaption>{e.imageCaption}{e.imageCreditUrl && <> <a href={e.imageCreditUrl}>Source & license</a></>}</figcaption>}
           </figure>
         )}

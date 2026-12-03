@@ -54,7 +54,7 @@ The existing `README.md` record is an excluded inventory stub, not a publication
 Experience records live in `src/content/experience/`, one file per role, newest first by `order` (lower appears first). Each entry follows the reference layout: photo, logo, role, organization, team, project, dates, a few paragraphs, and links.
 
 - Required: `title` (role), `organization`, `period` (display dates, e.g. `6/2021 – 8/2021`), `order`, `language`, `draft`.
-- Optional: `team`, `project`, `location`, `startDate`, `endDate`; `image` + `imageAlt` + `imageCaption` (+ `imageCreditUrl`); `logo` + `logoAlt`; `links` (list of `label` and `url`, where `url` is a homepage anchor like `/#projects` or an `https://` URL).
+- Optional: `team`, `project`, `location`, `startDate`, `endDate`; `image` + `imageAlt` + `imageCaption` (+ `imageCreditUrl`, + `imagePlate: none` to show a transparent emblem on the card's dark background instead of the white plate); `logo` + `logoAlt`; `links` (list of `label` and `url`, where `url` is a homepage anchor like `/#projects` or an `https://` URL).
 - The Markdown body is shown in full: two to four short paragraphs, with the main tools in **bold**.
 - There is no separate CV page; the homepage can be printed using the browser.
 

@@ -152,6 +152,7 @@ figcaption { font-size: .8125rem; line-height: 1.7; color: var(--muted); margin-
 .experience-entry.has-media { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); }
 .experience-media, .experience-text { min-width: 0; }
 .experience-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--figure-bg); border-radius: calc(var(--radius) - 4px); }
+.experience-media img.no-plate { background: none; }
 .experience-header { display: flex; align-items: center; gap: 1rem; }
 .experience-logo { width: 56px; height: 56px; flex-shrink: 0; object-fit: contain; }
 .experience-header h3 { font-size: clamp(1.15rem, 2vw, 1.35rem); }

@@ -4,9 +4,11 @@ organization: Lyndon B. Johnson Space Center
 team: Aeroscience and Flight Mechanics · CFD Branch
 project: Rarefied gas dynamics
 period: "Upcoming rotation · [Dates]"
-image: /images/placeholders/photo.svg
-imageAlt: Placeholder for a photo from the Lyndon B. Johnson Space Center CFD and rarefied gas dynamics rotation
-imageCaption: "[Photo caption and credit]"
+image: /images/logos/afmd.png
+imageAlt: NASA Johnson Aeroscience and Flight Mechanics Division logo
+imageCaption: Aeroscience and Flight Mechanics Division (EG) logo. Image courtesy of NASA.
+imageCreditUrl: https://www.nasa.gov/johnson/engineering/
+imagePlate: none
 logo: /images/logos/nasa-meatball.png
 logoAlt: NASA insignia
 order: 1

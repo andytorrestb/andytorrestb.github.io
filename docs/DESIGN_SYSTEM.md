@@ -56,7 +56,7 @@ The content width is 1100 px with fluid gutters. The single portfolio page runs:
 - **Cards** have a solid surface, a one-pixel hairline border, a 12 px radius and no shadow. This covers the About panel, experience entries, project cards, awards, skill groups, the Contact panel and the inner-page layout panel.
 - **Experience entries** keep their layout: photo on the left; logo, role, organization (gold capitals) and team, then a rule, project and dates, the full description and links on the right. They stack on narrow screens.
 - **Pills.** Skill tags, status labels, and buttons are pill-shaped.
-- **Figures** keep their original colors on rounded white plates. Real photographs fill their frame, so no white shows around them.
+- **Figures** keep their original colors on rounded white plates. Real photographs fill their frame, so no white shows around them. Transparent emblems in an experience photo slot can drop the plate (`imagePlate: none`) and sit on the card's own background.
 - **Placeholder images** (`public/images/placeholders/`) are plain gray SVGs until real photos are supplied.
 
 Narrow content switches to a single column at 700 px.

@@ -4,9 +4,11 @@ organization: Lyndon B. Johnson Space Center
 team: Flight Operations Directorate · Flight Dynamics Division · Trajectory Branch
 project: "[Project name]"
 period: "[Start month YYYY] – Present"
-image: /images/placeholders/photo.svg
-imageAlt: Placeholder for a photo from the Lyndon B. Johnson Space Center trajectory rotation
-imageCaption: "[Photo caption and credit]"
+image: /images/logos/fod.png
+imageAlt: NASA Flight Operations Directorate emblem
+imageCaption: Flight Operations Directorate emblem (2023). Image courtesy of NASA.
+imageCreditUrl: https://www.nasa.gov/johnson/nasa-flight-operations-directorate/fod-who-we-are/
+imagePlate: none
 logo: /images/logos/nasa-meatball.png
 logoAlt: NASA insignia
 order: 2

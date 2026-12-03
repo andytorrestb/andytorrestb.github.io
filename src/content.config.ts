@@ -49,6 +49,8 @@ const experience = defineCollection({
     title: z.string(), organization: z.string(), team: z.string().optional(), project: z.string().optional(),
     period: z.string(), startDate: z.string().optional(), endDate: z.string().optional(), location: z.string().optional(),
     image: z.string().optional(), imageAlt: z.string().optional(), imageCaption: z.string().optional(), imageCreditUrl: z.string().optional(),
+    // 'none' drops the white figure plate so a transparent image (e.g. an emblem) sits on the card's own background.
+    imagePlate: z.enum(['light', 'none']).default('light'),
     logo: z.string().optional(), logoAlt: z.string().optional(),
     links: z.array(link).default([]),
     order: z.number().int(),
