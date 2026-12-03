@@ -7,8 +7,8 @@ period: "[Start month YYYY] – Present"
 image: /images/placeholders/photo.svg
 imageAlt: Placeholder for a photo from the Lyndon B. Johnson Space Center trajectory rotation
 imageCaption: "[Photo caption and credit]"
-logo: /images/placeholders/logo.svg
-logoAlt: Placeholder for an organization logo
+logo: /images/logos/nasa-meatball.png
+logoAlt: NASA insignia
 order: 2
 placeholder: true
 draft: false

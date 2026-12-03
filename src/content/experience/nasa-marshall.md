@@ -7,8 +7,8 @@ period: "[Month YYYY – Month YYYY]"
 image: /images/placeholders/photo.svg
 imageAlt: Placeholder for a photo from George C. Marshall Space Flight Center
 imageCaption: "[Photo caption and credit]"
-logo: /images/placeholders/logo.svg
-logoAlt: Placeholder for an organization logo
+logo: /images/logos/nasa-meatball.png
+logoAlt: NASA insignia
 order: 3
 placeholder: true
 draft: false
