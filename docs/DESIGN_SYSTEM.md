@@ -74,6 +74,12 @@ The site keeps:
 
 The stars and orbit are decorative and hidden from assistive technology.
 
+## Favicon
+
+The favicon keeps the original AT monogram on the night-sky background. Its former blue square is now a gold satellite on a tilted ring, passing behind the initials on the far side and in front on the near side. The smaller icon uses a 12-second lap and eight locally generated PNG frames per second. The static SVG and animated canvas share their vector artwork and colors in `src/lib/favicon.ts`; Astro emits the still `/favicon.svg` during the build.
+
+The existing pause button also pauses the favicon. Saved pause, reduced motion, no JavaScript, or unavailable canvas retain a still icon. Hidden tabs suspend icon updates, and returning to the page resumes without jumping ahead. The browser ultimately controls whether its tab icon refreshes, so the gold still artwork remains a useful fallback.
+
 The tests cover:
 - the five requested widths;
 - axe rules on the portfolio, error page, and open menu;

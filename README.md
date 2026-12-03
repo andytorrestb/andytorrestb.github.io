@@ -51,13 +51,13 @@ Run `npm run check:external` after building to check external references separat
 
 ```text
 .github/workflows/       Pull-request checks and default-branch Pages deployment
-public/                 Original approved public assets, licenses, favicon, robots.txt
+public/                 Original approved public assets, licenses, robots.txt
 src/components/         Navigation, footer, projects, timeline, publication listings
 src/content/            Markdown/MDX projects, publications, experience, interests
 src/data/               Profile, navigation, education, awards, English UI strings
 src/layouts/            Shared semantic document and SEO metadata
 src/lib/                Tested category and date behavior
-src/pages/              Single-page portfolio and technical 404 fallback
+src/pages/              Single-page portfolio, technical 404, generated favicon SVG
 src/scripts/            Small progressive-enhancement interactions
 src/styles/             Semantic tokens, local fonts, responsive and print styles
 scripts/                Output and external-reference validators

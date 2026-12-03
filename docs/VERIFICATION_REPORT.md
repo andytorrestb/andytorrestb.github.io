@@ -1,5 +1,13 @@
 # Implementation and verification report
 
+## Animated favicon — 2026-12-03
+
+The existing AT monogram now has a gold square moving around a tilted orbit. A static SVG is generated at build time; the browser draws local 64-pixel PNG frames at eight frames per second for a 12-second lap. The existing pause control, saved pause, reduced-motion preference, hidden-tab suspension, no-JavaScript fallback, and unavailable-canvas fallback are covered by browser tests. No dependencies, server, or additional HTML pages were added.
+
+Verification passed: 18 unit tests, 3 content-build tests, Astro diagnostics across 38 files with no errors/warnings/hints, the production build, output validation, and all 54 Chromium tests. The sitemap still contains only the homepage. Static and animated artwork was inspected at 16, 32, and 96 pixels.
+
+The browser tests verify actual generated images and favicon-link changes, rather than the browser's tab chrome. Browsers that keep a fixed tab icon can retain the gold still version. Preview servers were stopped after verification.
+
 ## One-page revision — 2026-12-03
 
 The current site has one portfolio page and a technical 404 fallback. Nine secondary content URLs were removed. Menu/footer navigation uses homepage anchors; software cards link directly to GitHub. The [content audit](CONTENT_AUDIT.md#one-page-conversion--2026-12-03) records repeated versus unique content no longer displayed. No replacement content sections were added.
