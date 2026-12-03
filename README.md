@@ -33,7 +33,7 @@ npm run build
 npm run test:browser
 ```
 
-The suite starts and stops its own production preview on `127.0.0.1:4321`; keep that port free. Astro 7 allows one preview per checkout; stop an existing preview with `npm run preview -- stop` before running the suite. It exercises the single night-sky scheme and typeface, filters, keyboard mobile navigation, technical disclosures, print, the five specified widths, no-JavaScript access, and axe accessibility checks. Screenshots are written to `docs/screenshots/`. Chromium is the tested browser; Firefox, Safari and manual assistive-technology testing are not implied.
+The suite starts and stops its own production preview on `127.0.0.1:4321`; keep that port free. Astro 7 allows one preview per checkout; stop an existing preview with `npm run preview -- stop` before running the suite. It exercises the single night-sky scheme and typeface, filters, keyboard menu navigation, technical disclosures, print, the five specified widths, no-JavaScript access, and axe accessibility checks. Screenshots are written to `docs/screenshots/`. Chromium is the tested browser; Firefox, Safari and manual assistive-technology testing are not implied.
 
 For a workspace-local browser download on PowerShell:
 

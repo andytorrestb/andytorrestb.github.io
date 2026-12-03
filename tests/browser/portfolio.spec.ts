@@ -131,6 +131,43 @@ test('the page behind does not scroll while the menu is open', async ({ page }) 
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });
 
+test('the open menu fills the viewport with the night sky, even after resizing', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  for (const size of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+    await page.setViewportSize(size);
+    const menu = page.locator('#site-menu');
+    const box = (await menu.boundingBox())!;
+    expect([Math.round(box.x), Math.round(box.y), Math.round(box.width), Math.round(box.height)]).toEqual([0, 0, size.width, size.height]);
+    const look = await menu.evaluate(el => ({
+      color: getComputedStyle(el).backgroundColor,
+      stars: getComputedStyle(el).backgroundImage.includes('radial-gradient'),
+      linkSize: parseFloat(getComputedStyle(el.querySelector('nav a')!).fontSize),
+    }));
+    expect(look).toMatchObject({ color: 'rgb(6, 7, 26)', stars: true });
+    expect(look.linkSize).toBeGreaterThanOrEqual(24);
+  }
+});
+
+test('all menu links stay reachable on a short landscape screen', async ({ page }) => {
+  await page.setViewportSize({ width: 640, height: 360 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  const contact = page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Contact', exact: true });
+  await contact.scrollIntoViewIfNeeded();
+  await expect(contact).toBeInViewport();
+  await contact.click();
+  await expect(page.getByRole('heading', { name: 'Contact', exact: true })).toBeInViewport();
+});
+
+test('the open menu has no detected WCAG AA violations', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(results.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) }))).toEqual([]);
+});
+
 test('the home hero circles the name with a decorative gold orbit', async ({ page }) => {
   for (const width of [360, 1440]) {
     await page.setViewportSize({ width, height: 900 });

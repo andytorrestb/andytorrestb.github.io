@@ -27,7 +27,7 @@ Card surfaces are solid colors that look like glass. There are no translucent fi
 
 The body background is a radial midnight-blue glow at the top of the page that fades through night to deep space. Over it sits a static star field: eight small dots in two offset tiles (280 × 240 and 410 × 350), so the pattern doesn’t read as a grid. It is drawn in CSS, and nothing moves.
 
-The header is transparent on every page, with a hairline below it on inner pages. It shows the light, letter-spaced “Andy Torres” wordmark and starlight links, with gold for hover and the current page. On Home, it becomes solid only while the mobile menu is open.
+The header is transparent on every page, with a hairline below it on inner pages. At every width it shows only the light, letter-spaced “Andy Torres” wordmark and a round ☰ button. The button opens a full-screen night-sky menu: the same sky as the page, the seven links in large Sora Light type centered inside a faint gold orbit (gold for hover and the current page), and a gold ✕ in the button’s place. The menu is a modal dialog, so Escape, the ✕ or choosing a link closes it, focus returns to ☰, and the page behind is inert and doesn’t scroll. Without JavaScript, the same links show as a plain row in the header.
 
 The Home hero shows the name in Sora Light inside a thin, tilted gold orbit with a small gold “satellite” dot. The orbit is a decorative inline SVG (`.hero-orbit`, `aria-hidden`). Below the name come the role in small gold capitals, the subtitle and a gold “Learn more” button. An approved `profile.heroImage` would render under a dark overlay, with the orbit above it.
 
@@ -54,7 +54,7 @@ The content width is 1100 px with fluid gutters. Home runs: hero, About, Experie
 - **Figures** keep their original colors on rounded white plates. Real photographs fill their frame, so no white shows around them.
 - **Placeholder images** (`public/images/placeholders/`) are plain gray SVGs until real photos are supplied.
 
-Header and menu behavior uses a consistent 900/901 px breakpoint in CSS, the scoped navigation styles and the resize handler. Without JavaScript, the navigation remains visible. Narrow content switches to a single column at 700 px.
+Narrow content switches to a single column at 700 px.
 
 Print removes the glow, stars and orbit and prints black on white with plain gray borders, so the CV stays readable on paper.
 
@@ -73,8 +73,8 @@ The tests cover:
 - the five requested widths;
 - axe rules on the primary pages and on an opened technical disclosure;
 - the single scheme, including for visitors with an old saved theme preference;
-- the Sora typeface and the one-row header at 901–1024 px;
-- keyboard and mobile behavior;
+- the Sora typeface;
+- the menu: header contents at every width, keyboard opening and closing, focus staying inside, section links, the scroll lock, short landscape screens, and axe with the menu open;
 - print;
 - technical details.
 

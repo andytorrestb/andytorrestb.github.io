@@ -23,6 +23,18 @@
   --figure-ink: #4e4e4e;
   --hero-overlay: #06071ab3;
   --radius: 12px;
+  /* The night sky: a static star field over a midnight glow, shared by the page and the menu. */
+  --sky-image: radial-gradient(circle at 20px 30px, #ffffff40 1px, transparent 1.6px),
+    radial-gradient(circle at 140px 70px, #cfd6ff33 0.8px, transparent 1.4px),
+    radial-gradient(circle at 240px 20px, #ffffff33 1px, transparent 1.6px),
+    radial-gradient(circle at 60px 150px, #cfd6ff40 0.8px, transparent 1.4px),
+    radial-gradient(circle at 210px 130px, #ffffff40 1.2px, transparent 1.8px),
+    radial-gradient(circle at 100px 290px, #cfd6ff33 0.8px, transparent 1.4px),
+    radial-gradient(circle at 350px 250px, #ffffff33 1px, transparent 1.6px),
+    radial-gradient(circle at 330px 40px, #ffffff40 0.8px, transparent 1.4px),
+    radial-gradient(ellipse 90rem 50rem at 72% 0, var(--page-glow), var(--page-mid) 45%, transparent 100%);
+  --sky-size: 280px 240px, 280px 240px, 280px 240px, 280px 240px, 410px 350px, 410px 350px, 410px 350px, 410px 350px, 100% 50rem;
+  --sky-repeat: repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, no-repeat;
   --font-heading: 'Sora Variable', 'Segoe UI', sans-serif;
   --font-body: 'Sora Variable', 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', Consolas, monospace;
