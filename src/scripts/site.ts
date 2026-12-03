@@ -1,4 +1,7 @@
 import { matchesCategory } from '../lib/projects';
+import { initOrbits } from './orbit';
+
+const orbits = initOrbits();
 
 // The full-screen menu is a modal dialog: the browser makes the page behind inert,
 // closes it on Escape and returns focus to the menu button.
@@ -6,11 +9,15 @@ const menuButton = document.querySelector<HTMLButtonElement>('#menu-button');
 const menu = document.querySelector<HTMLDialogElement>('#site-menu');
 menuButton?.addEventListener('click', () => {
   menu?.showModal();
+  orbits.menuOpened();
   menuButton.setAttribute('aria-expanded', 'true');
 });
 menu?.querySelector('.menu-close')?.addEventListener('click', () => menu.close());
 menu?.addEventListener('click', event => { if ((event.target as HTMLElement).closest('a')) menu.close(); });
-menu?.addEventListener('close', () => menuButton?.setAttribute('aria-expanded', 'false'));
+menu?.addEventListener('close', () => {
+  orbits.menuClosed();
+  menuButton?.setAttribute('aria-expanded', 'false');
+});
 
 const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
 const cards = document.querySelectorAll<HTMLElement>('[data-project]');

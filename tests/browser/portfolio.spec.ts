@@ -385,6 +385,8 @@ test('404 provides a useful route back to the project library', async ({ page })
 });
 
 test('capture representative desktop and mobile pages', async ({ page }) => {
+  // The orbit starts at a random point, so capture its still resting look to keep these images stable between runs.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
