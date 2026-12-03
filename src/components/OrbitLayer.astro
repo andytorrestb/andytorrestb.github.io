@@ -1,0 +1,18 @@
+---
+// One decorative orbit drawing: a ring (or half of one), an empty trail group the orbit script fills in,
+// and the satellite at its resting spot. Home stacks a back and a front layer around the name; the menu uses one whole ring.
+import { ORBIT, RINGS, arcPath, ringPoint } from '../lib/orbit';
+interface Props { ring: 'hero' | 'menu'; layer: 'back' | 'front' | 'whole'; class?: string; }
+const { ring: ringName, layer, class: className } = Astro.props;
+const ring = RINGS[ringName];
+const span = { back: [Math.PI, 2 * Math.PI], front: [0, Math.PI], whole: [0, 2 * Math.PI] }[layer];
+const d = arcPath(ring, span[0], span[1]);
+const rest = ringPoint(ring, ORBIT.restAngle);
+// The resting spot (angle 0) is on the near side, so the back layer's satellite starts out invisible.
+const restOpacity = layer === 'back' ? '0' : '1';
+---
+<svg class={className} viewBox={`0 0 ${ring.width} ${ring.height}`} data-orbit={ringName} data-layer={layer} aria-hidden="true" focusable="false">
+  <path class="orbit-ring" d={d} />
+  <g class="orbit-trail"></g>
+  <circle class="orbit-satellite" cx={rest.x.toFixed(2)} cy={rest.y.toFixed(2)} r={ring.satelliteRadius} opacity={restOpacity} />
+</svg>

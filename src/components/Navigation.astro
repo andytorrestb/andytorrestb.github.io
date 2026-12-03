@@ -1,6 +1,7 @@
 ---
 import { navigation } from '../data/navigation';
 import { t } from '../data/ui';
+import OrbitLayer from './OrbitLayer.astro';
 const current = Astro.url.pathname;
 ---
 <header class="site-header">
@@ -23,10 +24,7 @@ const current = Astro.url.pathname;
       <nav class="nav-links" id="primary-nav" aria-label={t.navigation}>
         {navigation.map(item => <a href={item.href} aria-current={(item.href === '/' ? current === '/' : current.startsWith(item.href)) ? 'page' : undefined}>{item.label}</a>)}
       </nav>
-      <svg class="menu-orbit" viewBox="0 0 600 260" aria-hidden="true" focusable="false">
-        <ellipse cx="300" cy="130" rx="280" ry="110" transform="rotate(-8 300 130)" />
-        <circle cx="560" cy="88" r="4" />
-      </svg>
+      <OrbitLayer ring="menu" layer="whole" class="menu-orbit" />
     </dialog>
   </div>
 </header>

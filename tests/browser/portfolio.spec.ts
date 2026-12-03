@@ -172,7 +172,8 @@ test('the home hero circles the name with a decorative gold orbit', async ({ pag
   for (const width of [360, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    const orbit = page.locator('.home-hero svg.hero-orbit');
+    const orbit = page.locator('.home-hero svg.hero-orbit[data-layer="back"]');
+    await expect(page.locator('.home-hero svg.hero-orbit')).toHaveCount(2);
     await expect(orbit).toBeVisible();
     await expect(orbit).toHaveAttribute('aria-hidden', 'true');
     const o = (await orbit.boundingBox())!;
@@ -182,7 +183,7 @@ test('the home hero circles the name with a decorative gold orbit', async ({ pag
   }
 });
 
-test('the night sky is a static page background behind a transparent header', async ({ page }) => {
+test('the stars are a static page background behind a transparent header', async ({ page }) => {
   for (const route of ['/', '/about/']) {
     await page.goto(route);
     expect(await page.evaluate(() => ({
@@ -341,7 +342,7 @@ test('printed pages are black on white without the night sky', async ({ page }) 
       ink: getComputedStyle(document.querySelector('main h1')!).color,
     }))).toEqual({ bg: 'rgb(255, 255, 255)', image: 'none', ink: 'rgb(0, 0, 0)' });
   }
-  await expect(page.locator('.hero-orbit')).toBeHidden();
+  await expect(page.locator('.hero-orbit:visible')).toHaveCount(0);
 });
 
 test('printed text stays dark on every printed page', async ({ page }) => {

@@ -67,8 +67,7 @@ html:not([data-js]) .site-menu-top, html:not([data-js]) .menu-orbit { display: n
 .site-menu[open] .nav-links a[aria-current]::after { content: none; }
 /* Centered on the link list, which sits below the 84px top row. */
 .menu-orbit { position: absolute; left: 50%; top: calc(50% + 40px); width: min(90vw, 760px); max-width: none; height: auto; transform: translate(-50%, -50%); z-index: -1; pointer-events: none; }
-.menu-orbit ellipse { fill: none; stroke: #f5c76b73; stroke-width: 1; vector-effect: non-scaling-stroke; }
-.menu-orbit circle { fill: var(--accent); }
+.menu-orbit .orbit-ring { stroke: #f5c76b73; }
 html:has(.site-menu[open]) { overflow: hidden; }
 .home-page .site-header { position: absolute; inset: 0 0 auto; border-bottom: 0; }
 
@@ -76,9 +75,14 @@ html:has(.site-menu[open]) { overflow: hidden; }
 .hero-background { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
 .home-hero:has(.hero-background)::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--hero-overlay); }
 .hero-name { position: relative; display: inline-block; isolation: isolate; }
-.hero-orbit { position: absolute; left: 50%; top: 50%; width: 128%; max-width: none; height: auto; transform: translate(-50%, -50%); overflow: visible; pointer-events: none; z-index: -1; }
-.hero-orbit ellipse { fill: none; stroke: #f5c76b8c; stroke-width: 1; vector-effect: non-scaling-stroke; }
-.hero-orbit circle { fill: var(--accent); }
+.hero-orbit { position: absolute; left: 50%; top: 50%; width: 128%; max-width: none; height: auto; transform: translate(-50%, -50%); overflow: visible; pointer-events: none; }
+/* The far half of the ring sits behind the name and the near half crosses in front of it. */
+.hero-orbit[data-layer="back"] { z-index: -1; }
+.hero-orbit[data-layer="front"] { z-index: 1; }
+.hero-orbit .orbit-ring { stroke: #f5c76b8c; }
+.orbit-ring { fill: none; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.orbit-satellite { fill: var(--accent); }
+.orbit-trail line { stroke: var(--accent); stroke-linecap: round; }
 .home-hero h1 { font-size: clamp(2.7rem, 6vw, 4.5rem); font-weight: 300; letter-spacing: .02em; }
 .hero-role { color: var(--accent); font-size: .8125rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; margin-top: .9rem; }
 .hero-subtitle { color: var(--body); font-size: 1rem; margin-top: .5rem; }
