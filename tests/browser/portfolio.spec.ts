@@ -292,6 +292,37 @@ test('printed pages are black on white without the night sky', async ({ page }) 
   await expect(page.locator('.hero-orbit')).toBeHidden();
 });
 
+test('printed text stays dark on every printed page', async ({ page }) => {
+  await page.emulateMedia({ media: 'print' });
+  for (const route of ['/', '/projects/', '/cv/']) {
+    await page.goto(route);
+    const light = await page.evaluate(() => [...document.querySelectorAll('main *')].filter(el => {
+      const ownText = [...el.childNodes].some(node => node.nodeType === Node.TEXT_NODE && node.textContent!.trim());
+      if (!ownText || !(el as HTMLElement).offsetParent) return false;
+      const [r, g, b] = getComputedStyle(el).color.match(/\d+/g)!.map(Number);
+      return Math.max(r, g, b) > 102;
+    }).map(el => `${el.tagName.toLowerCase()}.${el.className}: ${getComputedStyle(el).color}`));
+    expect(light, route).toEqual([]);
+  }
+});
+
+test('stars stay far dimmer than text so they never read as punctuation', async ({ page }) => {
+  await page.goto('/cv/');
+  const ratios = await page.evaluate(() => {
+    const channel = (c: number) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+    const luminance = ([r, g, b]: number[]) => 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+    const sky = [6, 7, 26];
+    const image = getComputedStyle(document.body).backgroundImage;
+    return [...image.matchAll(/radial-gradient\(circle[^)]*?rgba\((\d+), (\d+), (\d+), ([\d.]+)\)/g)].map(m => {
+      const alpha = Number(m[4]);
+      const star = [1, 2, 3].map(i => Number(m[i]) * alpha + sky[i - 1] * (1 - alpha));
+      return (luminance(star) + 0.05) / (luminance(sky) + 0.05);
+    });
+  });
+  expect(ratios).toHaveLength(8);
+  for (const ratio of ratios) expect(ratio).toBeLessThanOrEqual(2.5);
+});
+
 test('404 provides a useful route back to the project library', async ({ page }) => {
   await page.goto('/404.html');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://andytorrestb.github.io/404.html');
