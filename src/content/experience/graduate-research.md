@@ -1,6 +1,6 @@
 ---
-title: Graduate Researcher
-organization: "[University]"
+title: Graduate Student
+organization: Embry-Riddle Aeronautical University / UV
 team: "[Lab or advisor]"
 project: Rarefied plume impingement
 period: "[Start month YYYY] – Present"
@@ -15,7 +15,7 @@ links:
     url: https://github.com/andytorrestb/rarefiedPlume
   - label: My PyRPOD commits
     url: https://github.com/andytorrestb/PyRPOD/commits/master/?author=andytorrestb
-order: 0
+order: 4
 placeholder: true
 draft: false
 ---

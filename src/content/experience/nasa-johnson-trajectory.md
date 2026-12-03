@@ -1,15 +1,15 @@
 ---
-title: "[Role title]"
+title: Trajectory / FOD
 organization: NASA Johnson Space Center
-team: "[Branch or team]"
+team: Flight Operations Directorate · Flight Dynamics Division · Trajectory Branch
 project: "[Project name]"
-period: "[Month YYYY – Month YYYY]"
+period: "[Start month YYYY] – Present"
 image: /images/placeholders/photo.svg
-imageAlt: Placeholder for a photo from NASA Johnson Space Center
+imageAlt: Placeholder for a photo from the NASA Johnson Space Center trajectory rotation
 imageCaption: "[Photo caption and credit]"
 logo: /images/placeholders/logo.svg
 logoAlt: Placeholder for an organization logo
-order: 3
+order: 2
 placeholder: true
 draft: false
 ---

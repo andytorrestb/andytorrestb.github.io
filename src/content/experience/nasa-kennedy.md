@@ -1,15 +1,15 @@
 ---
-title: "[Role title]"
+title: DSL Plume Impingement Analyst
 organization: NASA Kennedy Space Center
-team: "[Branch or team]"
-project: "[Project name]"
+team: DSL
+project: Plume impingement
 period: "[Month YYYY – Month YYYY]"
 image: /images/placeholders/photo.svg
 imageAlt: Placeholder for a photo from NASA Kennedy Space Center
 imageCaption: "[Photo caption and credit]"
 logo: /images/placeholders/logo.svg
 logoAlt: Placeholder for an organization logo
-order: 1
+order: 6
 placeholder: true
 draft: false
 ---

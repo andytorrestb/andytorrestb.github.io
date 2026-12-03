@@ -1,5 +1,5 @@
 ---
-title: "[Role title]"
+title: Propulsion CFD
 organization: NASA Marshall Space Flight Center
 team: "[Branch or team]"
 project: "[Project name]"
@@ -9,7 +9,7 @@ imageAlt: Placeholder for a photo from NASA Marshall Space Flight Center
 imageCaption: "[Photo caption and credit]"
 logo: /images/placeholders/logo.svg
 logoAlt: Placeholder for an organization logo
-order: 2
+order: 3
 placeholder: true
 draft: false
 ---
