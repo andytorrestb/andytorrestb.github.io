@@ -44,12 +44,13 @@ test('drafts and translations cannot displace a published English project', asyn
   await writeFile(join(root, 'src/content/projects/spanish-copy.mdx'), content.replace('language: en', 'language: es').replace('title: PyRPOD', 'title: Translation fixture'));
   const result = build(root);
   assert.equal(result.status, 0, `${result.stdout}${result.stderr}`);
-  const html = await readFile(join(root, 'dist/projects/pyrpod/index.html'), 'utf8');
-  assert.match(html, /<h1[^>]*>PyRPOD<\/h1>/);
+  const html = await readFile(join(root, 'dist/index.html'), 'utf8');
+  assert.match(html, /data-project="pyrpod"/);
+  assert.match(html, />PyRPOD<\/a>/);
   assert.doesNotMatch(html, /Private draft fixture|Translation fixture/);
 });
 
-test('new projects and verified citations need no template edits or invented URLs', async t => {
+test('featured projects appear on the homepage while unused citations and case-study bodies stay unpublished', async t => {
   const root = await fixture(t);
   const project = `---\ntitle: Maintenance fixture\nslug: maintenance-fixture\nsummary: A controlled content fixture.\ncategories: [Scientific Software]\nstatus: completed\nfeatured: true\nvisual: design\ncoverCaption: Test fixture only.\nrole: Test fixture only.\nevidence: Test fixture only.\n---\n\nA completed content fixture.\n`;
   await writeFile(join(root, 'src/content/projects/maintenance.md'), project);
@@ -57,11 +58,10 @@ test('new projects and verified citations need no template edits or invented URL
   const result = build(root);
   assert.ifError(result.error);
   assert.equal(result.status, 0, `${result.stdout}${result.stderr}`);
-  const research = await readFile(join(root, 'dist/research/index.html'), 'utf8');
-  assert.match(research, /Verified citation fixture/);
-  assert.doesNotMatch(research, /href=""/);
-  assert.match(await readFile(join(root, 'dist/projects/maintenance-fixture/index.html'), 'utf8'), /<h1[^>]*>Maintenance fixture<\/h1>/);
-  for (const file of ['dist/index.html', 'dist/projects/index.html']) {
-    assert.ok((await readFile(join(root, file), 'utf8')).includes('data-project="maintenance-fixture"'), 'New projects must appear automatically in their listings');
-  }
+  const html = await readFile(join(root, 'dist/index.html'), 'utf8');
+  assert.match(html, /data-project="maintenance-fixture"/);
+  assert.match(html, /A controlled content fixture\./);
+  assert.doesNotMatch(html, /Verified citation fixture|A completed content fixture\.|href=""/);
+  await assert.rejects(readFile(join(root, 'dist/research/index.html')), { code: 'ENOENT' });
+  await assert.rejects(readFile(join(root, 'dist/projects/maintenance-fixture/index.html')), { code: 'ENOENT' });
 });

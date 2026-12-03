@@ -1,31 +1,31 @@
 ---
 import { navigation } from '../data/navigation';
 import { t } from '../data/ui';
+import { profile } from '../data/profile';
 import OrbitLayer from './OrbitLayer.astro';
 import OrbitPauseButton from './OrbitPauseButton.astro';
-const current = Astro.url.pathname;
 ---
 <header class="site-header">
   <div class="container header-inner">
-    <a href="/" class="wordmark" aria-label="Andy Torres home">
-      <span class="wordmark-name">Andy Torres</span>
+    <a href="/" class="wordmark" aria-label={`${profile.name} home`}>
+      <span class="wordmark-name">{profile.name}</span>
     </a>
     <button class="menu-button" id="menu-button" type="button" aria-label={t.menu} aria-haspopup="dialog" aria-expanded="false" aria-controls="site-menu" data-js-only>
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
     </button>
     <dialog class="site-menu" id="site-menu" aria-label={t.menu}>
       <div class="site-menu-top container header-inner">
-        <a href="/" class="wordmark" aria-label="Andy Torres home">
-          <span class="wordmark-name">Andy Torres</span>
+        <a href="/" class="wordmark" aria-label={`${profile.name} home`}>
+          <span class="wordmark-name">{profile.name}</span>
         </a>
         <button class="menu-close" type="button" aria-label={t.closeMenu} autofocus data-js-only>
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
       </div>
       <nav class="nav-links" id="primary-nav" aria-label={t.navigation}>
-        {navigation.map(item => <a href={item.href} aria-current={(item.href === '/' ? current === '/' : current.startsWith(item.href)) ? 'page' : undefined}>{item.label}</a>)}
+        {navigation.map(item => <a href={item.href}>{item.label}</a>)}
+        <OrbitLayer ring="menu" layer="whole" class="menu-orbit" />
       </nav>
-      <OrbitLayer ring="menu" layer="whole" class="menu-orbit" />
       <OrbitPauseButton />
     </dialog>
   </div>

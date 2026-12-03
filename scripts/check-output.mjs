@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { parse } from 'parse5';
 
 const productionSite = 'https://andytorrestb.github.io';
-const expectedRoutes = ['/', '/projects/', '/projects/pyrpod/', '/projects/graduate-thesis/', '/projects/rarefied-plume/', '/projects/senior-design/', '/research/', '/about/', '/cv/', '/credits/', '/404.html'];
+const expectedRoutes = ['/', '/404.html'];
 
 async function filesIn(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -22,7 +22,7 @@ function routeFor(file) {
   return file === 'index.html' ? '/' : file.endsWith('/index.html') ? `/${file.slice(0, -10)}` : `/${file}`;
 }
 
-export async function validateOutput(directory, { requiredRoutes = expectedRoutes, allowedDocuments = [] } = {}) {
+export async function validateOutput(directory, { requiredRoutes = expectedRoutes, allowedRoutes = requiredRoutes, allowedDocuments = [] } = {}) {
   const root = resolve(directory);
   const paths = await filesIn(root);
   const files = new Set(paths.map(file => relative(root, file).replaceAll('\\', '/')));
@@ -60,6 +60,7 @@ export async function validateOutput(directory, { requiredRoutes = expectedRoute
   }
 
   for (const route of requiredRoutes) if (!targetFile(route)) errors.push(`Required page missing: ${route}`);
+  for (const { route } of pages.values()) if (!allowedRoutes.includes(route)) errors.push(`Unexpected page in deployment: ${route}`);
 
   function checkReference(value, source, route) {
     if (!value || /^(?:data:|mailto:|tel:|blob:)/i.test(value)) return;

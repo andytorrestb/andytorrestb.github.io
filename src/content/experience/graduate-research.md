@@ -7,14 +7,10 @@ period: "[Start month YYYY] – Present"
 image: /images/projects/surface-centroids.png
 imageAlt: Sampled surface centroids on a curved three-dimensional boundary, from the rarefiedPlume repository
 imageCaption: Surface geometry from rarefiedPlume. A geometry illustration, not a validated flow result.
-imageCreditUrl: /credits/
+imageCreditUrl: https://github.com/andytorrestb/rarefiedPlume/blob/01a057f1f9dfe56d347f7ca2edba994e94b2ba5e/cases/3d-inflow/centroids.png
 logo: /images/placeholders/logo.svg
 logoAlt: Placeholder for the university logo
 links:
-  - label: rarefiedPlume case study
-    url: /projects/rarefied-plume/
-  - label: PyRPOD case study
-    url: /projects/pyrpod/
   - label: rarefiedPlume on GitHub
     url: https://github.com/andytorrestb/rarefiedPlume
   - label: My PyRPOD commits

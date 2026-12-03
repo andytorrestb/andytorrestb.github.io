@@ -1,6 +1,6 @@
 ---
 title: Publication inventory
-authors: [Andy Torres]
+authors: [Andres J. Torres-Figueroa]
 venue: Unverified — do not publish
 year: 2026
 url: https://github.com/andytorrestb

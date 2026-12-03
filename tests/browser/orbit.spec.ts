@@ -94,7 +94,7 @@ test('the satellite stays hidden until the script places it', async ({ page }) =
 });
 
 test('the menu satellite moves while the menu is open', async ({ page }) => {
-  await page.goto('/about/');
+  await page.goto('/#about');
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
   const a = await satellite(page, 'menu');
   await page.waitForTimeout(600);
@@ -103,7 +103,7 @@ test('the menu satellite moves while the menu is open', async ({ page }) => {
 
 test('reopening the menu runs one loop from a new start each time', async ({ page }) => {
   await countFrames(page);
-  await page.goto('/about/');
+  await page.goto('/#about');
   const starts: { x: number; y: number }[] = [];
   for (let i = 0; i < 4; i++) {
     await page.getByRole('button', { name: 'Menu', exact: true }).click();
@@ -164,9 +164,9 @@ test('the pause button stops both orbits and the choice is remembered', async ({
   await expect(pauseButton(page)).toHaveAttribute('aria-pressed', 'true');
   expectAtRest(await satellite(page, 'hero'), HERO_REST);
 
-  await page.goto('/about/');
+  await page.goto('/#about');
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
-  const menuPause = pauseButton(page);
+  const menuPause = page.getByRole('dialog', { name: 'Menu', exact: true }).getByRole('button', { name: 'Pause orbit animation', exact: true });
   await expect(menuPause).toHaveAttribute('aria-pressed', 'true');
   const rest = await satellite(page, 'menu');
   expectAtRest(rest, MENU_REST);
@@ -203,10 +203,11 @@ test('the pause button is hidden when the system asks for less motion', async ({
 test('the menu orbit stays centered on the links', async ({ page }) => {
   for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(size);
-    await page.goto('/about/');
+    await page.goto('/#about');
     await page.getByRole('button', { name: 'Menu', exact: true }).click();
     const orbit = (await page.locator('.menu-orbit').boundingBox())!;
     const links = (await page.locator('#site-menu .nav-links').boundingBox())!;
     expect(Math.abs(orbit.y + orbit.height / 2 - (links.y + links.height / 2)), `${size.width}px`).toBeLessThan(10);
+    await page.getByRole('button', { name: 'Close menu', exact: true }).click();
   }
 });

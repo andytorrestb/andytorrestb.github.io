@@ -5,14 +5,13 @@ import { t } from '../data/ui';
 interface Props { project: CollectionEntry<'projects'>; }
 const { project } = Astro.props;
 const p = project.data;
-const href = `/projects/${p.slug}/`;
 ---
 <article class="project-card" data-project={p.slug} data-categories={JSON.stringify(p.categories)}>
   <ProjectVisual project={project} />
   <div class="project-card-content">
   <div class="project-card-topline"><span class:list={['status-label', { 'status-pending': p.status === 'documentation-pending' }]}>{t.statuses[p.status]}</span>{p.visual === 'plume' && <span class="meta">Historical output</span>}</div>
-  <h3><a href={href}>{p.title}</a></h3>
+  <h3>{p.repository ? <a href={p.repository}>{p.title}</a> : p.title}</h3>
   <p>{p.summary}</p>
-  <div class="project-card-bottom"><div class="tags">{p.categories.slice(0, 2).map(category => <span class="tag">{category}</span>)}</div><a href={href} aria-label={`${t.viewProject}: ${p.title}`}>{t.viewProject}</a></div>
+  <div class="project-card-bottom"><div class="tags">{p.categories.slice(0, 2).map(category => <span class="tag">{category}</span>)}</div>{p.repository && <a href={p.repository} aria-label={`View on GitHub: ${p.title}`}>View on GitHub</a>}</div>
   </div>
 </article>

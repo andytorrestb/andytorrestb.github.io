@@ -6,7 +6,7 @@ import { t } from '../data/ui';
 import '../styles/global.css';
 interface Props { title?: string; description?: string; noindex?: boolean; }
 const { title, description = profile.description, noindex = false } = Astro.props;
-const pageTitle = title ? `${title} | Andy Torres` : 'Andy Torres | Aerospace Engineer | Research & Spaceflight';
+const pageTitle = title ? `${title} | ${profile.name}` : `${profile.name} | ${profile.title} | ${profile.subtitle}`;
 const canonical = new URL(Astro.url.pathname.replace(/^\/404\/?$/, '/404.html'), profile.url);
 const person = { '@context': 'https://schema.org', '@type': 'Person', name: profile.name, url: profile.url, jobTitle: profile.title, description: profile.description, sameAs: [profile.github, ...(profile.linkedin ? [profile.linkedin] : [])] };
 ---
@@ -24,7 +24,7 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: prof
     <link rel="sitemap" href="/sitemap-index.xml" />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Andy Torres" />
+    <meta property="og:site_name" content={profile.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

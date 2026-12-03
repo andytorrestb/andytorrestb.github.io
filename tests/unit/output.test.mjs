@@ -36,6 +36,17 @@ test('output validation rejects broken routes, fragments, and images', async t =
   assert.ok(errors.some(error => error.includes('/absent.png')));
 });
 
+test('the one-page deployment rejects an unlinked secondary content page', async t => {
+  const root = await fixture(t, {
+    'index.html': '<h1>Portfolio</h1>',
+    '404.html': '<h1>Page not found</h1>',
+    'projects/index.html': '<h1>Obsolete project library</h1>',
+  });
+  const { validateOutput } = await import('../../scripts/check-output.mjs');
+  const { errors } = await validateOutput(root);
+  assert.deepEqual(errors, ['Unexpected page in deployment: /projects/']);
+});
+
 test('output validation rejects undeclared professional documents and leaked source files', async t => {
   const root = await fixture(t, {
     'index.html': '<h1>Home</h1>',

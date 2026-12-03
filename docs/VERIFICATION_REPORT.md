@@ -1,5 +1,22 @@
 # Implementation and verification report
 
+## One-page revision — 2026-12-03
+
+The current site has one portfolio page and a technical 404 fallback. Nine secondary content URLs were removed. Menu/footer navigation uses homepage anchors; software cards link directly to GitHub. The [content audit](CONTENT_AUDIT.md#one-page-conversion--2026-12-03) records repeated versus unique content no longer displayed. No replacement content sections were added.
+
+Fresh checks on the final source:
+
+- Unit tests: 18 passed; content-build tests: 3 passed.
+- Astro diagnostics: 34 files, 0 errors, 0 warnings, 0 hints.
+- Production build: only `index.html` and `404.html`; sitemap contains only the homepage.
+- Output validation: 115 internal references and 84 asset references resolved; no unexpected pages, broken anchors, or unapproved deployment files.
+- Chromium: all 46 browser tests passed, including five viewport widths, section navigation, direct GitHub links, no-JavaScript access, menu/animation controls, print, and axe checks.
+- Desktop/mobile homepage screenshots were refreshed and visually inspected.
+
+Two migrated tests initially assumed separate-page navigation and a unique pause button; their setup/selectors were corrected. A mobile menu check then exposed orbit placement that assumed a fixed header height; positioning it within the link list fixed the failure, and the full browser suite passed. The preview server was stopped after testing.
+
+The existing 13 homepage placeholder markers remain. External-reference and Lighthouse checks were not rerun. This verification was performed locally before the owner's follow-up request to commit and push. The rest of this report documents earlier revisions and is historical.
+
 Initial verification: 2026-12-01. Final copy revision and verification: 2026-12-02. This is a local implementation prepared for review and GitHub Pages deployment. No push, remote repository creation, account settings change, or deployment was performed.
 
 ## Delivered implementation

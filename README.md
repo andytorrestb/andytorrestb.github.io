@@ -1,6 +1,8 @@
-# Andy Torres — Aerospace Engineering Portfolio
+# Andres J. Torres-Figueroa — Aerospace Engineering Portfolio
 
-A static, evidence-led portfolio for aerospace engineering, scientific software, and research at **https://andytorrestb.github.io**. Built with Astro 7, validated Markdown/MDX content collections, plain CSS, KaTeX, and small native-browser interactions. No backend, paid service, analytics, or client framework is required.
+A static, single-page portfolio for aerospace engineering, scientific software, and research at **https://andytorrestb.github.io**. Built with Astro 7, validated Markdown/MDX content collections, plain CSS, and small native-browser interactions. No backend, paid service, analytics, or client framework is required.
+
+The homepage contains the portfolio sections; menu and footer links jump to them. Software cards link directly to GitHub. The only other generated HTML is the technical `404.html` fallback. The former About, CV, Research, credits, project library, and project detail pages were removed; [the content audit](docs/CONTENT_AUDIT.md#one-page-conversion--2026-12-03) distinguishes repeated content from material no longer displayed.
 
 The initial content is intentionally conservative. Only the implementation brief and the public PyRPOD / rarefiedPlume sources were available. Unverified credential details, publications, appointments, and document downloads have not been invented. See [the content audit](docs/CONTENT_AUDIT.md) and [asset inventory](docs/ASSET_INVENTORY.md).
 
@@ -33,7 +35,7 @@ npm run build
 npm run test:browser
 ```
 
-The suite starts and stops its own production preview on `127.0.0.1:4321`; keep that port free. Astro 7 allows one preview per checkout; stop an existing preview with `npm run preview -- stop` before running the suite. It exercises the single night-sky scheme and typeface, filters, keyboard menu navigation, technical disclosures, print, the five specified widths, no-JavaScript access, and axe accessibility checks. Screenshots are written to `docs/screenshots/`. Chromium is the tested browser; Firefox, Safari and manual assistive-technology testing are not implied.
+The suite starts and stops its own production preview on `127.0.0.1:4321`; keep that port free. Astro 7 allows one preview per checkout; stop an existing preview with `npm run preview -- stop` before running the suite. It exercises the single night-sky scheme and typeface, section navigation, GitHub project destinations, the accessible menu and orbit controls, print, the five specified widths, no-JavaScript access, and axe accessibility checks. Homepage screenshots are written to `docs/screenshots/`. Chromium is the tested browser; Firefox, Safari and manual assistive-technology testing are not implied.
 
 For a workspace-local browser download on PowerShell:
 
@@ -55,7 +57,7 @@ src/content/            Markdown/MDX projects, publications, experience, interes
 src/data/               Profile, navigation, education, awards, English UI strings
 src/layouts/            Shared semantic document and SEO metadata
 src/lib/                Tested category and date behavior
-src/pages/              Home, Projects, four case studies, Research, About, CV, credits, 404
+src/pages/              Single-page portfolio and technical 404 fallback
 src/scripts/            Small progressive-enhancement interactions
 src/styles/             Semantic tokens, local fonts, responsive and print styles
 scripts/                Output and external-reference validators
@@ -70,6 +72,6 @@ docs/                   Content, assets, design, deployment, QA and screenshots
 - [Deployment guide](docs/DEPLOYMENT.md): GitHub Pages settings, permissions and publication steps.
 - [Verification report](docs/VERIFICATION_REPORT.md): actual results, limitations and missing content.
 
-Project cards and routes are generated from collection records. Adding a project does not require editing the homepage or project index. Draft records are omitted from public listings. Optional contact and document links are only rendered when configured.
+Featured project cards are generated from collection records. Adding a featured project does not require editing the homepage; it does not create another route. Draft and non-English records are omitted from public listings. Long-form project bodies and publication/interest records remain in source but are not displayed. Optional contact links are only rendered when configured.
 
-The source is prepared for GitHub Pages using Actions. **No remote repository, push, or deployment was performed.** Generated `dist/`, dependencies, local browser binaries, and environment files are ignored. Only `dist/` is uploaded by the deployment workflow.
+The repository uses GitHub Pages through Actions. Pushing to the default branch starts verification and deployment. Generated `dist/`, dependencies, local browser binaries, and environment files are ignored. Only `dist/` is uploaded by the deployment workflow.

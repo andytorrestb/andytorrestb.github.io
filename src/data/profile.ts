@@ -1,5 +1,5 @@
 export const profile = {
-  name: 'Andy Torres',
+  name: 'Andres J. Torres-Figueroa',
   title: 'Aerospace Engineer',
   subtitle: 'Research & Spaceflight',
   description: 'Aerospace engineer and researcher focused on rarefied gas dynamics and scientific software, with growing interests in flight dynamics and space systems.',

@@ -1,6 +1,5 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { profile } from '../../src/data/profile';
 
 const requiredSlugs = ['pyrpod', 'graduate-thesis', 'rarefied-plume', 'senior-design'];
 
@@ -22,32 +21,32 @@ test('experience entries show the full role story with a picture instead of a co
   }
 });
 
-test('header links reach homepage sections from other pages', async ({ page }) => {
+test('header links reach homepage sections from the error page', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/projects/');
+  await page.goto('/404.html');
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Experience', exact: true }).click();
   await expect(page).toHaveURL(/\/#experience$/);
   await expect(page.getByRole('heading', { name: 'Experience', exact: true })).toBeInViewport();
 });
 
-test('homepage leads to all four readable project case studies', async ({ page }) => {
+test('homepage keeps all four project summaries and links software directly to GitHub', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Andy Torres', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Andres J. Torres-Figueroa', exact: true })).toBeVisible();
   await page.getByRole('link', { name: 'Explore projects', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Engineering projects' })).toBeVisible();
+  await expect(page).toHaveURL(/\/#projects$/);
+  await expect(page.getByRole('heading', { name: 'Featured projects' })).toBeInViewport();
   for (const slug of requiredSlugs) await expect(page.locator(`[data-project="${slug}"]`)).toBeVisible();
-  for (const slug of requiredSlugs) {
-    await page.goto(`/projects/${slug}/`);
-    await expect(page.locator('main h1')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Evidence & limitations' })).toBeVisible();
+  for (const [title, repository] of [['PyRPOD', 'PyRPOD'], ['rarefiedPlume', 'rarefiedPlume']]) {
+    await expect(page.getByRole('link', { name: `View on GitHub: ${title}`, exact: true })).toHaveAttribute('href', `https://github.com/andytorrestb/${repository}`);
   }
+  for (const slug of ['graduate-thesis', 'senior-design']) await expect(page.locator(`[data-project="${slug}"] a`)).toHaveCount(0);
 });
 
 test('every visitor gets the single night-sky scheme', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.addInitScript(() => localStorage.setItem('portfolio-theme', 'light'));
-  for (const route of ['/', '/projects/', '/cv/']) {
+  for (const route of ['/', '/404.html']) {
     await page.goto(route);
     await expect(page.getByRole('combobox', { name: 'Color theme' })).toHaveCount(0);
     await expect(page.locator('html')).not.toHaveAttribute('data-theme');
@@ -58,14 +57,6 @@ test('every visitor gets the single night-sky scheme', async ({ page }) => {
       meta: document.querySelector('meta[name="color-scheme"]')?.getAttribute('content'),
     }))).toEqual({ scheme: 'dark', page: 'rgb(6, 7, 26)', meta: 'dark' });
   }
-});
-
-test('open technical details keep AA contrast', async ({ page }) => {
-  await page.goto('/projects/pyrpod/');
-  await page.getByText('Technical details: integrating distributed surface loads', { exact: true }).click();
-  await expect(page.locator('.katex-display')).toBeVisible();
-  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
-  expect(results.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) }))).toEqual([]);
 });
 
 test('headings and body text use Sora', async ({ page }) => {
@@ -82,7 +73,7 @@ test('headings and body text use Sora', async ({ page }) => {
 test('the header shows only the name and the menu button at every width', async ({ page }) => {
   for (const width of [360, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/projects/');
+    await page.goto('/');
     await expect(page.getByRole('button', { name: 'Menu', exact: true })).toBeVisible();
     await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeHidden();
     expect(await page.locator('.site-header a:visible').count()).toBe(1);
@@ -177,7 +168,7 @@ test('the home hero circles the name with a decorative gold orbit', async ({ pag
 });
 
 test('the stars are a static page background behind a transparent header', async ({ page }) => {
-  for (const route of ['/', '/about/']) {
+  for (const route of ['/', '/404.html']) {
     await page.goto(route);
     expect(await page.evaluate(() => ({
       stars: getComputedStyle(document.body).backgroundImage.includes('radial-gradient'),
@@ -198,7 +189,6 @@ test('home section headings are gold labels', async ({ page }) => {
 test('content panels are solid glass cards without shadows', async ({ page }) => {
   const panels: Record<string, string[]> = {
     '/': ['.about-panel', '.experience-entry', '.project-card', '.award', '.skill-group', '.contact-panel'],
-    '/about/': ['.page-layout'],
   };
   for (const [route, selectors] of Object.entries(panels)) {
     await page.goto(route);
@@ -214,7 +204,7 @@ test('content panels are solid glass cards without shadows', async ({ page }) =>
 });
 
 test('scientific figures sit on rounded white plates', async ({ page }) => {
-  await page.goto('/projects/');
+  await page.goto('/');
   const plate = await page.locator('[data-project="rarefied-plume"] .project-visual').evaluate(el => {
     const c = getComputedStyle(el); return { bg: c.backgroundColor, radius: parseFloat(c.borderTopLeftRadius) };
   });
@@ -226,7 +216,7 @@ test('scientific figures sit on rounded white plates', async ({ page }) => {
 });
 
 test('scientific thumbnails fit the full image inside their frame', async ({ page }) => {
-  await page.goto('/projects/');
+  await page.goto('/');
   const image = page.locator('[data-project="rarefied-plume"] img');
   await image.scrollIntoViewIfNeeded();
   const bounds = await image.evaluate(element => {
@@ -236,22 +226,6 @@ test('scientific thumbnails fit the full image inside their frame', async ({ pag
   });
   expect(bounds.imageHeight).toBeLessThanOrEqual(bounds.frameHeight);
   expect(bounds.imageBottom).toBeLessThanOrEqual(bounds.frameBottom);
-});
-
-test('category filtering changes the visible project set and announces the count', async ({ page }) => {
-  await page.goto('/projects/');
-  const projects = await page.locator('[data-project]').evaluateAll(cards => cards.map(card => ({
-    slug: card.getAttribute('data-project'), categories: JSON.parse(card.getAttribute('data-categories') ?? '[]') as string[],
-  })));
-  for (const category of ['Scientific Software', 'Engineering Design']) {
-    const expected = projects.filter(project => project.categories.includes(category)).map(project => project.slug);
-    await page.getByRole('button', { name: category, exact: true }).click();
-    await expect(page.locator('[data-project]:visible')).toHaveCount(expected.length);
-    expect(await page.locator('[data-project]:visible').evaluateAll(cards => cards.map(card => card.getAttribute('data-project')))).toEqual(expected);
-    await expect(page.getByRole('status')).toContainText(`${expected.length} ${expected.length === 1 ? 'project' : 'projects'}`);
-  }
-  await page.getByRole('button', { name: 'All projects', exact: true }).click();
-  await expect(page.locator('[data-project]:visible')).toHaveCount(projects.length);
 });
 
 test('menu supports keyboard opening, navigation, and Escape', async ({ page }) => {
@@ -266,23 +240,16 @@ test('menu supports keyboard opening, navigation, and Escape', async ({ page }) 
     await expect(menu).toHaveAttribute('aria-expanded', 'false');
     await expect(menu).toBeFocused();
     await menu.click();
-    await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Research', exact: true }).click();
-    await expect(page.locator('main h1')).toHaveText('Research & inquiry');
+    await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Projects', exact: true }).click();
+    await expect(page).toHaveURL(/\/#projects$/);
+    await expect(page.getByRole('heading', { name: 'Featured projects', exact: true })).toBeInViewport();
   }
 });
 
-test('technical disclosures reveal rendered equations by keyboard', async ({ page }) => {
-  await page.goto('/projects/pyrpod/');
-  const summary = page.getByText('Technical details: integrating distributed surface loads', { exact: true });
-  await summary.focus();
-  await page.keyboard.press('Enter');
-  await expect(page.locator('.katex-display')).toBeVisible();
-});
-
 for (const width of [360, 390, 768, 1024, 1440]) {
-  test(`all primary pages and a technical case study fit a ${width}px viewport`, async ({ page }) => {
+  test(`the portfolio and error page fit a ${width}px viewport`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    for (const route of ['/', '/projects/', '/research/', '/about/', '/cv/', '/projects/pyrpod/']) {
+    for (const route of ['/', '/404.html']) {
       await page.goto(route);
       await page.evaluate(() => document.fonts.ready);
       await expect(page.locator('main h1')).toBeVisible();
@@ -298,42 +265,32 @@ test('primary content and navigation work without JavaScript', async ({ browser 
   await page.goto('http://127.0.0.1:4321/');
   await expect(page.getByRole('button', { name: 'Menu', exact: true })).toBeHidden();
   await expect(page.locator('.orbit-pause:visible')).toHaveCount(0);
-  await page.goto('http://127.0.0.1:4321/projects/');
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Projects', exact: true }).click();
+  await expect(page).toHaveURL(/\/#projects$/);
   for (const slug of requiredSlugs) await expect(page.locator(`[data-project="${slug}"]`)).toBeVisible();
   await expect(page.getByRole('combobox', { name: 'Color theme' })).toHaveCount(0);
-  await page.getByRole('link', { name: 'Explore project: PyRPOD', exact: true }).click();
-  await page.getByText('Technical details: integrating distributed surface loads', { exact: true }).click();
-  await expect(page.locator('.katex-display')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'View on GitHub: PyRPOD', exact: true })).toHaveAttribute('href', 'https://github.com/andytorrestb/PyRPOD');
   await context.close();
 });
 
-test('primary pages have no detected WCAG AA violations', async ({ page }) => {
-  for (const route of ['/', '/projects/', '/research/', '/about/', '/cv/', '/projects/pyrpod/']) {
+test('the portfolio and error page have no detected WCAG AA violations', async ({ page }) => {
+  for (const route of ['/', '/404.html']) {
     await page.goto(route);
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
     expect(results.violations, `${route}: ${JSON.stringify(results.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) })))}`).toEqual([]);
   }
 });
 
-test('CV shows only configured document downloads and supports print', async ({ page }) => {
-  await page.goto('/cv/');
-  const documents = [profile.resume, profile.academicCv].filter((value): value is string => Boolean(value));
-  expect(await page.locator('a[download]').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(documents);
-  await page.emulateMedia({ media: 'print' });
-  await expect(page.locator('main h1')).toBeVisible();
-  await expect(page.locator('.site-header')).toBeHidden();
-});
-
 test('printed pages are black on white without the night sky', async ({ page }) => {
   await page.emulateMedia({ media: 'print' });
-  for (const route of ['/cv/', '/']) {
+  for (const route of ['/', '/404.html']) {
     await page.goto(route);
     expect(await page.evaluate(() => ({
       bg: getComputedStyle(document.body).backgroundColor,
       image: getComputedStyle(document.body).backgroundImage,
       ink: getComputedStyle(document.querySelector('main h1')!).color,
     }))).toEqual({ bg: 'rgb(255, 255, 255)', image: 'none', ink: 'rgb(0, 0, 0)' });
+    await expect(page.locator('.site-header')).toBeHidden();
   }
   await expect(page.locator('.hero-orbit:visible')).toHaveCount(0);
   await expect(page.locator('.orbit-pause:visible')).toHaveCount(0);
@@ -341,7 +298,7 @@ test('printed pages are black on white without the night sky', async ({ page }) 
 
 test('printed text stays dark on every printed page', async ({ page }) => {
   await page.emulateMedia({ media: 'print' });
-  for (const route of ['/', '/projects/', '/cv/']) {
+  for (const route of ['/', '/404.html']) {
     await page.goto(route);
     const light = await page.evaluate(() => [...document.querySelectorAll('main *')].filter(el => {
       const ownText = [...el.childNodes].some(node => node.nodeType === Node.TEXT_NODE && node.textContent!.trim());
@@ -354,7 +311,7 @@ test('printed text stays dark on every printed page', async ({ page }) => {
 });
 
 test('stars stay far dimmer than text so they never read as punctuation', async ({ page }) => {
-  await page.goto('/cv/');
+  await page.goto('/');
   const ratios = await page.evaluate(() => {
     const channel = (c: number) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
     const luminance = ([r, g, b]: number[]) => 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
@@ -370,11 +327,12 @@ test('stars stay far dimmer than text so they never read as punctuation', async 
   for (const ratio of ratios) expect(ratio).toBeLessThanOrEqual(2.5);
 });
 
-test('404 provides a useful route back to the project library', async ({ page }) => {
+test('404 provides a useful route back to the homepage projects section', async ({ page }) => {
   await page.goto('/404.html');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://andytorrestb.github.io/404.html');
   await expect(page.locator('main h1')).toContainText('off course');
   await page.getByRole('link', { name: 'Explore projects', exact: true }).click();
+  await expect(page).toHaveURL(/\/#projects$/);
   for (const slug of requiredSlugs) await expect(page.locator(`[data-project="${slug}"]`)).toBeVisible();
 });
 
@@ -388,8 +346,4 @@ test('capture representative desktop and mobile pages', async ({ page }) => {
   await page.screenshot({ path: 'docs/screenshots/home-desktop.png', fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: 'docs/screenshots/home-mobile.png', fullPage: true });
-  await page.goto('/projects/pyrpod/');
-  await page.getByText('Technical details: integrating distributed surface loads', { exact: true }).click();
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.screenshot({ path: 'docs/screenshots/project-mobile.png', fullPage: true });
 });

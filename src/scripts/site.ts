@@ -1,4 +1,3 @@
-import { matchesCategory } from '../lib/projects';
 import { readOrbitPaused, writeOrbitPaused } from '../lib/orbit-pause';
 import { initOrbits } from './orbit';
 
@@ -31,19 +30,3 @@ menu?.addEventListener('close', () => {
   orbits.menuClosed();
   menuButton?.setAttribute('aria-expanded', 'false');
 });
-
-const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-const cards = document.querySelectorAll<HTMLElement>('[data-project]');
-const count = document.querySelector<HTMLElement>('#project-count');
-filters.forEach(button => button.addEventListener('click', () => {
-  const category = button.dataset.filter ?? 'all';
-  filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
-  let visible = 0;
-  cards.forEach(card => {
-    const categories: string[] = JSON.parse(card.dataset.categories ?? '[]');
-    card.hidden = !matchesCategory(categories, category);
-    if (!card.hidden) visible++;
-  });
-  if (count) count.textContent = `${visible} ${visible === 1 ? 'project' : 'projects'}${category === 'all' ? '' : ` in ${category}`}`;
-}));
-document.querySelector('#print-cv')?.addEventListener('click', () => window.print());

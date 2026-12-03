@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
 ---
-<BaseLayout title="Page not found" description="This page could not be found. Explore Andy Torres’s engineering projects or return to the homepage." noindex>
-  <div class="container"><section class="error-page"><p class="eyebrow">404 · Page not found</p><h1>A little off course.</h1><p class="lead">The page may have moved, or this address may be incomplete. The project library is a good place to pick up the thread.</p><div class="actions"><a class="button" href="/projects/">Explore projects</a><a class="button button-secondary" href="/">Return home</a></div></section></div>
+<BaseLayout title="Page not found" description={`This page could not be found. Explore ${profile.name}’s engineering projects or return to the homepage.`} noindex>
+  <div class="container"><section class="error-page"><p class="eyebrow">404 · Page not found</p><h1>A little off course.</h1><p class="lead">The page may have moved, or this address may be incomplete. Return to the portfolio to pick up the thread.</p><div class="actions"><a class="button" href="/#projects">Explore projects</a><a class="button button-secondary" href="/">Return home</a></div></section></div>
 </BaseLayout>

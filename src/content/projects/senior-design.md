@@ -22,7 +22,7 @@ This case study will describe the project’s problem, requirements, design deci
 
 ## Planned scope
 
-Design objectives, tradeoffs, and results will be documented alongside the team context and Andy’s individual contributions.
+Design objectives, tradeoffs, and results will be documented alongside the team context and Andres J. Torres-Figueroa’s individual contributions.
 
 ## Documentation status
 

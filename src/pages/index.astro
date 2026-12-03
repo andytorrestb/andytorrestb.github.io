@@ -9,7 +9,16 @@ import { profile } from '../data/profile';
 import { education } from '../data/education';
 import { awards } from '../data/awards';
 import { skills } from '../data/skills';
-const projects = (await getCollection('projects', ({ data }) => !data.draft && data.language === 'en' && data.featured)).sort((a, b) => a.data.featuredOrder - b.data.featuredOrder);
+const publishedProjects = await getCollection('projects', ({ data }) => !data.draft && data.language === 'en');
+const slugs = new Set<string>();
+for (const project of publishedProjects) {
+  if (slugs.has(project.data.slug)) throw new Error(`Duplicate project slug: ${project.data.slug}`);
+  slugs.add(project.data.slug);
+}
+for (const project of publishedProjects) for (const slug of project.data.related) {
+  if (!slugs.has(slug)) throw new Error(`Unknown related project ${slug} in ${project.id}`);
+}
+const projects = publishedProjects.filter(project => project.data.featured).sort((a, b) => a.data.featuredOrder - b.data.featuredOrder);
 const awardGroups = [...new Set(awards.map(award => award.group))].map(group => ({ group, items: awards.filter(award => award.group === group) }));
 const placeholder = (flag?: boolean) => (flag ? '' : undefined);
 ---
@@ -42,12 +51,8 @@ const placeholder = (flag?: boolean) => (flag ? '' : undefined);
           <h2 id="about-title" class="underlined-heading">About me</h2>
           <p class="lead">I build scientific software to study rarefied gas flows and spacecraft plume interactions.</p>
           <p>My work connects physical models, computational methods, and the engineering questions they can help answer. My current research compares collisionless and collisional plume predictions.</p>
-          <p>I develop <a href="/projects/rarefied-plume/">rarefiedPlume</a> and contribute to <a href="/projects/pyrpod/">PyRPOD</a>, with growing interests in flight dynamics and space systems.</p>
-          <div class="actions"><a class="button" href="/projects/">Explore projects</a></div>
-          <a class="resume-card" href="/cv/">
-            <img src="/images/placeholders/document.svg" alt="" width="300" height="390" data-placeholder />
-            <span><strong>Read my CV</strong><span class="muted">Education, experience, projects and tools</span></span>
-          </a>
+          <p>I develop <a href="https://github.com/andytorrestb/rarefiedPlume">rarefiedPlume</a> and contribute to <a href="https://github.com/andytorrestb/PyRPOD">PyRPOD</a>, with growing interests in flight dynamics and space systems.</p>
+          <div class="actions"><a class="button" href="#projects">Explore projects</a></div>
         </div>
       </div>
     </section>
@@ -81,7 +86,7 @@ const placeholder = (flag?: boolean) => (flag ? '' : undefined);
     <section id="projects" class="home-section" aria-labelledby="projects-title">
       <header class="section-title"><h2 id="projects-title">Featured projects</h2><p>Research software and studies in progress.</p></header>
       <div class="project-grid">{projects.map(project => <ProjectCard project={project} />)}</div>
-      <p class="section-link"><a href="/projects/">View all projects</a> · <a href="/research/">Research overview</a></p>
+      <p class="section-link"><a href={profile.github}>View all code on GitHub</a></p>
     </section>
     <section id="skills" class="home-section" aria-labelledby="skills-title">
       <header class="section-title"><h2 id="skills-title">Skills</h2><p>Tools and methods I use in research and software work.</p></header>
@@ -94,7 +99,6 @@ const placeholder = (flag?: boolean) => (flag ? '' : undefined);
           <li><span class="contact-label">Email</span>{profile.email ? <a href={`mailto:${profile.email}`}>{profile.email}</a> : <span data-placeholder>[Professional email]</span>}</li>
           <li><span class="contact-label">LinkedIn</span>{profile.linkedin ? <a href={profile.linkedin}>Connect on LinkedIn</a> : <span data-placeholder>[LinkedIn profile URL]</span>}</li>
           <li><span class="contact-label">GitHub</span><a href={profile.github}>{profile.github.replace(/^https:\/\//, '')}</a></li>
-          <li><span class="contact-label">CV</span><a href="/cv/">View my CV</a></li>
         </ul>
       </div>
     </section>
