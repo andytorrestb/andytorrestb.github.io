@@ -1,5 +1,11 @@
 # Content audit
 
+## About me update — 2026-12-03
+
+The owner supplied a new first-person biography: a NASA Johnson Space Center Pathways internship, the current Flight Operations / Flight Dynamics / Trajectory rotation, an upcoming Aeroscience and Flight Mechanics CFD rotation with the rarefied gas dynamics team, and a Ph.D. dual-degree program at ERAU and UV. These are owner-provided statements. Duties and doctoral research/experience remain visible placeholders; UV is retained as supplied rather than expanded without confirmation.
+
+The About section's software links and project button were removed. Its former software/research introduction was replaced by the supplied biography; the separate project summaries and links elsewhere on the homepage remain.
+
 ## One-page conversion — 2026-12-03
 
 At the owner's request, the homepage is now the only portfolio page. Nine content URLs were removed: `/about/`, `/cv/`, `/research/`, `/credits/`, `/projects/`, and the four project detail URLs. `404.html` remains solely as an error fallback. No replacement sections were added.

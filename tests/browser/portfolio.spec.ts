@@ -33,7 +33,8 @@ test('header links reach homepage sections from the error page', async ({ page }
 test('homepage keeps all four project summaries and links software directly to GitHub', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Andres J. Torres-Figueroa', exact: true })).toBeVisible();
-  await page.getByRole('link', { name: 'Explore projects', exact: true }).click();
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Projects', exact: true }).click();
   await expect(page).toHaveURL(/\/#projects$/);
   await expect(page.getByRole('heading', { name: 'Featured projects' })).toBeInViewport();
   for (const slug of requiredSlugs) await expect(page.locator(`[data-project="${slug}"]`)).toBeVisible();
