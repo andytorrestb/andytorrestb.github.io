@@ -1,11 +1,11 @@
 ---
 title: DSL Plume Impingement Analyst
-organization: NASA Kennedy Space Center
+organization: John F. Kennedy Space Center
 team: DSL
 project: Plume impingement
 period: "[Month YYYY – Month YYYY]"
 image: /images/placeholders/photo.svg
-imageAlt: Placeholder for a photo from NASA Kennedy Space Center
+imageAlt: Placeholder for a photo from John F. Kennedy Space Center
 imageCaption: "[Photo caption and credit]"
 logo: /images/placeholders/logo.svg
 logoAlt: Placeholder for an organization logo

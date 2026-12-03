@@ -6,6 +6,8 @@ The owner supplied this newest-first order: Aerosciences CFD/RGD at NASA JSC; Tr
 
 Each JSC rotation now has its own record. The CFD/RGD rotation is marked upcoming to agree with the supplied About biography; the trajectory rotation is current. The Navy label and STTR/SIANC spelling are retained as supplied, without expanding the acronyms or adding funding/contract claims. Dates and unsupplied duties remain placeholders. The existing graduate-research narrative, imagery, and repository links are retained in the fourth entry.
 
+At the owner's request, the experience cards use the full center names: Lyndon B. Johnson Space Center, John F. Kennedy Space Center, and George C. Marshall Space Flight Center. Image alternative text uses the same names.
+
 ## About me update — 2026-12-03
 
 The owner supplied a new first-person biography: a NASA Johnson Space Center Pathways internship, the current Flight Operations / Flight Dynamics / Trajectory rotation, an upcoming Aeroscience and Flight Mechanics CFD rotation with the rarefied gas dynamics team, and a Ph.D. dual-degree program at ERAU and UV. These are owner-provided statements. Duties and doctoral research/experience remain visible placeholders; UV is retained as supplied rather than expanded without confirmation.

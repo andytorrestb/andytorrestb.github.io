@@ -1,11 +1,11 @@
 ---
 title: Trajectory / FOD
-organization: NASA Johnson Space Center
+organization: Lyndon B. Johnson Space Center
 team: Flight Operations Directorate · Flight Dynamics Division · Trajectory Branch
 project: "[Project name]"
 period: "[Start month YYYY] – Present"
 image: /images/placeholders/photo.svg
-imageAlt: Placeholder for a photo from the NASA Johnson Space Center trajectory rotation
+imageAlt: Placeholder for a photo from the Lyndon B. Johnson Space Center trajectory rotation
 imageCaption: "[Photo caption and credit]"
 logo: /images/placeholders/logo.svg
 logoAlt: Placeholder for an organization logo
