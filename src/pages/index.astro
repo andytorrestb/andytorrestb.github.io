@@ -19,7 +19,7 @@ const placeholder = (flag?: boolean) => (flag ? '' : undefined);
     <div class="hero-content container">
       <div class="hero-name">
         <OrbitLayer ring="hero" layer="back" class="hero-orbit" />
-        <h1 id="intro-title">Andy Torres</h1>
+        <h1 id="intro-title">{profile.name}</h1>
         <OrbitLayer ring="hero" layer="front" class="hero-orbit" />
       </div>
       <p class="hero-role">Aerospace Engineer</p>
@@ -33,13 +33,10 @@ const placeholder = (flag?: boolean) => (flag ? '' : undefined);
         <div class="about-profile">
           <figure class="about-figure">
             {profile.portrait
-              ? <img class="profile-photo" src={profile.portrait} alt="Andy Torres" width="400" height="400" />
-              : <img class="profile-photo" src="/images/placeholders/headshot.svg" alt="Placeholder for a headshot of Andy Torres" width="600" height="600" data-placeholder />}
+              ? <img class="profile-photo" src={profile.portrait} alt={profile.name} width="400" height="400" />
+              : <img class="profile-photo" src="/images/placeholders/headshot.svg" alt={`Placeholder for a headshot of ${profile.name}`} width="600" height="600" data-placeholder />}
           </figure>
-          <p class="profile-name">Andy Torres</p>
-          <p class="muted">Aerospace engineering & scientific computing</p>
-          {profile.highlights.length > 0 && <><p class="profile-subheading">Highlights</p><ul class="highlight-list">{profile.highlights.map(item => <li>{item}</li>)}</ul></>}
-          {education.length > 0 && <><p class="profile-subheading">Education</p><ul class="education-list">{education.map(item => <li data-placeholder={placeholder(item.placeholder)}><strong>{item.degree}{item.ongoing ? ' (ongoing)' : ''}</strong><br />{item.institution}<br /><span class="muted">{item.dates}</span></li>)}</ul></>}
+          {education.length > 0 && <ul class="education-list">{education.map(item => <li data-placeholder={placeholder(item.placeholder)}><strong>{item.degree}{item.ongoing ? ' (ongoing)' : ''}</strong><br />{item.institution}<br /><span class="muted">{item.dates}</span></li>)}</ul>}
         </div>
         <div class="about-intro">
           <h2 id="about-title" class="underlined-heading">About me</h2>
