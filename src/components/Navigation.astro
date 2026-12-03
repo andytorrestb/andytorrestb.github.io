@@ -8,17 +8,22 @@ const current = Astro.url.pathname;
     <a href="/" class="wordmark" aria-label="Andy Torres home">
       <span class="wordmark-name">Andy Torres</span>
     </a>
-    <div class="header-controls">
-      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav" data-js-only>{t.menu}</button>
-    </div>
-    <nav class="nav-links" id="primary-nav" aria-label={t.navigation}>
-      {navigation.map(item => <a href={item.href} aria-current={(item.href === '/' ? current === '/' : current.startsWith(item.href)) ? 'page' : undefined}>{item.label}</a>)}
-    </nav>
+    <button class="menu-button" id="menu-button" type="button" aria-label={t.menu} aria-haspopup="dialog" aria-expanded="false" aria-controls="site-menu" data-js-only>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+    </button>
+    <dialog class="site-menu" id="site-menu" aria-label={t.menu}>
+      <div class="site-menu-top">
+        <a href="/" class="wordmark" aria-label="Andy Torres home">
+          <span class="wordmark-name">Andy Torres</span>
+        </a>
+        <button class="menu-close" type="button" aria-label={t.closeMenu} autofocus data-js-only>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      <nav class="nav-links" id="primary-nav" aria-label={t.navigation}>
+        {navigation.map(item => <a href={item.href} aria-current={(item.href === '/' ? current === '/' : current.startsWith(item.href)) ? 'page' : undefined}>{item.label}</a>)}
+      </nav>
+      <svg class="menu-orbit" viewBox="0 0 600 260" aria-hidden="true" focusable="false"></svg>
+    </dialog>
   </div>
 </header>
-<style>
-  @media (min-width: 901px) {
-    .header-controls { order: 3; }
-    .nav-links { margin-left: auto; }
-  }
-</style>

@@ -32,6 +32,7 @@ test('experience entries show the full role story with a picture instead of a co
 test('header links reach homepage sections from other pages', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/projects/');
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Experience', exact: true }).click();
   await expect(page).toHaveURL(/\/#experience$/);
   await expect(page.getByRole('heading', { name: 'Experience', exact: true })).toBeInViewport();
@@ -85,16 +86,50 @@ test('headings and body text use Sora', async ({ page }) => {
   expect(await page.evaluate(() => document.fonts.check('400 16px "Sora Variable"'))).toBe(true);
 });
 
-for (const width of [901, 1024]) {
-  test(`header name and links share one row at ${width}px`, async ({ page }) => {
+test('the header shows only the name and the menu button at every width', async ({ page }) => {
+  for (const width of [360, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/projects/');
-    await page.evaluate(() => document.fonts.ready);
-    const centers = await page.locator('.wordmark, #primary-nav a').evaluateAll(els =>
-      els.map(el => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; }));
-    expect(Math.max(...centers) - Math.min(...centers)).toBeLessThanOrEqual(4);
-  });
-}
+    await expect(page.getByRole('button', { name: 'Menu', exact: true })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeHidden();
+    expect(await page.locator('.site-header a:visible').count()).toBe(1);
+  }
+});
+
+test('the open menu keeps focus inside and closes with the close button or Escape', async ({ page }) => {
+  await page.goto('/');
+  const menuButton = page.getByRole('button', { name: 'Menu', exact: true });
+  await menuButton.click();
+  await expect(page.locator('#site-menu')).toHaveAttribute('open', '');
+  for (let i = 0; i < 12; i++) {
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => {
+      const active = document.activeElement;
+      return active === document.body || Boolean(active?.closest('#site-menu'));
+    })).toBe(true);
+  }
+  await page.getByRole('button', { name: 'Close menu', exact: true }).click();
+  await expect(page.locator('#site-menu')).not.toHaveAttribute('open');
+  await expect(menuButton).toBeFocused();
+  await expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('choosing a section from the menu closes it and scrolls to that section', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Contact', exact: true }).click();
+  await expect(page.locator('#site-menu')).not.toHaveAttribute('open');
+  await expect(page.getByRole('button', { name: 'Menu', exact: true })).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.getByRole('heading', { name: 'Contact', exact: true })).toBeInViewport();
+});
+
+test('the page behind does not scroll while the menu is open', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  await page.mouse.move(200, 400);
+  await page.mouse.wheel(0, 1200);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
 
 test('the home hero circles the name with a decorative gold orbit', async ({ page }) => {
   for (const width of [360, 1440]) {
@@ -119,14 +154,6 @@ test('the night sky is a static page background behind a transparent header', as
       header: getComputedStyle(document.querySelector('.site-header')!).backgroundColor,
     }))).toEqual({ stars: true, animations: 0, header: 'rgba(0, 0, 0, 0)' });
   }
-});
-
-test('opening the mobile menu on Home keeps links on a solid night background', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
-  await page.getByRole('button', { name: 'Menu', exact: true }).click();
-  await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
-  expect(await page.locator('.site-header').evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(6, 7, 26)');
 });
 
 test('home section headings are gold labels', async ({ page }) => {
@@ -196,19 +223,21 @@ test('category filtering changes the visible project set and announces the count
   await expect(page.locator('[data-project]:visible')).toHaveCount(projects.length);
 });
 
-test('mobile menu supports keyboard opening, navigation, and Escape', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
-  const menu = page.getByRole('button', { name: 'Menu', exact: true });
-  await menu.focus();
-  await page.keyboard.press('Enter');
-  await expect(menu).toHaveAttribute('aria-expanded', 'true');
-  await page.keyboard.press('Escape');
-  await expect(menu).toHaveAttribute('aria-expanded', 'false');
-  await expect(menu).toBeFocused();
-  await menu.click();
-  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Research', exact: true }).click();
-  await expect(page.locator('main h1')).toHaveText('Research & inquiry');
+test('menu supports keyboard opening, navigation, and Escape', async ({ page }) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/');
+    const menu = page.getByRole('button', { name: 'Menu', exact: true });
+    await menu.focus();
+    await page.keyboard.press('Enter');
+    await expect(menu).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('Escape');
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await expect(menu).toBeFocused();
+    await menu.click();
+    await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Research', exact: true }).click();
+    await expect(page.locator('main h1')).toHaveText('Research & inquiry');
+  }
 });
 
 test('technical disclosures reveal rendered equations by keyboard', async ({ page }) => {
@@ -236,6 +265,7 @@ test('primary content and navigation work without JavaScript', async ({ browser 
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:4321/');
+  await expect(page.getByRole('button', { name: 'Menu', exact: true })).toBeHidden();
   await page.getByRole('link', { name: 'Learn more', exact: true }).click();
   await expect(page).toHaveURL(/\/#about$/);
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Projects', exact: true }).click();
@@ -245,21 +275,6 @@ test('primary content and navigation work without JavaScript', async ({ browser 
   await page.getByText('Technical details: integrating distributed surface loads', { exact: true }).click();
   await expect(page.locator('.katex-display')).toBeVisible();
   await context.close();
-});
-
-test('navigation switches cleanly between the tablet menu and desktop links', async ({ page }) => {
-  await page.setViewportSize({ width: 800, height: 900 });
-  await page.goto('/');
-  const menu = page.locator('#menu-toggle');
-  await menu.click();
-  await expect(menu).toHaveAttribute('aria-expanded', 'true');
-  await page.setViewportSize({ width: 1024, height: 900 });
-  await expect(menu).toHaveAttribute('aria-expanded', 'false');
-  await expect(menu).toBeHidden();
-  await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Projects', exact: true })).toBeVisible();
-  await page.setViewportSize({ width: 800, height: 900 });
-  await expect(menu).toBeVisible();
-  await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeHidden();
 });
 
 test('primary pages have no detected WCAG AA violations', async ({ page }) => {

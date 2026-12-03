@@ -3,6 +3,7 @@ export const ui = {
     skip: 'Skip to content',
     navigation: 'Main navigation',
     menu: 'Menu',
+    closeMenu: 'Close menu',
     allProjects: 'All projects',
     category: 'Filter projects by category',
     viewProject: 'Explore project',

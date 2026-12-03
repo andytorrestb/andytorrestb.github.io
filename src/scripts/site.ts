@@ -1,22 +1,16 @@
 import { matchesCategory } from '../lib/projects';
 
-const menu = document.querySelector<HTMLButtonElement>('#menu-toggle');
-const nav = document.querySelector<HTMLElement>('#primary-nav');
-function closeMenu(returnFocus = false) {
-  menu?.setAttribute('aria-expanded', 'false');
-  nav?.removeAttribute('data-open');
-  if (returnFocus) menu?.focus();
-}
-menu?.addEventListener('click', () => {
-  const open = menu.getAttribute('aria-expanded') !== 'true';
-  menu.setAttribute('aria-expanded', String(open));
-  nav?.toggleAttribute('data-open', open);
+// The full-screen menu is a modal dialog: the browser makes the page behind inert,
+// closes it on Escape and returns focus to the menu button.
+const menuButton = document.querySelector<HTMLButtonElement>('#menu-button');
+const menu = document.querySelector<HTMLDialogElement>('#site-menu');
+menuButton?.addEventListener('click', () => {
+  menu?.showModal();
+  menuButton.setAttribute('aria-expanded', 'true');
 });
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu?.getAttribute('aria-expanded') === 'true') closeMenu(true);
-});
-nav?.addEventListener('click', event => { if ((event.target as HTMLElement).closest('a')) closeMenu(); });
-window.matchMedia('(min-width: 901px)').addEventListener('change', () => closeMenu());
+menu?.querySelector('.menu-close')?.addEventListener('click', () => menu.close());
+menu?.addEventListener('click', event => { if ((event.target as HTMLElement).closest('a')) menu.close(); });
+menu?.addEventListener('close', () => menuButton?.setAttribute('aria-expanded', 'false'));
 
 const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
 const cards = document.querySelectorAll<HTMLElement>('[data-project]');
