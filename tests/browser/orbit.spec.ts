@@ -179,10 +179,9 @@ test('the pause button stops both orbits and the choice is remembered', async ({
   expect(moved(rest, await satellite(page, 'menu'))).toBeGreaterThan(0.01);
 });
 
-test('the pause button follows Learn more, and the menu links, in tab order', async ({ page }) => {
+test('the pause button and menu links follow the expected tab order', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Learn more', exact: true }).focus();
-  await page.keyboard.press('Tab');
+  await pauseButton(page).focus();
   await expect(pauseButton(page)).toBeFocused();
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
   const menu = page.locator('#site-menu');

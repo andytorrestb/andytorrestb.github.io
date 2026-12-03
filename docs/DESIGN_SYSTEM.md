@@ -34,7 +34,7 @@ The Home hero shows the name in Sora Light with a thin, tilted gold ring that cu
 - **The satellite.** A small gold satellite orbits continuously. It is 15× faster at perigee (the right end) than at apogee (the left end), takes 45 seconds per lap and starts at a random point. A short, tapering speed trail stretches out through perigee. On the far side the satellite dims slightly and passes behind the name; on the near side it passes in front.
 - **When it runs.** `src/scripts/orbit.ts` moves the satellite only while the hero is on screen and the tab is visible.
 
-Below the name come the role in small gold capitals, the subtitle and a gold “Learn more” button. A round pause button sits in the hero’s bottom-right corner. An approved `profile.heroImage` would render under a dark overlay, with the orbit above it.
+Below the name come the role in small gold capitals and the subtitle. A round pause button sits in the hero’s bottom-right corner. An approved `profile.heroImage` would render under a dark overlay, with the orbit above it.
 
 ## Typography
 
@@ -73,7 +73,7 @@ The site keeps:
 - reduced-motion support: with reduced motion turned on, or without JavaScript, the orbit is still and the satellite rests at the right end;
 - a pause button for the orbit (“Pause orbit animation”, with its state in `aria-pressed`). It stops the motion on every page and on later visits, because WCAG 2.2.2 asks for a way to pause motion that lasts more than five seconds.
 
-The stars and orbit are decorative and hidden from assistive technology. Learn More is a native `#about` link and works without JavaScript.
+The stars and orbit are decorative and hidden from assistive technology.
 
 The tests cover:
 - the five requested widths;

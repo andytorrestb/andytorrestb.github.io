@@ -4,13 +4,6 @@ import { profile } from '../../src/data/profile';
 
 const requiredSlugs = ['pyrpod', 'graduate-thesis', 'rarefied-plume', 'senior-design'];
 
-test('the introduction leads directly to the About section', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('link', { name: 'Learn more', exact: true }).click();
-  await expect(page).toHaveURL(/\/#about$/);
-  await expect(page.getByRole('heading', { name: 'About me', exact: true })).toBeInViewport();
-});
-
 test('homepage sections follow the reference outline', async ({ page }) => {
   await page.goto('/');
   expect(await page.locator('main h2').allTextContents()).toEqual(['About me', 'Experience', 'Awards & honors', 'Featured projects', 'Skills', 'Contact']);
@@ -305,8 +298,7 @@ test('primary content and navigation work without JavaScript', async ({ browser 
   await page.goto('http://127.0.0.1:4321/');
   await expect(page.getByRole('button', { name: 'Menu', exact: true })).toBeHidden();
   await expect(page.locator('.orbit-pause:visible')).toHaveCount(0);
-  await page.getByRole('link', { name: 'Learn more', exact: true }).click();
-  await expect(page).toHaveURL(/\/#about$/);
+  await page.goto('http://127.0.0.1:4321/projects/');
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Projects', exact: true }).click();
   for (const slug of requiredSlugs) await expect(page.locator(`[data-project="${slug}"]`)).toBeVisible();
   await expect(page.getByRole('combobox', { name: 'Color theme' })).toHaveCount(0);
