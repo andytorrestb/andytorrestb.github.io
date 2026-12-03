@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ExperienceTimeline from '../components/ExperienceTimeline.astro';
 import OrbitLayer from '../components/OrbitLayer.astro';
+import OrbitPauseButton from '../components/OrbitPauseButton.astro';
 import { profile } from '../data/profile';
 import { education } from '../data/education';
 import { awards } from '../data/awards';
@@ -25,6 +26,7 @@ const placeholder = (flag?: boolean) => (flag ? '' : undefined);
       <p class="hero-subtitle">Research & spaceflight</p>
       <a class="button hero-learn" href="#about">Learn more</a>
     </div>
+    <OrbitPauseButton />
   </section>
   <div class="container home-content">
     <section id="about" class="home-section" aria-labelledby="about-title">

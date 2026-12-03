@@ -2,6 +2,7 @@
 import { navigation } from '../data/navigation';
 import { t } from '../data/ui';
 import OrbitLayer from './OrbitLayer.astro';
+import OrbitPauseButton from './OrbitPauseButton.astro';
 const current = Astro.url.pathname;
 ---
 <header class="site-header">
@@ -25,6 +26,7 @@ const current = Astro.url.pathname;
         {navigation.map(item => <a href={item.href} aria-current={(item.href === '/' ? current === '/' : current.startsWith(item.href)) ? 'page' : undefined}>{item.label}</a>)}
       </nav>
       <OrbitLayer ring="menu" layer="whole" class="menu-orbit" />
+      <OrbitPauseButton />
     </dialog>
   </div>
 </header>

@@ -3,10 +3,10 @@ import { ORBIT, RINGS, advance, lapRate, randomStart, ringPoint, satelliteLook, 
 // Moves the satellites drawn by OrbitLayer.astro. One requestAnimationFrame loop serves every orbit,
 // and it only runs while an orbit can actually be seen and the visitor hasn't asked for reduced motion.
 
-export interface OrbitControls { menuOpened(): void; menuClosed(): void }
+export interface OrbitControls { menuOpened(): void; menuClosed(): void; setPaused(paused: boolean): void }
 
 interface Layer { svg: SVGSVGElement; satellite: SVGCircleElement; lines: SVGLineElement[] }
-interface Orbit { ring: Ring; rate: number; layers: Layer[]; split: boolean; angle: number; history: TrailSample[]; isActive(): boolean }
+interface Orbit { ring: Ring; rate: number; layers: Layer[]; split: boolean; angle: number; history: TrailSample[]; canSee(): boolean }
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -62,11 +62,12 @@ function placeAt(orbit: Orbit, angle: number): void {
   draw(orbit, performance.now());
 }
 
-export function initOrbits(): OrbitControls {
+export function initOrbits(options: { paused?: boolean } = {}): OrbitControls {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   // Read the setting once and then follow its change events. Reading `motion.matches` on every frame would let
   // Chromium update the stored value before it dispatches `change`, and the event that returns the satellite to rest would never fire.
   let reduced = motion.matches;
+  let paused = options.paused ?? false;
   let heroVisible = false;
   let menuOpen = false;
   const orbits: Orbit[] = [];
@@ -78,13 +79,13 @@ export function initOrbits(): OrbitControls {
   const hero: Orbit | null = heroBack && heroFront ? {
     ring: RINGS.hero, rate: lapRate(RINGS.hero), layers: [heroBack, heroFront], split: true, angle: ORBIT.restAngle, history: [],
     // The open menu covers the whole screen, so Home rests behind it.
-    isActive: () => heroVisible && !menuOpen && !document.hidden && !reduced,
+    canSee: () => heroVisible && !menuOpen && !document.hidden,
   } : null;
   const menuSvg = document.querySelector<SVGSVGElement>('svg[data-orbit="menu"]');
   const menuLayer = menuSvg ? layerFrom(menuSvg) : null;
   const menu: Orbit | null = menuLayer ? {
     ring: RINGS.menu, rate: lapRate(RINGS.menu), layers: [menuLayer], split: false, angle: ORBIT.restAngle, history: [],
-    isActive: () => menuOpen && !document.hidden && !reduced,
+    canSee: () => menuOpen && !document.hidden,
   } : null;
   if (hero) orbits.push(hero);
   if (menu) orbits.push(menu);
@@ -98,20 +99,28 @@ export function initOrbits(): OrbitControls {
     last = now;
     let running = false;
     for (const orbit of orbits) {
-      if (!orbit.isActive()) continue;
-      running = true;
-      if (dt > 0) orbit.angle = advance(orbit.ring, orbit.angle, dt, orbit.rate);
-      orbit.history.push({ time: now / 1000, angle: orbit.angle });
+      if (!needsFrames(orbit)) continue;
+      if (!paused) {
+        if (dt > 0) orbit.angle = advance(orbit.ring, orbit.angle, dt, orbit.rate);
+        orbit.history.push({ time: now / 1000, angle: orbit.angle });
+      }
       while (orbit.history.length && now / 1000 - orbit.history[0].time > ORBIT.trailSeconds) orbit.history.shift();
+      // While paused the satellite stays put and its trail fades out; once the trail is gone this orbit needs no more frames.
       draw(orbit, now);
+      if (needsFrames(orbit)) running = true;
     }
     if (running) frame = requestAnimationFrame(tick);
     else last = null;
   }
 
-  /** Starts the loop if an orbit can be seen and it isn't already running. Each start begins with a zero time step. */
+  /** An orbit needs frames while it can be seen and is moving, or while a paused orbit's trail is still fading. */
+  function needsFrames(orbit: Orbit): boolean {
+    return orbit.canSee() && !reduced && (!paused || orbit.history.length > 0);
+  }
+
+  /** Starts the loop if an orbit needs it and it isn't already running. Each start begins with a zero time step. */
   function wake(): void {
-    if (frame || !orbits.some(orbit => orbit.isActive())) return;
+    if (frame || !orbits.some(needsFrames)) return;
     last = null;
     frame = requestAnimationFrame(tick);
   }
@@ -122,7 +131,7 @@ export function initOrbits(): OrbitControls {
     last = null;
   }
 
-  for (const orbit of orbits) placeAt(orbit, orbit === hero && !reduced ? randomStart() : ORBIT.restAngle);
+  for (const orbit of orbits) placeAt(orbit, orbit === hero && !reduced && !paused ? randomStart() : ORBIT.restAngle);
 
   motion.addEventListener('change', event => {
     reduced = event.matches;
@@ -144,11 +153,18 @@ export function initOrbits(): OrbitControls {
   return {
     menuOpened() {
       menuOpen = true;
-      if (menu) placeAt(menu, reduced ? ORBIT.restAngle : randomStart());
+      if (menu) placeAt(menu, reduced || paused ? ORBIT.restAngle : randomStart());
       wake();
     },
     menuClosed() {
       menuOpen = false;
+      wake();
+    },
+    setPaused(next) {
+      if (next === paused) return;
+      paused = next;
+      // Resuming restarts the loop so its first frame has a zero time step and the satellite carries on from where it stopped.
+      if (!paused) sleep();
       wake();
     },
   };

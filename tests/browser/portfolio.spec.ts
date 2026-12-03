@@ -304,6 +304,7 @@ test('primary content and navigation work without JavaScript', async ({ browser 
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:4321/');
   await expect(page.getByRole('button', { name: 'Menu', exact: true })).toBeHidden();
+  await expect(page.locator('.orbit-pause:visible')).toHaveCount(0);
   await page.getByRole('link', { name: 'Learn more', exact: true }).click();
   await expect(page).toHaveURL(/\/#about$/);
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Projects', exact: true }).click();
@@ -343,6 +344,7 @@ test('printed pages are black on white without the night sky', async ({ page }) 
     }))).toEqual({ bg: 'rgb(255, 255, 255)', image: 'none', ink: 'rgb(0, 0, 0)' });
   }
   await expect(page.locator('.hero-orbit:visible')).toHaveCount(0);
+  await expect(page.locator('.orbit-pause:visible')).toHaveCount(0);
 });
 
 test('printed text stays dark on every printed page', async ({ page }) => {

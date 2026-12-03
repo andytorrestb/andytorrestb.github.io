@@ -145,3 +145,69 @@ test('a hidden tab freezes the orbit and it carries on when shown again', async 
   expect(moved(a, c)).toBeGreaterThan(0.01);
   expect(moved(a, c)).toBeLessThan(16);
 });
+
+const MENU_REST = { x: 577.28, y: 91.03 };
+const pauseButton = (page: Page) => page.getByRole('button', { name: 'Pause orbit animation', exact: true });
+
+test('the pause button stops both orbits and the choice is remembered', async ({ page }) => {
+  await page.goto('/');
+  const pause = pauseButton(page);
+  await pause.click();
+  await expect(pause).toHaveAttribute('aria-pressed', 'true');
+  await page.waitForTimeout(600);
+  const frozen = await satellite(page, 'hero');
+  await page.waitForTimeout(800);
+  expect(await satellite(page, 'hero')).toEqual(frozen);
+  await expect(visibleTrail(page, 'hero')).toHaveCount(0);
+
+  await page.reload();
+  await expect(pauseButton(page)).toHaveAttribute('aria-pressed', 'true');
+  expectAtRest(await satellite(page, 'hero'), HERO_REST);
+
+  await page.goto('/about/');
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  const menuPause = pauseButton(page);
+  await expect(menuPause).toHaveAttribute('aria-pressed', 'true');
+  const rest = await satellite(page, 'menu');
+  expectAtRest(rest, MENU_REST);
+  await page.waitForTimeout(600);
+  expect(await satellite(page, 'menu')).toEqual(rest);
+
+  await menuPause.click();
+  await expect(menuPause).toHaveAttribute('aria-pressed', 'false');
+  await page.waitForTimeout(600);
+  expect(moved(rest, await satellite(page, 'menu'))).toBeGreaterThan(0.01);
+});
+
+test('the pause button follows Learn more, and the menu links, in tab order', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Learn more', exact: true }).focus();
+  await page.keyboard.press('Tab');
+  await expect(pauseButton(page)).toBeFocused();
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  const menu = page.locator('#site-menu');
+  await menu.getByRole('link', { name: 'Contact', exact: true }).focus();
+  await page.keyboard.press('Tab');
+  await expect(menu.getByRole('button', { name: 'Pause orbit animation', exact: true })).toBeFocused();
+});
+
+test('the pause button is hidden when the system asks for less motion', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.orbit-pause:visible')).toHaveCount(1);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await expect(page.locator('.orbit-pause:visible')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  await expect(page.locator('.orbit-pause:visible')).toHaveCount(0);
+});
+
+test('the menu orbit stays centered on the links', async ({ page }) => {
+  for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(size);
+    await page.goto('/about/');
+    await page.getByRole('button', { name: 'Menu', exact: true }).click();
+    const orbit = (await page.locator('.menu-orbit').boundingBox())!;
+    const links = (await page.locator('#site-menu .nav-links').boundingBox())!;
+    expect(Math.abs(orbit.y + orbit.height / 2 - (links.y + links.height / 2)), `${size.width}px`).toBeLessThan(10);
+  }
+});

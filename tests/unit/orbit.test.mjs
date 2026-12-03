@@ -84,3 +84,20 @@ test('the trail covers the last 0.45 s with at most 30 tapering segments', async
   assert.ok(trailSegments(RINGS.hero, history.map(s => ({ ...s, angle: -s.angle - 0.1 })), now).every(s => !s.front));
   assert.deepEqual(trailSegments(RINGS.hero, [{ time: 9, angle: 1 }, { time: 9.1, angle: 0.9 }], now), []);
 });
+
+test('the pause choice is remembered, and blocked storage is ignored', async () => {
+  const { ORBIT_PAUSE_KEY, readOrbitPaused, writeOrbitPaused } = await import('../../src/lib/orbit-pause.ts');
+  assert.equal(ORBIT_PAUSE_KEY, 'orbit-paused');
+  const map = new Map();
+  const storage = { getItem: k => map.get(k) ?? null, setItem: (k, v) => map.set(k, v), removeItem: k => map.delete(k) };
+  assert.equal(readOrbitPaused(storage), false);
+  writeOrbitPaused(storage, true);
+  assert.equal(map.get('orbit-paused'), '1'); assert.equal(readOrbitPaused(storage), true);
+  writeOrbitPaused(storage, false);
+  assert.equal(map.has('orbit-paused'), false);
+  const blocked = { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); }, removeItem() { throw new Error('blocked'); } };
+  assert.equal(readOrbitPaused(blocked), false);
+  assert.doesNotThrow(() => writeOrbitPaused(blocked, true));
+  assert.equal(readOrbitPaused(null), false);
+  assert.doesNotThrow(() => writeOrbitPaused(null, true));
+});

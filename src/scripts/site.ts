@@ -1,7 +1,20 @@
 import { matchesCategory } from '../lib/projects';
+import { readOrbitPaused, writeOrbitPaused } from '../lib/orbit-pause';
 import { initOrbits } from './orbit';
 
-const orbits = initOrbits();
+// Reading localStorage itself can throw when storage is blocked; the pause then works for this page only.
+const storage = (() => { try { return window.localStorage; } catch { return null; } })();
+let orbitPaused = readOrbitPaused(storage);
+const orbits = initOrbits({ paused: orbitPaused });
+const pauseButtons = document.querySelectorAll<HTMLButtonElement>('[data-orbit-pause]');
+const showPaused = () => pauseButtons.forEach(button => button.setAttribute('aria-pressed', String(orbitPaused)));
+showPaused();
+pauseButtons.forEach(button => button.addEventListener('click', () => {
+  orbitPaused = !orbitPaused;
+  writeOrbitPaused(storage, orbitPaused);
+  showPaused();
+  orbits.setPaused(orbitPaused);
+}));
 
 // The full-screen menu is a modal dialog: the browser makes the page behind inert,
 // closes it on Escape and returns focus to the menu button.

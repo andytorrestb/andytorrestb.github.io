@@ -4,6 +4,7 @@ export const ui = {
     navigation: 'Main navigation',
     menu: 'Menu',
     closeMenu: 'Close menu',
+    pauseOrbit: 'Pause orbit animation',
     allProjects: 'All projects',
     category: 'Filter projects by category',
     viewProject: 'Explore project',

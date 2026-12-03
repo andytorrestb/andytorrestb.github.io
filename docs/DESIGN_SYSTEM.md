@@ -1,6 +1,6 @@
 # Design system
 
-The site uses a single night-sky scheme: deep space blue, a faint static star field, a thin gold orbit around the name, frosted-glass cards and gold accents, set in Sora. An earlier restyle followed Taylor Peterson’s portfolio closely enough to read as a copy of it (purple accent, Montserrat and Open Sans, white cards on gray), so the owner chose this look, from seven mocked-up directions, to make the site their own. The page outline from that restyle stays. The full rationale is in `docs/superpowers/specs/2026-12-02-night-sky-design.md`.
+The site uses a single night-sky scheme: deep space blue, a faint, still star field, a thin gold orbit whose satellite circles the name, frosted-glass cards and gold accents, set in Sora. An earlier restyle followed Taylor Peterson’s portfolio closely enough to read as a copy of it (purple accent, Montserrat and Open Sans, white cards on gray), so the owner chose this look, from seven mocked-up directions, to make the site their own. The page outline from that restyle stays. The full rationale is in `docs/superpowers/specs/2026-12-02-night-sky-design.md`.
 
 ## Color
 
@@ -25,11 +25,16 @@ Card surfaces are solid colors that look like glass. There are no translucent fi
 
 ## Background, header and hero
 
-The body background is a radial midnight-blue glow at the top of the page that fades through night to deep space. Over it sits a static star field: eight small dots in two offset tiles (280 × 240 and 410 × 350), so the pattern doesn’t read as a grid. It is drawn in CSS, and nothing moves.
+The body background is a radial midnight-blue glow at the top of the page that fades through night to deep space. Over it sits a static star field: eight small dots in two offset tiles (280 × 240 and 410 × 350), so the pattern doesn’t read as a grid. It is drawn in CSS and never moves. The orbit’s satellite is the site’s only animation (below).
 
-The header is transparent on every page, with a hairline below it on inner pages. At every width it shows only the light, letter-spaced “Andy Torres” wordmark and a round ☰ button. The button opens a full-screen night-sky menu: the same sky as the page, the seven links in large Sora Light type centered inside a faint gold orbit (gold for hover and the current page), and a gold ✕ in the button’s place. The menu is a modal dialog, so Escape, the ✕ or choosing a link closes it, focus returns to ☰, and the page behind is inert and doesn’t scroll. Without JavaScript, the same links show as a plain row in the header.
+The header is transparent on every page, with a hairline below it on inner pages. At every width it shows only the light, letter-spaced “Andy Torres” wordmark and a round ☰ button. The button opens a full-screen night-sky menu: the same sky as the page, the seven links in large Sora Light type centered inside a faint gold orbit (gold for hover and the current page), and a gold ✕ in the button’s place. The menu is a modal dialog, so Escape, the ✕ or choosing a link closes it, focus returns to ☰, and the page behind is inert and doesn’t scroll. The menu orbit’s satellite moves the same way as the hero’s (below). It always stays behind the links and starts from a new random point each time the menu opens. A matching pause button sits after the links. Without JavaScript, the same links show as a plain row in the header.
 
-The Home hero shows the name in Sora Light inside a thin, tilted gold orbit with a small gold “satellite” dot. The orbit is a decorative inline SVG (`.hero-orbit`, `aria-hidden`). Below the name come the role in small gold capitals, the subtitle and a gold “Learn more” button. An approved `profile.heroImage` would render under a dark overlay, with the orbit above it.
+The Home hero shows the name in Sora Light with a thin, tilted gold ring that cuts across it like a ring around a planet: the far half passes behind the letters and the near half in front.
+- **Drawing.** The ring is two decorative inline SVG layers, `.hero-orbit[data-layer="back"]` and `[data-layer="front"]`, both `aria-hidden`. `OrbitLayer.astro` draws them at build time from `src/lib/orbit.ts`.
+- **The satellite.** A small gold satellite orbits continuously. It is 15× faster at perigee (the right end) than at apogee (the left end), takes 45 seconds per lap and starts at a random point. A short, tapering speed trail stretches out through perigee. On the far side the satellite dims slightly and passes behind the name; on the near side it passes in front.
+- **When it runs.** `src/scripts/orbit.ts` moves the satellite only while the hero is on screen and the tab is visible.
+
+Below the name come the role in small gold capitals, the subtitle and a gold “Learn more” button. A round pause button sits in the hero’s bottom-right corner. An approved `profile.heroImage` would render under a dark overlay, with the orbit above it.
 
 ## Typography
 
@@ -65,7 +70,8 @@ The site keeps:
 - skip navigation and visible focus indicators;
 - descriptive image alternatives and live filter counts;
 - mathematical markup;
-- reduced-motion support.
+- reduced-motion support: with reduced motion turned on, or without JavaScript, the orbit is still and the satellite rests at the right end;
+- a pause button for the orbit (“Pause orbit animation”, with its state in `aria-pressed`). It stops the motion on every page and on later visits, because WCAG 2.2.2 asks for a way to pause motion that lasts more than five seconds.
 
 The stars and orbit are decorative and hidden from assistive technology. Learn More is a native `#about` link and works without JavaScript.
 
@@ -75,7 +81,8 @@ The tests cover:
 - the single scheme, including for visitors with an old saved theme preference;
 - the Sora typeface;
 - the menu: header contents at every width, keyboard opening and closing, focus staying inside, section links, the scroll lock, short landscape screens, and axe with the menu open;
+- orbit motion, reduced motion and the pause button;
 - print;
 - technical details.
 
-Automated checks do not replace manual assistive-technology or real-device review. No animations, tracking scripts, borrowed personal photos, invented credentials or reference-owner content were added.
+Automated checks do not replace manual assistive-technology or real-device review. The orbit is the site’s only animation; no tracking scripts, borrowed personal photos, invented credentials or reference-owner content were added.
