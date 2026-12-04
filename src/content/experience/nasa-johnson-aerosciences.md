@@ -3,7 +3,7 @@ title: Aerosciences CFD / RGD
 organization: Lyndon B. Johnson Space Center
 team: Aeroscience and Flight Mechanics · CFD Branch
 project: Rarefied gas dynamics
-period: "Upcoming rotation · [Dates]"
+period: "Upcoming rotation · January 2027"
 image: /images/logos/afmd.png
 imageAlt: NASA Johnson Aeroscience and Flight Mechanics Division logo
 imagePlate: none

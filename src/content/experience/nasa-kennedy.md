@@ -3,7 +3,7 @@ title: DSL Plume Impingement Analyst
 organization: John F. Kennedy Space Center
 team: DSL
 project: Plume impingement
-period: "[Month YYYY – Month YYYY]"
+period: "Summers 2022, 2023, 2024"
 image: /images/logos/gateway.png
 imageAlt: NASA Gateway program logo
 imagePlate: none

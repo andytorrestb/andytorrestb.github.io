@@ -3,7 +3,7 @@ title: NAVY (STTR/SIANC)
 organization: Lumina Flows
 team: "[Team or collaborators]"
 project: "[Project name]"
-period: "[Month YYYY – Month YYYY]"
+period: "September 2025 - January 2026"
 image: /images/logos/navair.png
 imageAlt: Naval Air Systems Command (NAVAIR) seal
 imagePlate: none

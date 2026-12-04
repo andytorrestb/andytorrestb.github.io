@@ -3,7 +3,7 @@ title: Propulsion CFD
 organization: George C. Marshall Space Flight Center
 team: "[Branch or team]"
 project: "[Project name]"
-period: "[Month YYYY – Month YYYY]"
+period: "June 2026 – August 2026"
 image: /images/logos/msfc-engineering.png
 imageAlt: NASA Marshall Space Flight Center Engineering logo
 imagePlate: none

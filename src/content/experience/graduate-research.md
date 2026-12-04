@@ -3,7 +3,7 @@ title: Graduate Student
 organization: Embry-Riddle Aeronautical University / UV
 team: Computational Fluids and Aerodynamics Lab (CFAL)
 project: Rarefied plume impingement
-period: "[Start month YYYY] – Present"
+period: "August 2024 – Present"
 image: /images/logos/cfal.png
 imageAlt: Computational Fluids and Aerodynamics Lab (CFAL) logo, with an airfoil over flow contours
 imagePlate: none

@@ -3,7 +3,7 @@ title: Trajectory / FOD
 organization: Lyndon B. Johnson Space Center
 team: Flight Operations Directorate · Flight Dynamics Division · Trajectory Branch
 project: "[Project name]"
-period: "[Start month YYYY] – Present"
+period: "August 2026 – January 2027"
 image: /images/logos/fod.png
 imageAlt: NASA Flight Operations Directorate emblem
 imagePlate: none
