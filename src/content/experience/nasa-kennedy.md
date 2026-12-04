@@ -6,7 +6,6 @@ project: Plume impingement
 period: "[Month YYYY – Month YYYY]"
 image: /images/logos/gateway.png
 imageAlt: NASA Gateway program logo
-imageCaption: Gateway logo. Image courtesy of NASA.
 imagePlate: none
 logo: /images/logos/nasa-meatball.png
 logoAlt: NASA insignia

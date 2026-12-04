@@ -4,11 +4,11 @@ organization: Lumina Flows
 team: "[Team or collaborators]"
 project: "[Project name]"
 period: "[Month YYYY – Month YYYY]"
-image: /images/placeholders/photo.svg
-imageAlt: Placeholder for a photo from the Lumina Flows experience
-imageCaption: "[Photo caption and credit]"
-logo: /images/placeholders/logo.svg
-logoAlt: Placeholder for the Lumina Flows logo
+image: /images/logos/navair.png
+imageAlt: Naval Air Systems Command (NAVAIR) seal
+imagePlate: none
+logo: /images/logos/lumina-flows.png
+logoAlt: Lumina Flows logo
 order: 5
 placeholder: true
 draft: false

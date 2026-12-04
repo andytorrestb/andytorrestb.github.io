@@ -21,12 +21,29 @@ async function fixture(t) {
   await cp(join(project, 'src'), join(root, 'src'), { recursive: true });
   for (const file of ['package.json', 'astro.config.mjs', 'tsconfig.json']) await cp(join(project, file), join(root, file));
   await symlink(join(project, 'node_modules'), join(root, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
+  // Show the project cards in the fixture so these checks cover them even while the live site hides them.
+  const features = join(root, 'src/data/features.ts');
+  const source = await readFile(features, 'utf8');
+  if (!/projects:\s*(true|false)/.test(source)) throw new Error('features.ts no longer has a projects switch');
+  await writeFile(features, source.replace(/projects:\s*(true|false)/, 'projects: true'));
   return root;
 }
 
 function build(root) {
   return spawnSync(process.execPath, [astro, 'build', '--root', root], { cwd: root, encoding: 'utf8', timeout: 60_000, windowsHide: true });
 }
+
+test('with projects switched off, the homepage shows Coming soon and no project cards', async t => {
+  const root = await fixture(t);
+  const features = join(root, 'src/data/features.ts');
+  await writeFile(features, (await readFile(features, 'utf8')).replace('projects: true', 'projects: false'));
+  const result = build(root);
+  assert.equal(result.status, 0, `${result.stdout}${result.stderr}`);
+  const html = await readFile(join(root, 'dist/index.html'), 'utf8');
+  assert.match(html, /id="projects"/);
+  assert.match(html, /Coming soon/);
+  assert.doesNotMatch(html, /data-project=/);
+});
 
 test('published project slugs cannot silently replace another source file', async t => {
   const root = await fixture(t);

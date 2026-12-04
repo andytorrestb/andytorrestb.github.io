@@ -4,6 +4,8 @@ Ordinary updates live in Markdown and small data files. After an update, run `np
 
 ## Add or update a project
 
+The homepage project cards are currently switched off: the Projects section shows a "Coming soon" panel instead. To show the cards again, set `projects: true` in `src/data/features.ts`. Project content is still loaded and validated while the cards are hidden, and the tests that need the cards skip themselves until they return.
+
 Create `src/content/projects/your-project.md` (or `.mdx` for JSX-compatible rich content). Start with:
 
 ```yaml

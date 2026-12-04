@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { features } from '../../src/data/features';
 
 const requiredSlugs = ['pyrpod', 'graduate-thesis', 'rarefied-plume', 'senior-design'];
+const projectsOff = 'Project cards are switched off in src/data/features.ts';
 
 test('homepage sections follow the reference outline', async ({ page }) => {
   await page.goto('/');
@@ -30,7 +32,21 @@ test('header links reach homepage sections from the error page', async ({ page }
   await expect(page.getByRole('heading', { name: 'Experience', exact: true })).toBeInViewport();
 });
 
+test('while project cards are switched off, the projects section says Coming soon', async ({ page }) => {
+  test.skip(features.projects, 'Project cards are switched on');
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Projects', exact: true }).click();
+  await expect(page).toHaveURL(/\/#projects$/);
+  await expect(page.getByRole('heading', { name: 'Featured projects' })).toBeInViewport();
+  await expect(page.getByRole('heading', { name: 'Coming soon', exact: true })).toBeVisible();
+  await expect(page.locator('[data-project]')).toHaveCount(0);
+  await expect(page.locator('#projects .coming-soon')).toHaveText('Coming soon');
+  await expect(page.locator('#projects a')).toHaveCount(0);
+});
+
 test('homepage keeps all four project summaries and links software directly to GitHub', async ({ page }) => {
+  test.skip(!features.projects, projectsOff);
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Andres J. Torres-Figueroa', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
@@ -189,7 +205,7 @@ test('home section headings are gold labels', async ({ page }) => {
 
 test('content panels are solid glass cards without shadows', async ({ page }) => {
   const panels: Record<string, string[]> = {
-    '/': ['.about-panel', '.experience-entry', '.project-card', '.award', '.skill-group', '.contact-panel'],
+    '/': ['.about-panel', '.experience-entry', features.projects ? '.project-card' : '.coming-soon', '.award', '.skill-group', '.contact-panel'],
   };
   for (const [route, selectors] of Object.entries(panels)) {
     await page.goto(route);
@@ -205,18 +221,24 @@ test('content panels are solid glass cards without shadows', async ({ page }) =>
 });
 
 test('scientific figures sit on rounded white plates', async ({ page }) => {
+  test.skip(!features.projects, projectsOff);
   await page.goto('/');
   const plate = await page.locator('[data-project="rarefied-plume"] .project-visual').evaluate(el => {
     const c = getComputedStyle(el); return { bg: c.backgroundColor, radius: parseFloat(c.borderTopLeftRadius) };
   });
   expect(plate.bg).toBe('rgb(255, 255, 255)');
   expect(plate.radius).toBeGreaterThan(0);
+});
+
+test('experience emblems that drop the white plate sit on the card background', async ({ page }) => {
   await page.goto('/');
-  const figure = page.locator('#experience img[src*="surface-centroids"]');
-  expect(await figure.evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(255, 255, 255)');
+  const emblems = page.locator('#experience img.no-plate');
+  expect(await emblems.count()).toBeGreaterThan(0);
+  for (const bg of await emblems.evaluateAll(els => els.map(el => getComputedStyle(el).backgroundColor))) expect(bg).toBe('rgba(0, 0, 0, 0)');
 });
 
 test('scientific thumbnails fit the full image inside their frame', async ({ page }) => {
+  test.skip(!features.projects, projectsOff);
   await page.goto('/');
   const image = page.locator('[data-project="rarefied-plume"] img');
   await image.scrollIntoViewIfNeeded();
@@ -268,9 +290,13 @@ test('primary content and navigation work without JavaScript', async ({ browser 
   await expect(page.locator('.orbit-pause:visible')).toHaveCount(0);
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Projects', exact: true }).click();
   await expect(page).toHaveURL(/\/#projects$/);
-  for (const slug of requiredSlugs) await expect(page.locator(`[data-project="${slug}"]`)).toBeVisible();
+  if (features.projects) {
+    for (const slug of requiredSlugs) await expect(page.locator(`[data-project="${slug}"]`)).toBeVisible();
+    await expect(page.getByRole('link', { name: 'View on GitHub: PyRPOD', exact: true })).toHaveAttribute('href', 'https://github.com/andytorrestb/PyRPOD');
+  } else {
+    await expect(page.getByRole('heading', { name: 'Coming soon', exact: true })).toBeVisible();
+  }
   await expect(page.getByRole('combobox', { name: 'Color theme' })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'View on GitHub: PyRPOD', exact: true })).toHaveAttribute('href', 'https://github.com/andytorrestb/PyRPOD');
   await context.close();
 });
 
@@ -334,7 +360,8 @@ test('404 provides a useful route back to the homepage projects section', async 
   await expect(page.locator('main h1')).toContainText('off course');
   await page.getByRole('link', { name: 'Explore projects', exact: true }).click();
   await expect(page).toHaveURL(/\/#projects$/);
-  for (const slug of requiredSlugs) await expect(page.locator(`[data-project="${slug}"]`)).toBeVisible();
+  if (features.projects) for (const slug of requiredSlugs) await expect(page.locator(`[data-project="${slug}"]`)).toBeVisible();
+  else await expect(page.getByRole('heading', { name: 'Coming soon', exact: true })).toBeVisible();
 });
 
 test('capture representative desktop and mobile pages', async ({ page }) => {

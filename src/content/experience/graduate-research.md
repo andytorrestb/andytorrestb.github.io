@@ -6,7 +6,6 @@ project: Rarefied plume impingement
 period: "[Start month YYYY] – Present"
 image: /images/logos/cfal.png
 imageAlt: Computational Fluids and Aerodynamics Lab (CFAL) logo, with an airfoil over flow contours
-imageCaption: Computational Fluids and Aerodynamics Lab (CFAL) logo.
 imagePlate: none
 logo: /images/logos/erau.png
 logoAlt: Embry-Riddle Aeronautical University eagle logo

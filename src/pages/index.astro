@@ -9,6 +9,7 @@ import { profile } from '../data/profile';
 import { education } from '../data/education';
 import { awards } from '../data/awards';
 import { skills } from '../data/skills';
+import { features } from '../data/features';
 const publishedProjects = await getCollection('projects', ({ data }) => !data.draft && data.language === 'en');
 const slugs = new Set<string>();
 for (const project of publishedProjects) {
@@ -84,9 +85,18 @@ const placeholder = (flag?: boolean) => (flag ? '' : undefined);
       </section>
     )}
     <section id="projects" class="home-section" aria-labelledby="projects-title">
-      <header class="section-title"><h2 id="projects-title">Featured projects</h2><p>Research software and studies in progress.</p></header>
-      <div class="project-grid">{projects.map(project => <ProjectCard project={project} />)}</div>
-      <p class="section-link"><a href={profile.github}>View all code on GitHub</a></p>
+      {features.projects ? (
+        <>
+          <header class="section-title"><h2 id="projects-title">Featured projects</h2><p>Research software and studies in progress.</p></header>
+          <div class="project-grid">{projects.map(project => <ProjectCard project={project} />)}</div>
+          <p class="section-link"><a href={profile.github}>View all code on GitHub</a></p>
+        </>
+      ) : (
+        <>
+          <header class="section-title"><h2 id="projects-title">Featured projects</h2></header>
+          <div class="coming-soon"><h3>Coming soon</h3></div>
+        </>
+      )}
     </section>
     <section id="skills" class="home-section" aria-labelledby="skills-title">
       <header class="section-title"><h2 id="skills-title">Skills</h2><p>Tools and methods I use in research and software work.</p></header>
