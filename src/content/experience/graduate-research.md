@@ -1,15 +1,15 @@
 ---
 title: Graduate Student
 organization: Embry-Riddle Aeronautical University / UV
-team: "[Lab or advisor]"
+team: Computational Fluids and Aerodynamics Lab (CFAL)
 project: Rarefied plume impingement
 period: "[Start month YYYY] – Present"
-image: /images/projects/surface-centroids.png
-imageAlt: Sampled surface centroids on a curved three-dimensional boundary, from the rarefiedPlume repository
-imageCaption: Surface geometry from rarefiedPlume. A geometry illustration, not a validated flow result.
-imageCreditUrl: https://github.com/andytorrestb/rarefiedPlume/blob/01a057f1f9dfe56d347f7ca2edba994e94b2ba5e/cases/3d-inflow/centroids.png
-logo: /images/placeholders/logo.svg
-logoAlt: Placeholder for the university logo
+image: /images/logos/cfal.png
+imageAlt: Computational Fluids and Aerodynamics Lab (CFAL) logo, with an airfoil over flow contours
+imageCaption: Computational Fluids and Aerodynamics Lab (CFAL) logo.
+imagePlate: none
+logo: /images/logos/erau.png
+logoAlt: Embry-Riddle Aeronautical University eagle logo
 links:
   - label: rarefiedPlume on GitHub
     url: https://github.com/andytorrestb/rarefiedPlume
