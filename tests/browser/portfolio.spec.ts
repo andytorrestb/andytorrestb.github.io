@@ -18,7 +18,7 @@ test('experience entries show the full role story with a picture instead of a co
     await expect(entry.locator('h3')).toBeVisible();
     await expect(entry.locator('img').first()).toBeVisible();
     await expect(entry.locator('.experience-dates')).not.toBeEmpty();
-    await expect(entry.locator('.experience-description p').first()).toBeVisible();
+    await expect(entry.locator('.experience-description :is(p, li)').first()).toBeVisible();
     await expect(entry.locator('details')).toHaveCount(0);
   }
 });
