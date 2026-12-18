@@ -1,7 +1,7 @@
 ---
-title: Aerosciences CFD / RGD
+title: Rarefied Gas Dynamics Engineer
 organization: Lyndon B. Johnson Space Center
-team: Aeroscience and Flight Mechanics · CFD Branch
+team: Aeroscience and Flight Mechanics Division · Fluids Dynamics Branch
 project: Rarefied gas dynamics
 period: "Upcoming rotation · January 2027"
 image: /images/logos/afmd.png
@@ -14,6 +14,4 @@ placeholder: true
 draft: false
 ---
 
-[Upcoming rotation duties, projects, and tools.]
-
-[Individual contributions and outcomes.]
+- Incoming intern for Spring 2027 as part of NASA’s pathways internship program.

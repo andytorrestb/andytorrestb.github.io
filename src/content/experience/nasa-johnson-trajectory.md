@@ -1,7 +1,7 @@
 ---
-title: Trajectory / FOD
+title: Exploration Trajectory Analyst
 organization: Lyndon B. Johnson Space Center
-team: Flight Operations Directorate · Flight Dynamics Division · Trajectory Branch
+team: Flight Operations Directorate · Flight Dynamics Division
 project: "[Project name]"
 period: "August 2026 – January 2027"
 image: /images/logos/fod.png
@@ -13,7 +13,6 @@ order: 2
 placeholder: true
 draft: false
 ---
-
-[Paragraph 1: the team you joined and the problem it was working on.]
-
-[Paragraph 2: what you built, tested or analyzed, with the main tools in **bold**, and what came of it.]
+- Developing automated data delivery tools to improve operational efficiency of trajectory team.
+- Automated translation of console handbook procedures from word documents to division managed Wikipedia page.
+- Monte Carlos analysis of trajectory behavior for key mission elements.
