@@ -6,7 +6,7 @@ import { t } from '../data/ui';
 import '../styles/global.css';
 interface Props { title?: string; description?: string; noindex?: boolean; }
 const { title, description = profile.description, noindex = false } = Astro.props;
-const pageTitle = title ? `${title} | ${profile.name}` : `${profile.name} | ${profile.title} | ${profile.subtitle}`;
+const pageTitle = title ? `${title} | ${profile.name}` : `${profile.name}`;
 const canonical = new URL(Astro.url.pathname.replace(/^\/404\/?$/, '/404.html'), profile.url);
 const person = { '@context': 'https://schema.org', '@type': 'Person', name: profile.name, url: profile.url, jobTitle: profile.title, description: profile.description, sameAs: [profile.github, ...(profile.linkedin ? [profile.linkedin] : [])] };
 ---
