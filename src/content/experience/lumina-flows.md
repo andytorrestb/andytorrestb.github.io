@@ -14,8 +14,6 @@ placeholder: true
 draft: false
 ---
 
-<!--Served the principal investigator (PI) for a Phase I Small Business Technology Transfer (STTR) grant focused using the Lattice Boltzmann Method (LBM) to develop an interface for real-time aerodynamic analysis of rotor-wake interactions. -->
-
 - Principal Investigator on Phase I STTR (US NAVAIR) developing real-time GPU-LBM framework for incompressible aerodynamics.
 - Achieved 85% accuracy relative to high-fidelity CFD while enabling real-time capable (RTC) evaluation.
 - Benchmarked solver accuracy for a matrix of cases to evaluate complex ship air-wake and rotorcraft interactions.
@@ -24,4 +22,3 @@ draft: false
 - Oversee training of post-doctoral scholars and graduate students.
 - Led technical documentation efforts for knowledge of CUDA programming, GPU architecture, and LBM modeling.
 - Automated HPC workflows (PBS/SLURM) with Python/MATLAB, accelerating rotorcraft CFD analysis and post-processing throughput.
-

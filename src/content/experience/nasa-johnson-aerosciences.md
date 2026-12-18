@@ -10,7 +10,7 @@ imagePlate: none
 logo: /images/logos/nasa-meatball.png
 logoAlt: NASA insignia
 order: 1
-placeholder: true
+placeholder: false
 draft: false
 ---
 

@@ -13,6 +13,7 @@ order: 2
 placeholder: true
 draft: false
 ---
+
 - Developing automated data delivery tools to improve operational efficiency of trajectory team.
-- Automated translation of console handbook procedures from word documents to division managed Wikipedia page.
-- Monte Carlos analysis of trajectory behavior for key mission elements.
+- Automated translation of console handbook procedures from word documents to division managed wiki page.
+- Monte Carlo analysis of trajectory behavior for key mission elements.
